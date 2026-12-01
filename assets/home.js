@@ -9,7 +9,7 @@ var $=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
 function applyTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}}
 try{var st=localStorage.getItem("theme");if(st)root.setAttribute("data-theme",st)}catch(e){}
 $(".thm").forEach(function(b){b.addEventListener("click",function(){
-  var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  var cur=root.getAttribute("data-theme")||"light";
   applyTheme(cur==="dark"?"light":"dark");})});
 
 /* header: scrolled state + progress hairline */
@@ -117,7 +117,7 @@ var fb=$(".filters button");
 if(fb.length){
   var cards=$(".grid .card");
   var spans=["w7","w5","w5","w7","w6","w6","w7"];
-  function layout(){var v=cards.filter(function(c){return !c.hidden});v.forEach(function(c,i){c.classList.remove("w7","w5","w6");if(innerWidth>900)c.classList.add(spans[i%spans.length])})}
+  function layout(){var v=cards.filter(function(c){return !c.hidden});v.forEach(function(c,i){c.classList.remove("w7","w5","w6")})}
   fb.forEach(function(b){b.addEventListener("click",function(){
     fb.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     var f=b.dataset.f;

@@ -985,7 +985,7 @@ function hoverIntent(el,fn){
     var mq=matchMedia('(prefers-color-scheme: dark)');
     mq.addEventListener('change',function(e){
       var saved=null;try{saved=localStorage.getItem('theme');}catch(_){}
-      if(saved)return;
+      return; /* default is light; the OS setting is ignored */
       if(e.matches)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
       sync();
     });

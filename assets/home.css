@@ -357,3 +357,18 @@ html[data-theme="dark"] .about-photo .ph-l{display:none} html[data-theme="dark"]
 .about-photo canvas.pp.in{opacity:1}
 .about-photo.pp-on img{opacity:0}
 html[data-theme="dark"] .about-photo canvas.pp{color:#F2F2F7}
+
+/* work list: archviz-style, uniform */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.card.w7,.card.w5,.card.w6,.count{grid-column:auto}
+.card .fr{aspect-ratio:3/2}
+.card h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:var(--t-m);margin-top:18px}
+.card h3::after{content:"\2192";font-weight:300;opacity:0;transform:translateX(-6px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.card:hover h3::after{opacity:1;transform:none}
+.card p{display:none}
+.card .tg{gap:0;margin-top:6px}
+.card .tg span{box-shadow:none;padding:0;border-radius:0;color:var(--muted)}
+.card .tg span+span::before{content:" · ";white-space:pre}
+.count{aspect-ratio:3/2}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
