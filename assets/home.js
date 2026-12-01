@@ -196,7 +196,7 @@ document.body.classList.add("pgin");
   function go(c,to,ms,onf){
     if(!c._p){var b=B();c._p={x:b.width+40,y:rnd(40,b.height-40)};if(Math.random()<.5)c._p.x=-40;c.style.transform='translate('+c._p.x+'px,'+c._p.y+'px)'}
     var from=c._p,dx=to.x-from.x,dy=to.y-from.y,d=Math.hypot(dx,dy);
-    ms=Math.max(420,Math.min((300+d*.8)*(ms/650),2000));
+    ms=Math.max(560,Math.min((420+d*1.05)*(ms/650),2600));
     var bend=(Math.random()<.5?-1:1)*Math.min(80,d*.22),cx=(from.x+to.x)/2-dy/(d||1)*bend,cy=(from.y+to.y)/2+dx/(d||1)*bend;
     var nx=-dy/(d||1),ny=dx/(d||1),wa=Math.min(4,d*.02),ph=rnd(0,6.28);
     c.style.opacity=1;var t0=performance.now();
@@ -237,19 +237,19 @@ document.body.classList.add("pgin");
   async function gate(){while(!vis)await wait(300)}
   async function typePhase(){
     var last=null;
-    for(var i=0;i<words.length;i++){last=place(i);await wait(rnd(110,170))}
+    for(var i=0;i<words.length;i++){last=place(i);await wait(rnd(230,330))}
     await last;await wait(150);
     if(em)em.classList.add('qb-sel')}
   async function hold(){
-    C.forEach(function(c,k){setTimeout(function(){var b=B();run(c,function(){return go(c,{x:rnd(.06,.94)*b.width,y:rnd(.12,.88)*b.height},rnd(1100,1600))})},k*220)});
-    await wait(1250)}
+    C.forEach(function(c,k){setTimeout(function(){var b=B();run(c,function(){return go(c,{x:rnd(.06,.94)*b.width,y:rnd(.12,.88)*b.height},rnd(1500,2200))})},k*300)});
+    await wait(2200)}
   async function deletePhase(){
     if(em)em.classList.remove('qb-sel');
     trash.classList.add('on');await wait(200);
     var all=[];
-    for(var i=0;i<words.length;i++){all.push(del(i));await wait(rnd(90,140))}
+    for(var i=0;i<words.length;i++){all.push(del(i));await wait(rnd(170,250))}
     await Promise.all(all);await wait(150);
-    trash.classList.remove('on');await wait(250)}
+    trash.classList.remove('on');await wait(500)}
   async function loop(){while(true){await gate();await typePhase();await gate();await hold();await deletePhase()}}
   new IntersectionObserver(function(a){vis=a[0].isIntersecting},{threshold:.4}).observe(band);
   loop();
