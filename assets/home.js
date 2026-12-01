@@ -85,7 +85,7 @@ if(items.length){
     })},{threshold:[0,.6,1]}).observe(it);
   });
   /* fit long titles on one line */
-  function fit(){$(".stk-t").forEach(function(t){t.style.fontSize="";var room=t.parentNode.clientWidth-(innerWidth>700?260:60);
+  function fit(){$(".stk-t").forEach(function(t){t.style.fontSize="";var room=t.parentNode.clientWidth;
     if(innerWidth>700&&t.scrollWidth>room)t.style.fontSize=parseFloat(getComputedStyle(t).fontSize)*room/t.scrollWidth*.98+"px"})}
   fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener("resize",fit);
 }
