@@ -54,24 +54,6 @@ if(cur&&matchMedia("(hover:hover)").matches){
 /* stacked project screens */
 var items=$(".stk-item");
 if(items.length){
-  var rail=$(".rail")[0],ticks=rail?$("i",rail):[],raf=0,sm=[];
-  function frame(){
-    raf=0;var vh=innerHeight,cur=-1,again=false;
-    items.forEach(function(it,i){
-      var r=it.getBoundingClientRect();
-      if(r.top<vh*.5&&r.bottom>vh*.5)cur=i;
-      var nx=items[i+1],inn=$(".stk-in",it)[0],dim=$(".stk-dim",it)[0];
-      if(!nx||reduce)return;
-      var tgt=Math.min(1,Math.max(0,1-nx.getBoundingClientRect().top/vh));
-      var p=sm[i]==null?tgt:sm[i];p+=(tgt-p)*.18;if(Math.abs(tgt-p)<.0008)p=tgt;else again=true;sm[i]=p;
-      inn.style.transform="scale("+(1-.08*p).toFixed(4)+")";
-      if(dim)dim.style.opacity=(.55*p).toFixed(3);
-    });
-    if(again)req();
-    if(rail){rail.classList.toggle("show",cur>=0);ticks.forEach(function(t,i){t.classList.toggle("on",i===cur)})}
-  }
-  function req(){if(!raf)raf=requestAnimationFrame(frame)}
-  addEventListener("scroll",req,{passive:true});addEventListener("resize",req);frame();
   if(!reduce)items.forEach(function(it){
     var ims=$(".stk-img",it),k=0,tm=null;if(ims.length<2)return;
     function next(){
