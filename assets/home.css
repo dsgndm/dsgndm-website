@@ -542,3 +542,28 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 @media (prefers-reduced-motion:reduce){.tb-spark{animation:none}}
 @media (max-width:900px){.tb{grid-column:span 6}.tb-ai{grid-column:span 12}}
 @media (max-width:600px){.tb{grid-column:span 12}}
+
+/* ===== Contact: animated headline (cursors bring the word) + "what happens next" ===== */
+.ct-hero{position:relative;overflow:hidden;padding:clamp(130px,13vw,210px) 0 clamp(80px,9vw,150px)}
+.ct-hero .wrap{position:relative;z-index:2}
+.ct-hero .qb-dots{-webkit-mask-image:radial-gradient(ellipse 80% 80% at 30% 55%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 80% 80% at 30% 55%,#000 20%,transparent 100%)}
+.ct-hero .clabel{margin-bottom:clamp(22px,2.6vw,40px);color:#fff}
+.ct-h{font-size:clamp(38px,7.4vw,124px);line-height:1.04;font-weight:200;font-stretch:118%;letter-spacing:-.045em;color:#fff;margin:0;text-wrap:balance}
+.ct-l1,.ct-l2{display:block}
+.ct-slot{display:inline-grid}
+.ct-w{grid-area:1/1;justify-self:start;opacity:0;transition:opacity .45s,transform .7s var(--ease);transform:translateY(.12em)}
+.ct-slot:not(.live) .ct-w:first-child,.ct-w.on{opacity:1;transform:none}
+.ct-hero .fig-cursors{position:absolute;inset:0;z-index:4;pointer-events:none}
+.ct-hero .fig-cursor .fig-nm{box-shadow:0 0 0 1.5px #fff}
+.ct-hero .qb-trash{left:auto;right:var(--pad);bottom:clamp(28px,4vw,64px);transform:scale(.8)}
+.ct-hero .qb-trash.on{transform:scale(1)}
+.ct-next{border-top:1px solid rgba(255,255,255,.28)}
+.ct-next .wrap{padding-block:clamp(40px,5vw,80px)}
+.ct-next .clabel{margin-bottom:clamp(20px,2.4vw,36px);color:#fff}
+.ct-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
+.ct-st{border-top:1px solid rgba(255,255,255,.28);padding-top:20px;padding-right:clamp(0px,2vw,32px)}
+.ct-st h3{font-family:var(--display);font-stretch:114%;font-weight:250;font-size:clamp(26px,2.8vw,44px);letter-spacing:-.03em;line-height:1.05;color:#fff;margin:0 0 14px}
+.ct-st p{font-size:16px;line-height:1.55;max-width:38ch;color:rgba(255,255,255,.82);margin:0}
+@media (max-width:900px){.ct-steps{grid-template-columns:1fr;row-gap:28px}.ct-hero .qb-trash{display:none}}
+@media (prefers-reduced-motion:reduce){.ct-w{transition:none}}
+.pg-contact .cblue.pg-first{padding-top:0}
