@@ -136,7 +136,7 @@ if(cf)cf.addEventListener("submit",function(e){e.preventDefault();
 document.body.classList.add("pgin");
 })();
 (function(){
-  var l=document.querySelector(".logo");if(!l||l.dataset.split)return;l.dataset.split=1;
+  var l=document.querySelector(".logo");if(!l||l.dataset.split||l.querySelector(".lg"))return;l.dataset.split=1;
   var html="",i=0;
   [].slice.call(l.childNodes).forEach(function(n){
     if(n.nodeType===3){n.textContent.split("").forEach(function(c){html+='<span class="lm"><span class="lc" style="--i:'+(i++)+'">'+c+'</span></span>'})}
