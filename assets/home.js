@@ -22,8 +22,8 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 /* mobile menu */
 var mb=$(".menu-b")[0],mm=$(".mm")[0];
-if(mb&&mm){mb.addEventListener("click",function(){var o=mm.classList.toggle("open");mb.textContent=o?"Close":"Menu";mb.setAttribute("aria-expanded",o)});
-  $("a",mm).forEach(function(a){a.addEventListener("click",function(){mm.classList.remove("open");mb.textContent="Menu"})})}
+if(mb&&mm){mb.addEventListener("click",function(){var o=mm.classList.toggle("open");mb.textContent=o?(document.documentElement.lang==="es"?"Cerrar":"Close"):(document.documentElement.lang==="es"?"Menú":"Menu");mb.setAttribute("aria-expanded",o)});
+  $("a",mm).forEach(function(a){a.addEventListener("click",function(){mm.classList.remove("open");mb.textContent=document.documentElement.lang==="es"?"Menú":"Menu"})})}
 
 /* reveal observer */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15,rootMargin:"0px 0px -6% 0px"});

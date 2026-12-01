@@ -28,7 +28,8 @@ function build(el){
   ch.forEach(function(c){s+='<feDisplacementMap in="SourceGraphic" in2="m" scale="'+S*c[1]+'" xChannelSelector="R" yChannelSelector="G" result="d'+c[0]+'"/><feColorMatrix in="d'+c[0]+'" type="matrix" values="'+c[2]+'" result="'+c[0]+'"/>'});
   s+='<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>';
   f.innerHTML=s;defs.appendChild(f);
-  el.style.webkitBackdropFilter=el.style.backdropFilter="url(#"+id+") blur(.6px) saturate(1.5) brightness(1.06)";
+  var bl=el.closest(".hdr")?"blur(12px)":"blur(.6px)";
+  el.style.webkitBackdropFilter=el.style.backdropFilter="url(#"+id+") "+bl+" saturate(1.5) brightness(1.06)";
 }
 if(lens){
   var ro=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function(e){build(e.target)})}):null;
