@@ -567,3 +567,4 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 @media (max-width:900px){.ct-steps{grid-template-columns:1fr;row-gap:28px}.ct-hero .qb-trash{display:none}}
 @media (prefers-reduced-motion:reduce){.ct-w{transition:none}}
 .pg-contact .cblue.pg-first{padding-top:0}
+.ct-arcs{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 24%,#000 58%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 24%,#000 58%,transparent 100%)}

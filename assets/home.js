@@ -201,7 +201,7 @@ document.body.classList.add("pgin");
     var nx=-dy/(d||1),ny=dx/(d||1),wa=Math.min(4,d*.02),ph=rnd(0,6.28);
     c.style.opacity=1;var t0=performance.now();
     return new Promise(function(res){(function f(now){
-      var k=Math.min(1,(now-t0)/ms),e=k*k*k*(10-15*k+6*k*k),u=1-e,w=Math.sin(k*9+ph)*wa*(1-k)*(k<.08?k/.08:1),
+      var k=Math.min(1,(now-t0)/ms),e=k<.5?8*k*k*k*k:1-Math.pow(-2*k+2,4)/2,u=1-e,w=Math.sin(k*9+ph)*wa*(1-k)*(k<.08?k/.08:1),
       x=u*u*from.x+2*u*e*cx+e*e*to.x+nx*w,y=u*u*from.y+2*u*e*cy+e*e*to.y+ny*w;
       c.style.transform='translate('+x+'px,'+y+'px)';
       if(onf)onf(x,y,k);
@@ -286,7 +286,7 @@ document.body.classList.add("pgin");
     var nx=-dy/(d||1),ny=dx/(d||1),wa=Math.min(4,d*.02),ph=rnd(0,6.28);
     c.style.opacity=1;var t0=performance.now();
     return new Promise(function(res){(function f(now){
-      var k=Math.min(1,(now-t0)/ms),e=k*k*k*(10-15*k+6*k*k),u=1-e,w=Math.sin(k*9+ph)*wa*(1-k)*(k<.08?k/.08:1),
+      var k=Math.min(1,(now-t0)/ms),e=k<.5?8*k*k*k*k:1-Math.pow(-2*k+2,4)/2,u=1-e,w=Math.sin(k*9+ph)*wa*(1-k)*(k<.08?k/.08:1),
       x=u*u*from.x+2*u*e*cx+e*e*to.x+nx*w,y=u*u*from.y+2*u*e*cy+e*e*to.y+ny*w;
       c.style.transform='translate('+x+'px,'+y+'px)';
       if(onf)onf(x,y,k);
