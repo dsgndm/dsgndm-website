@@ -1,0 +1,32 @@
+/* Case pages, service landings and legal: same gutters and rhythm as the home pages */
+:root{--edge:clamp(20px,3.6vw,56px);--maxw:100vw}
+.imgs-wrap{grid-template-columns:var(--edge) minmax(0,1fr) var(--edge)}
+.imgs-wrap>*{max-width:none}
+.case-cover{max-width:none;border-radius:var(--r)}
+.page-service main,.page-legal main{padding-top:0}
+.page-service .svc-viz-top{padding-top:clamp(96px,9vw,130px)}
+.case-hero{padding:clamp(120px,12vw,190px) var(--edge) clamp(32px,4vw,56px)}
+.page-service .case-hero{padding-top:clamp(28px,3vw,48px)}
+.case-hero h1{font-weight:200;font-stretch:120%;letter-spacing:-.035em;line-height:.96}
+.case-hero>.case-hero-inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.case-hero>.case-hero-inner>*{grid-column:1/-1;min-width:0}
+.case-hero>.case-hero-inner>.lede{grid-column:7/13;grid-row:3;margin-top:clamp(28px,3vw,44px)!important;max-width:none}
+.case-hero>.case-hero-inner>.case-meta-row{grid-column:1/6;grid-row:3;display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(28px,3vw,44px);padding:0;border:0}
+.case-meta-row div{display:grid;grid-template-columns:7.5rem 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:baseline}
+.case-meta-row div:last-child{border-bottom:1px solid var(--line)}
+.case-meta-row div span{margin:0}
+.case-hero>.case-hero-inner>.eyebrow:only-child,.case-hero>.case-hero-inner>h1:last-child{grid-column:1/-1}
+.case-section-inner,.case-hero-inner{max-width:none}
+.legal-doc .case-section-inner{max-width:760px}
+.theme-whizzle .hdr .btn,.theme-siroko .hdr .btn{background:#fff;color:#1F2236}
+.theme-whizzle .hdr .btn:hover,.theme-siroko .hdr .btn:hover{background:#1F2236;color:#fff}
+.theme-whizzle .hdr .nav a::after,.theme-siroko .hdr .nav a::after,.theme-whizzle .sprog,.theme-siroko .sprog{background:#fff}
+@media (max-width:900px){
+  .case-hero>.case-hero-inner>.lede,.case-hero>.case-hero-inner>.case-meta-row{grid-column:1/-1;grid-row:auto}
+  .case-meta-row div{grid-template-columns:6.5rem 1fr}
+}
+.case-meta-row>div:before{display:none}
+.case-meta-row>div{padding:13px 0}
+.case-hero>.case-hero-inner>.case-meta-row{border-top:0;padding-top:0}
+.case-meta-row div b{font-size:1.05rem;font-weight:500;line-height:1.3;letter-spacing:-.01em}
+@media (max-width:600px){.case-hero h1{font-size:min(3.4rem,9.4vw);overflow-wrap:anywhere}}

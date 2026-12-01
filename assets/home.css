@@ -302,7 +302,7 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 .label{margin-bottom:var(--sp-label)}
 .label.sub{margin-top:var(--sp-block)}
 .sec-h{margin-bottom:var(--sp-sec-h)}
-.sec-h h2,.h2,.workhead h2,.band h2,.ttl-l{font-size:var(--t-h2);font-stretch:118%;font-weight:200;letter-spacing:-.04em;line-height:1.02;max-width:16ch;color:var(--ink)}
+.sec-h h1,.sec-h h2,.h2,.workhead h2,.band h2,.ttl-l{font-size:var(--t-h2);font-stretch:118%;font-weight:200;letter-spacing:-.04em;line-height:1.02;max-width:16ch;color:var(--ink)}
 .stk-t,.svc summary .nm{font-size:var(--t-l);font-weight:200;letter-spacing:-.04em}
 .state{font-size:var(--t-l);font-weight:250;max-width:24ch;margin-top:var(--sp-block)}
 .card h3,.xr h3,.sk h3{font-size:var(--t-m);font-weight:250;letter-spacing:-.03em;line-height:1.1}
@@ -372,3 +372,13 @@ html[data-theme="dark"] .about-photo canvas.pp{color:#F2F2F7}
 .count{aspect-ratio:3/2}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}}
+
+.pg-first{padding-top:clamp(120px,12vw,190px)}
+.cblue.pg-first .big-talk{padding-top:clamp(140px,14vw,220px)}
+
+.pg-contact .hdr .logo,.pg-contact .hdr .logo i,.pg-contact .nav a,.pg-contact .lang a,.pg-contact .menu-b,.pg-contact .thm{color:#fff}
+.pg-contact .hdr .btn{background:#fff;color:var(--blue)}
+.pg-contact .thm::before{background:linear-gradient(90deg,#fff 50%,transparent 50%)}
+.pg-contact .nav a::after,.pg-contact .sprog{background:#fff}
+.pg-contact .hdr.s{background:color-mix(in srgb,var(--blue) 88%,transparent)}
+.pg-contact .thm{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
