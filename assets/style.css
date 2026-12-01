@@ -997,7 +997,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* ================= FOOTER + SERVICE PAGES (v6) ================= */
 footer.site-footer{ display:block; padding:clamp(40px,6vw,72px) var(--edge) 28px; border-top:1px solid var(--line); font-family:var(--font-body); font-size:14px; color:var(--ink); letter-spacing:0; }
 .foot-grid{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1.2fr; gap:clamp(28px,4vw,56px); max-width:var(--maxw); margin:0 auto; }
-.foot-logo{ font:800 1.5rem/1 var(--font-display); letter-spacing:-.03em; }
+.foot-logo{ display:inline-block; line-height:0; color:var(--ink); }
+.foot-logo .lg{ display:block; width:150px; height:auto; }
+.foot-logo .gl{ fill:currentColor; }
+.foot-logo .gb{ fill:var(--blue-t, #1E33FF); }
 .foot-brand p{ margin-top:14px; color:var(--ink-70); max-width:30ch; line-height:1.6; font-size:13.5px; }
 .foot-h{ font:600 11px/1 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
 .site-footer ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
