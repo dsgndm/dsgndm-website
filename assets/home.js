@@ -6,8 +6,8 @@ root.classList.add("anim");
 var $=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
 
 /* theme */
-function applyTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}}
-try{var st=localStorage.getItem("theme");if(st)root.setAttribute("data-theme",st)}catch(e){}
+function applyTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("theme-v2",t)}catch(e){}}
+try{var st=localStorage.getItem("theme-v2");if(st)root.setAttribute("data-theme",st)}catch(e){}
 $(".thm").forEach(function(b){b.addEventListener("click",function(){
   var cur=root.getAttribute("data-theme")||"light";
   applyTheme(cur==="dark"?"light":"dark");})});

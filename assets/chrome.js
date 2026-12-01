@@ -3,7 +3,7 @@
 var root=document.documentElement;
 var $=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
 /* theme */
-function applyTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}}
+function applyTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("theme-v2",t)}catch(e){}}
 $(".thm").forEach(function(b){
   b.addEventListener("click",function(){root.classList.add("theming");clearTimeout(root._t);root._t=setTimeout(function(){root.classList.remove("theming")},700)},true);
   b.addEventListener("click",function(){var cur=root.getAttribute("data-theme")||"light";applyTheme(cur==="dark"?"light":"dark")})});

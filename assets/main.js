@@ -984,7 +984,7 @@ function hoverIntent(el,fn){
   try{
     var mq=matchMedia('(prefers-color-scheme: dark)');
     mq.addEventListener('change',function(e){
-      var saved=null;try{saved=localStorage.getItem('theme');}catch(_){}
+      var saved=null;try{saved=localStorage.getItem('theme-v2');}catch(_){}
       return; /* default is light; the OS setting is ignored */
       if(e.matches)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
       sync();
@@ -995,7 +995,7 @@ function hoverIntent(el,fn){
       var next=isDark()?'light':'dark';
       function apply(){
         if(next==='dark')root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
-        try{localStorage.setItem('theme',next);}catch(_){}
+        try{localStorage.setItem('theme-v2',next);}catch(_){}
         sync();
       }
       if(document.startViewTransition && !reduceT){
