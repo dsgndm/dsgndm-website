@@ -196,7 +196,7 @@ footer{background:#0E1020;color:#B8BBCF;padding:clamp(56px,6vw,96px) 0 32px}
 .ff input:focus,.ff textarea:focus{border-bottom-color:#fff;box-shadow:0 1px 0 #fff}
 .wbtn{align-self:flex-start;background:#fff;color:var(--blue)}.wbtn:hover{background:#0E1020;color:#fff}
 .fst{min-height:1.5em;color:rgba(255,255,255,.85)}
-.cbar{background:#0E1020;color:#B8BBCF;padding-block:22px;font-family:var(--mono);font-size:12px}
+.cbar{background:#0E1020;color:#B8BBCF;padding-block:22px 0;overflow:hidden;position:relative;font-family:var(--mono);font-size:12px}
 .cbar-in{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;align-items:center}
 .cbar nav{display:flex;gap:18px;flex-wrap:wrap}.cbar a{color:#F2F3F8}.cbar a:hover{color:#7F8CFF}
 @media (max-width:900px){.clinks,.cform{grid-column:1/-1}}
@@ -248,7 +248,7 @@ section{scroll-margin-top:56px}
 .card:hover .tg span{box-shadow:inset 0 0 0 1px var(--blue-t);color:var(--blue-t)}
 .hg .tags span:hover,.svc .tags span:hover{background:var(--blue);color:#fff;box-shadow:none}
 .filters button{transition:background-color .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease)}
-.stk-t{transition:transform .8s var(--ease)}.stk-item:hover .stk-t{transform:translateX(10px)}
+
 .clink{padding:18px 0;transition:none}.clink:hover{padding-left:0}
 .clink>*{transition:transform .7s var(--ease),opacity .4s}.clink:hover>:first-child{transform:translateX(14px)}
 .xr{transition:none}.xr:hover{padding-left:0}
@@ -553,9 +553,6 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 .stk-row .mono{color:var(--muted)}
 .stk-btn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 24px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink);font-size:15px;color:var(--ink);transition:background-color .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease)}
 .stk-btn svg{transition:transform .5s var(--ease)}
-.stk-item:hover .stk-btn{background:var(--blue);color:#fff;box-shadow:none}
-.stk-item:hover .stk-btn svg{transform:rotate(45deg)}
-.stk-item:hover .stk-t{transform:none}
 @media (max-width:900px){
   .stk-in{display:flex;flex-direction:column;gap:28px;padding-block:44px 52px}
   .stk-frame,.stk-item:nth-of-type(even) .stk-frame{order:0;width:100%;justify-self:auto}
@@ -597,3 +594,27 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 }
 @media (prefers-reduced-motion:reduce){.logo .gl{animation:none;transition:none}.logo:hover .gl,.logo:hover .gx{transform:none}}
 .pg-contact .hdr .logo .gb{fill:#fff}
+
+/* footer: giant, almost transparent wordmark, cropped at the bottom edge */
+.cbar-mark{margin-top:clamp(32px,5vw,80px);padding-inline:var(--pad);line-height:0;pointer-events:none;user-select:none}
+.cbar-mark .lg{display:block;width:100%;height:auto;margin-bottom:-4.6%;overflow:hidden}
+.cbar-mark .gl{fill:#fff;opacity:.07}
+.cbar-mark .gb{fill:#7F8CFF;opacity:.2}
+
+/* featured cases: only the image, the title and the button are links, each with its own local hover */
+.stk-frame{display:block;cursor:pointer}
+.stk-frame:focus-visible,.stk-t a:focus-visible,.stk-btn:focus-visible{outline:2px solid var(--blue-t);outline-offset:4px}
+.stk-badge{position:absolute;left:18px;bottom:18px;z-index:5;padding:11px 18px;border-radius:999px;background:#fff;color:#1F2236;font-size:14px;line-height:1;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.stk-badge::after{content:" \2197"}
+.stk-frame:hover .stk-badge,.stk-frame:focus-visible .stk-badge{opacity:1;transform:none}
+.stk-frame:hover .stk-img.on{scale:1.03}
+.stk-t a{color:inherit;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:color .4s var(--ease),background-size .7s var(--ease)}
+.stk-t a:hover,.stk-t a:focus-visible{color:var(--blue-t);background-size:100% 2px}
+.stk-btn:hover{background:var(--blue);color:#fff;box-shadow:none}
+.stk-btn:hover svg{transform:rotate(45deg)}
+@media (hover:none){.stk-badge{display:none}}
+/* work list cards: arrow badge on the image where the pointer is */
+.card .fr::after{content:"\2197";position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1F2236;font-size:18px;opacity:0;transform:scale(.6);transition:opacity .4s var(--ease),transform .6s var(--ease);pointer-events:none}
+.card:hover .fr::after,.card:focus-visible .fr::after{opacity:1;transform:none}
+.card:focus-visible{outline:2px solid var(--blue-t);outline-offset:6px;border-radius:var(--r)}
+@media (hover:none){.card .fr::after{display:none}}
