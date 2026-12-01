@@ -56,3 +56,10 @@
 /* related case cards = same uniform card as Work */
 .page-service .case-section:has(+ .sec-dark),.page-service .case-section:has(+ .sec-blue){border-bottom:0}
 .case-section .body-text,.case-section p,.case-section li{overflow-wrap:anywhere;hyphens:auto}
+/* mobile: two-column case sections stack (the later desktop rule in style.css was beating the first mobile one) */
+@media (max-width:900px){
+  .case-2col{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+  .case-2col .sticky-label{position:static}
+  .case-2col .body-text,.case-section .body-text{font-size:1.05rem}
+  .case-2col>*{min-width:0}
+}
