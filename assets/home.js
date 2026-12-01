@@ -164,7 +164,7 @@ document.body.classList.add("pgin");
   requestAnimationFrame(function(){l.classList.add("lin")});
 })();
 
-/* About quote band: Figma-style cursors fly in (same eased curve as the hero) and drop each word into place */
+/* About quote band: cursors fly in (same eased curve as the hero), drop each word into place, hold, then drag the words to a trash can and loop */
 (function(){
   var band=document.querySelector('.qband');if(!band)return;
   var p=band.querySelector('.qb-t');if(!p)return;
@@ -182,6 +182,9 @@ document.body.classList.add("pgin");
   wrap(p);
   band.classList.add('qb-live');
   var layer=document.createElement('div');layer.className='fig-cursors';layer.setAttribute('aria-hidden','true');band.appendChild(layer);
+  var trash=document.createElement('div');trash.className='qb-trash';trash.setAttribute('aria-hidden','true');
+  trash.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="lid"><path d="M4 7h16M9 7V4.5h6V7"/></g><path d="M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+  layer.appendChild(trash);
   var defs=[['cr',es?'Creatividad':'Creativity'],['de',es?'Detalle':'Detail'],['em',es?'Empatía':'Empathy'],['sy',es?'Sistemas':'Systems']];
   var C=defs.map(function(d){var e=document.createElement('div');e.className='fig-cursor '+d[0];e.innerHTML='<svg viewBox="0 0 18 22"><path d="M2 1.5v15l4-3.6 3 6.5 2.6-1.2-3-6.3 5.4-.4z"/></svg><span class="fig-nm">'+d[1]+'</span>';layer.appendChild(e);e._q=Promise.resolve();e._p=null;return e});
   var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
@@ -190,15 +193,16 @@ document.body.classList.add("pgin");
   var B=function(){return band.getBoundingClientRect()};
   var pt=function(el,fx,fy){var b=B(),r=el.getBoundingClientRect();return{x:r.left-b.left+r.width*fx,y:r.top-b.top+r.height*fy}};
   function run(c,fn){var q=c._q.then(fn);c._q=q.catch(function(){});return q}
-  function go(c,to,ms){
+  function go(c,to,ms,onf){
     if(!c._p){var b=B();c._p={x:b.width+40,y:rnd(40,b.height-40)};if(Math.random()<.5)c._p.x=-40;c.style.transform='translate('+c._p.x+'px,'+c._p.y+'px)'}
     var from=c._p,dx=to.x-from.x,dy=to.y-from.y,d=Math.hypot(dx,dy);
     ms=Math.max(520,Math.min(ms*(.5+d/520),2800));
     var bend=(Math.random()<.5?-1:1)*Math.min(70,d*.2),cx=(from.x+to.x)/2-dy/(d||1)*bend,cy=(from.y+to.y)/2+dx/(d||1)*bend;
     c.style.opacity=1;var t0=performance.now();
     return new Promise(function(res){(function f(now){
-      var k=Math.min(1,(now-t0)/ms),e=ease(k),u=1-e;
-      c.style.transform='translate('+(u*u*from.x+2*u*e*cx+e*e*to.x)+'px,'+(u*u*from.y+2*u*e*cy+e*e*to.y)+'px)';
+      var k=Math.min(1,(now-t0)/ms),e=ease(k),u=1-e,x=u*u*from.x+2*u*e*cx+e*e*to.x,y=u*u*from.y+2*u*e*cy+e*e*to.y;
+      c.style.transform='translate('+x+'px,'+y+'px)';
+      if(onf)onf(x,y,k);
       if(k<1)requestAnimationFrame(f);else{c._p=to;res()}})(t0)})}
   function click(c){c.classList.remove('down');void c.offsetWidth;c.classList.add('down');return wait(170)}
   function box(g){
@@ -213,21 +217,38 @@ document.body.classList.add("pgin");
       sel.classList.add('on');await click(c);
       g.forEach(function(w){w.classList.add('on')});
       await wait(380);sel.classList.remove('on');setTimeout(function(){sel.remove()},350)})}
-  var vis=true,over=false;
-  async function wander(c){
-    while(!over){
-      await wait(rnd(1400,3200));
-      if(!vis||c._busy)continue;
-      var b=B(),to={x:rnd(.06,.94)*b.width,y:rnd(.1,.9)*b.height};
-      await run(c,function(){return go(c,to,rnd(2600,4200))})}}
-  async function start(){
-    var order=words.map(function(_,i){return i});
+  function del(i){
+    var g=words[i],c=C[i%C.length];
+    return run(c,async function(){
+      var sel=box(g);
+      await go(c,pt(g[0],.5,.8),rnd(800,1200));
+      sel.classList.add('on');await click(c);
+      var s0={x:c._p.x,y:c._p.y},tp=pt(trash,.5,.5);
+      g.forEach(function(w){w.style.transition='none'});sel.classList.remove('on');setTimeout(function(){sel.remove()},300);
+      await go(c,tp,rnd(1000,1400),function(x,y,k){
+        var s=1-.8*k,dx=x-s0.x,dy=y-s0.y;
+        g.forEach(function(w){w.style.transform='translate('+dx+'px,'+dy+'px) scale('+s+')';w.style.opacity=k>.82?String(Math.max(0,1-(k-.82)/.18)):'1'})});
+      trash.classList.add('hit');setTimeout(function(){trash.classList.remove('hit')},520);
+      g.forEach(function(w){w.classList.remove('on');w.style.transform='';w.style.opacity=''});
+      void g[0].offsetWidth;g.forEach(function(w){w.style.transition=''})})}
+  var vis=false;
+  async function gate(){while(!vis)await wait(300)}
+  async function typePhase(){
     var last=null;
-    for(var i=0;i<order.length;i++){last=place(i);await wait(rnd(300,420))}
+    for(var i=0;i<words.length;i++){last=place(i);await wait(rnd(300,420))}
     await last;await wait(250);
-    if(em)em.classList.add('qb-sel');
-    C.forEach(function(c,k){c._busy=false;setTimeout(function(){wander(c)},k*700)})}
-  new IntersectionObserver(function(a){vis=a[0].isIntersecting},{threshold:0}).observe(band);
-  var io=new IntersectionObserver(function(a){if(a[0].isIntersecting){io.disconnect();setTimeout(start,350)}},{threshold:.55});
-  io.observe(band);
+    if(em)em.classList.add('qb-sel')}
+  async function hold(){
+    C.forEach(function(c,k){setTimeout(function(){var b=B();run(c,function(){return go(c,{x:rnd(.06,.94)*b.width,y:rnd(.12,.88)*b.height},rnd(2600,3800))})},k*600)});
+    await wait(5200)}
+  async function deletePhase(){
+    if(em)em.classList.remove('qb-sel');
+    trash.classList.add('on');await wait(500);
+    var all=[];
+    for(var i=0;i<words.length;i++){all.push(del(i));await wait(rnd(230,330))}
+    await Promise.all(all);await wait(300);
+    trash.classList.remove('on');await wait(900)}
+  async function loop(){while(true){await gate();await typePhase();await gate();await hold();await deletePhase()}}
+  new IntersectionObserver(function(a){vis=a[0].isIntersecting},{threshold:.4}).observe(band);
+  loop();
 })();

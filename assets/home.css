@@ -499,3 +499,21 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
  .sv-ar{display:none}.sv-go::after{content:" →"}
 }
 .sv>span.mono{display:none}
+
+.qb-trash{position:absolute;left:50%;bottom:clamp(20px,4.2vw,56px);width:clamp(40px,3.6vw,54px);height:clamp(40px,3.6vw,54px);border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);display:grid;place-items:center;opacity:0;transform:translateX(-50%) scale(.8);transition:opacity .5s,transform .6s var(--ease);pointer-events:none}
+.qb-trash.on{opacity:1;transform:translateX(-50%) scale(1)}
+.qb-trash svg{width:52%;height:52%;overflow:visible}
+.qb-trash .lid{transform-origin:5px 7px}
+.qb-trash.hit{background:rgba(255,255,255,.18)}
+.qb-trash.hit .lid{animation:qbl .5s ease-out}
+@keyframes qbl{0%{transform:rotate(0)}35%{transform:rotate(-22deg) translateY(-1px)}100%{transform:rotate(0)}}
+/* About lists: same row rhythm and type scale in Services, Trajectory and Principles */
+.sv,.xr,.sk{padding-block:clamp(22px,2.4vw,36px)}
+.sv h3,.xr h3,.sk h3{font-stretch:114%;font-weight:250;font-size:clamp(26px,2.8vw,44px);letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
+.sv p,.xr .xd,.sk p{font-size:inherit;line-height:1.55;max-width:52ch;color:var(--ink2)}
+.sv .sv-x{color:var(--muted)}
+.xrole,.sv .tg span,.sv-go,.xy{font-size:12.5px}
+.sv:hover h3{color:var(--blue-t)}
+/* About: tighter, even vertical rhythm between sections */
+#profile,#services,#trajectory,#principles,#proof,#beyond{padding-block:clamp(64px,8vw,128px)}
+#profile .sec-h,#services .sec-h,#trajectory .sec-h,#principles .sec-h,#proof .sec-h,#beyond .sec-h{margin-bottom:clamp(32px,4.5vw,72px)}
