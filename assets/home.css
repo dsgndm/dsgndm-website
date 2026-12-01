@@ -414,3 +414,13 @@ html[data-theme="dark"] .about-photo canvas.pp{color:#F2F2F7}
  .sv{grid-template-columns:32px minmax(0,1fr) 24px;row-gap:8px}.sv p,.sv .tg{grid-column:2/3}.sv-ar{grid-row:1;grid-column:3}
  .tls{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* About: full-width quote band + one-line Principles heading */
+.qband{background:var(--ink);color:var(--bg);padding-block:clamp(72px,11vw,180px)}
+.qb-t{font-stretch:112%;font-weight:250;font-size:clamp(30px,6.2vw,112px);line-height:1.08;letter-spacing:-.035em;color:var(--bg);max-width:none}
+.qb-t em{font-style:normal;color:#9AA6FF}
+:root[data-theme="dark"] .qband{background:var(--bg2)}
+:root[data-theme="dark"] .qb-t{color:var(--ink)}
+:root[data-theme="dark"] .qb-t em{color:var(--blue-t)}
+.pr-sec .sec-h h2{white-space:nowrap;font-size:min(100px,calc((100vw - 2 * var(--pad)) / 13.4))}
+html[lang="es"] .pr-sec .sec-h h2{font-size:min(100px,calc((100vw - 2 * var(--pad)) / 16.5))}
