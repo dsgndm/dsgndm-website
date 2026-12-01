@@ -133,7 +133,7 @@ $("[data-reveal]:not(form)").forEach(function(el){var done=false;el.addEventList
 /* contact form: real send via Web3Forms, mailto fallback */
 var ES=document.documentElement.lang==="es";
 var TXT=ES?{sending:"Enviando…",sent:"Enviado",thanks:"Gracias, tu mensaje está en camino. Te responderé por email en breve.",send:"Enviar mensaje",fallback:"No se pudo enviar directamente: abriendo tu cliente de correo.",visitor:"un visitante",subject:"Contacto desde el portfolio de",replyTo:"Responder a",invalid:"Rellena tu nombre, un email válido y un mensaje."}
-:{sending:"Sending…",sent:"Sent",thanks:"Thanks — your message is on its way. I'll reply by email soon.",send:"Send message",fallback:"Could not send directly — opening your email client instead.",visitor:"a visitor",subject:"Portfolio contact from",replyTo:"Reply to",invalid:"Please fill in name, a valid email and a message."};
+:{sending:"Sending…",sent:"Sent",thanks:"Thanks, your message is on its way. I'll reply by email soon.",send:"Send message",fallback:"Could not send directly, so your email client is opening instead.",visitor:"a visitor",subject:"Portfolio contact from",replyTo:"Reply to",invalid:"Please fill in name, a valid email and a message."};
 var cf=$("#dmForm")[0];
 if(cf)cf.addEventListener("submit",function(e){e.preventDefault();
   var st=$(".fst",cf)[0],btn=$(".wbtn",cf)[0],lab=$(".fl",cf)[0];
@@ -148,7 +148,7 @@ if(cf)cf.addEventListener("submit",function(e){e.preventDefault();
     }).catch(function(){
       lab.textContent=TXT.send;btn.disabled=false;st.textContent=TXT.fallback;
       var to=cf.dataset.reveal.split("").reverse().join(""),n=cf.name.value.trim();
-      location.href="mailto:"+to+"?subject="+encodeURIComponent(TXT.subject+" "+(n||TXT.visitor))+"&body="+encodeURIComponent(cf.message.value.trim()+"\n\n— "+n+"\n"+TXT.replyTo+": "+cf.email.value.trim());
+      location.href="mailto:"+to+"?subject="+encodeURIComponent(TXT.subject+" "+(n||TXT.visitor))+"&body="+encodeURIComponent(cf.message.value.trim()+"\n\n"+n+"\n"+TXT.replyTo+": "+cf.email.value.trim());
     });
 });
 document.body.classList.add("pgin");
@@ -162,4 +162,46 @@ document.body.classList.add("pgin");
   });
   l.innerHTML=html;
   requestAnimationFrame(function(){l.classList.add("lin")});
+})();
+
+/* About quote band: Figma-style cursors type the sentence */
+(function(){
+  var band=document.querySelector('.qband');if(!band)return;
+  var p=band.querySelector('.qb-t');if(!p)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  var es=document.documentElement.lang==='es';
+  var labels=es?['Creatividad','Detalle','Empatía','Claridad']:['Creativity','Detail','Empathy','Clarity'];
+  var tints=['#ffffff','#C9D0FF','#ffffff','#ffffff'];
+  var full=p.textContent;p.setAttribute('aria-label',full);
+  var em=p.querySelector('em'),chars=[],tail=[];
+  function wrap(node,into){Array.from(node.childNodes).forEach(function(n){
+    if(n.nodeType===3){var f=document.createDocumentFragment();Array.from(n.textContent).forEach(function(ch){var s=document.createElement('span');s.className='qc';s.textContent=ch;s.setAttribute('aria-hidden','true');f.appendChild(s);into.push(s)});n.parentNode.replaceChild(f,n)}
+    else if(n.nodeType===1)wrap(n,n===em?tail:into)})}
+  wrap(p,chars);
+  band.classList.add('qb-live');
+  // 3 cursors share the sentence up to the highlighted word; the 4th takes the highlighted word
+  var N=chars.length,cuts=[0,Math.round(N/3),Math.round(2*N/3),N];
+  for(var c=1;c<3;c++){while(cuts[c]<N&&chars[cuts[c]].textContent!==' ')cuts[c]++;cuts[c]=Math.min(cuts[c]+1,N)}
+  var segs=[chars.slice(cuts[0],cuts[1]),chars.slice(cuts[1],cuts[2]),chars.slice(cuts[2],cuts[3]),tail];
+  var cur=labels.map(function(l,i){var e=document.createElement('div');e.className='qb-c';e.style.setProperty('--cc',tints[i]);e.setAttribute('aria-hidden','true');e.innerHTML='<svg viewBox="0 0 18 22"><path d="M2 1.5v15l4-3.6 3 6.5 2.6-1.2-3-6.3 5.4-.4z"/></svg><span>'+l+'</span>';p.appendChild(e);return e});
+  function pos(e,ch){var pr=p.getBoundingClientRect(),r=ch.getBoundingClientRect();e.style.transform='translate('+Math.round(r.right-pr.left-2)+'px,'+Math.round(r.bottom-pr.top-r.height*.25)+'px)'}
+  function run(){
+    var si=0;
+    (function seg(){
+      if(si>=segs.length){end();return}
+      var list=segs[si],e=cur[si],k=0;
+      if(!list.length){si++;seg();return}
+      pos(e,list[0]);requestAnimationFrame(function(){e.classList.add('show')});
+      var t=setInterval(function(){
+        var ch=list[k++];ch.classList.add('on');pos(e,ch);
+        if(k>=list.length){clearInterval(t);
+          if(si<3){var dx=(si%2?-1:1)*(40+Math.random()*50),dy=-30-Math.random()*40,m=/(-?\d+)px,\s*(-?\d+)px/.exec(e.style.transform);
+            setTimeout(function(){e.classList.add('away');e.style.transform='translate('+(+m[1]+dx)+'px,'+(+m[2]+dy)+'px)';e.classList.remove('show')},180)}
+          si++;setTimeout(seg,si===3?260:200)}
+      },es?34:42);
+    })();
+  }
+  function end(){if(em)em.classList.add('qb-sel')}
+  var io=new IntersectionObserver(function(es_){if(es_[0].isIntersecting){io.disconnect();setTimeout(run,450)}},{threshold:.55});
+  io.observe(band);
 })();

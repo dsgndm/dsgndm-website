@@ -6,9 +6,9 @@ const TXT = ES ? {
   send: 'Enviar mensaje', fallback: 'No se pudo enviar directamente: abriendo tu cliente de correo.', visitor: 'un visitante', subject: 'Contacto desde el portfolio de',
   replyTo: 'Responder a'
 } : {
-  notConnected: 'Form not connected yet — email dsgndm@gmail.com directly for now.',
-  sending: 'Sending…', sendingMsg: 'Sending your message…', sent: 'Sent', thanks: "Thanks — your message is on its way. I'll reply by email soon.",
-  send: 'Send message', fallback: 'Could not send directly — opening your email client instead.', visitor: 'a visitor', subject: 'Portfolio contact from',
+  notConnected: 'Form not connected yet. Email dsgndm@gmail.com directly for now.',
+  sending: 'Sending…', sendingMsg: 'Sending your message…', sent: 'Sent', thanks: "Thanks, your message is on its way. I'll reply by email soon.",
+  send: 'Send message', fallback: 'Could not send directly, so your email client is opening instead.', visitor: 'a visitor', subject: 'Portfolio contact from',
   replyTo: 'Reply to'
 };
 
@@ -620,7 +620,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const replyTo = contactForm.email.value.trim();
         const message = contactForm.message.value.trim();
         const subject = encodeURIComponent(`${TXT.subject} ${name || TXT.visitor}`);
-        const body = encodeURIComponent(`${message}\n\n— ${name}\n${TXT.replyTo}: ${replyTo}`);
+        const body = encodeURIComponent(`${message}\n\n${name}\n${TXT.replyTo}: ${replyTo}`);
         if (status) status.textContent = TXT.fallback;
         window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       }

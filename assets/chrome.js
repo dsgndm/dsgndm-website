@@ -23,7 +23,7 @@ $("[data-reveal]:not(form)").forEach(function(el){var done=false;el.addEventList
 /* contact form: real send via Web3Forms, mailto fallback */
 var ES=document.documentElement.lang==="es";
 var TXT=ES?{sending:"Enviando…",sent:"Enviado",thanks:"Gracias, tu mensaje está en camino. Te responderé por email en breve.",send:"Enviar mensaje",fallback:"No se pudo enviar directamente: abriendo tu cliente de correo.",visitor:"un visitante",subject:"Contacto desde el portfolio de",replyTo:"Responder a",invalid:"Rellena tu nombre, un email válido y un mensaje."}
-:{sending:"Sending…",sent:"Sent",thanks:"Thanks — your message is on its way. I'll reply by email soon.",send:"Send message",fallback:"Could not send directly — opening your email client instead.",visitor:"a visitor",subject:"Portfolio contact from",replyTo:"Reply to",invalid:"Please fill in name, a valid email and a message."};
+:{sending:"Sending…",sent:"Sent",thanks:"Thanks, your message is on its way. I'll reply by email soon.",send:"Send message",fallback:"Could not send directly, so your email client is opening instead.",visitor:"a visitor",subject:"Portfolio contact from",replyTo:"Reply to",invalid:"Please fill in name, a valid email and a message."};
 var cf=$("#dmForm")[0];
 if(cf)cf.addEventListener("submit",function(e){e.preventDefault();
   var st=$(".fst",cf)[0],btn=$(".wbtn",cf)[0],lab=$(".fl",cf)[0];
@@ -38,7 +38,7 @@ if(cf)cf.addEventListener("submit",function(e){e.preventDefault();
     }).catch(function(){
       lab.textContent=TXT.send;btn.disabled=false;st.textContent=TXT.fallback;
       var to=cf.dataset.reveal.split("").reverse().join(""),n=cf.name.value.trim();
-      location.href="mailto:"+to+"?subject="+encodeURIComponent(TXT.subject+" "+(n||TXT.visitor))+"&body="+encodeURIComponent(cf.message.value.trim()+"\n\n— "+n+"\n"+TXT.replyTo+": "+cf.email.value.trim());
+      location.href="mailto:"+to+"?subject="+encodeURIComponent(TXT.subject+" "+(n||TXT.visitor))+"&body="+encodeURIComponent(cf.message.value.trim()+"\n\n"+n+"\n"+TXT.replyTo+": "+cf.email.value.trim());
     });
 });
 })();

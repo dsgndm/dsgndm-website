@@ -1,5 +1,5 @@
 /* ============================================================
-   dsgn·dm — Diego Moreno · UX/UI & Product Designer
+   dsgn·dm - Diego Moreno · UX/UI & Product Designer
    Design system: tokens, layout, components
    ============================================================ */
 
@@ -687,7 +687,7 @@ footer.site-footer a:hover{ color: var(--volt); }
 .mnav-list a:hover{ color: var(--volt); }
 
 
-/* ================= FLAGSHIP CASE LAYOUT — full-bleed images (Whizzle, Ayucell) ================= */
+/* ================= FLAGSHIP CASE LAYOUT - full-bleed images (Whizzle, Ayucell) ================= */
 .flag-wrap{ padding-bottom: clamp(56px,7vw,96px); border-bottom:1px solid var(--line); }
 .flag-step{ padding-top: clamp(64px,9vw,128px); }
 .flag-text{
@@ -751,7 +751,7 @@ footer.site-footer a:hover{ color: var(--volt); }
 .next-arrow svg path{ stroke: var(--ink); }
 
 
-/* ================= HOME WORK GRID — image-led cards ================= */
+/* ================= HOME WORK GRID - image-led cards ================= */
 .work-grid{ gap: clamp(18px,2.25vw,32px) clamp(14px,1.75vw,24px); background:none; border:none; }
 .work-grid .case-card{ background:none; padding:0; min-height:0; gap:18px; overflow:visible; }
 .work-grid .case-media{ aspect-ratio: 3/2; border:none; }
@@ -773,7 +773,7 @@ footer.site-footer a:hover{ color: var(--volt); }
 .theme-chinatours{ --paper:#F3F0EB; --paper-alt:#E9E4DD; --card:#FBF9F6; --line:#D6D0C7; --line-soft:#E2DDD5; --muted:#5F6173; --volt:#960B2A; --volt-10:rgba(150,11,42,.08); --volt-20:rgba(150,11,42,.16); --on-volt:#FFFFFF; }
 
 
-/* ================= v2 ADDITIONS — language switch, sister site, 404 ================= */
+/* ================= v2 ADDITIONS - language switch, sister site, 404 ================= */
 .lang{ display:inline-flex; align-items:center; gap:2px; font-family:var(--font-mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; }
 .lang a{ padding:6px 7px; color:var(--muted); border:1px solid transparent; }
 .lang a:hover{ color:var(--volt); }
@@ -1492,7 +1492,7 @@ footer.site-footer{ display:block; padding:clamp(40px,6vw,72px) var(--edge) 28px
   .st img{ width:calc((100cqw - 48px) * .5556); max-width:none; height:100%; left:0; right:auto; }
 }
 
-/* Vertical accordion: fully light — closed rows sit as soft tint, the open row lifts as white */
+/* Vertical accordion: fully light - closed rows sit as soft tint, the open row lifts as white */
 .vr{ background:rgba(31,34,54,.05); }
 .vr.on{ background:var(--card); box-shadow:0 24px 48px -26px rgba(31,34,54,.3), 0 2px 6px rgba(31,34,54,.05); }
 .vr:not(.on):hover{ background:rgba(31,34,54,.08); }
@@ -1507,7 +1507,7 @@ footer.site-footer{ display:block; padding:clamp(40px,6vw,72px) var(--edge) 28px
 .inf{ transition:opacity .15s ease, transform .2s ease, visibility 0s .15s; }
 @media (max-width:800px){ .st{ transition:height .6s cubic-bezier(.4,0,.2,1); } }
 
-/* Mobile / touch: no accordion — every item is a direct link (one tap goes to the case) */
+/* Mobile / touch: no accordion - every item is a direct link (one tap goes to the case) */
 @media (max-width:800px){
   .vl{ height:auto; }
   .vr,.vr.on{ height:auto; background:var(--card); box-shadow:0 14px 30px -22px rgba(31,34,54,.3); transition:none; }
