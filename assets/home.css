@@ -645,11 +645,19 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 @media (max-width:900px){.hdr .logo{padding:0 18px;min-height:46px}.hdr .menu-b{padding:0 18px;min-height:46px}}
 
 /* ===== hero on blue (prototype /hero-blue.html) ===== */
-.hb{background:#1E33FF;color:#fff;position:relative;overflow:hidden;--ink:#fff;--ink2:rgba(255,255,255,.86);--muted:rgba(255,255,255,.7)}
+.hb{background:#1E33FF;color:#fff;position:relative;overflow:hidden}
 .hb.ct-hero{padding:0}
 .hb .qb-dots{opacity:.9}
 .hb .hero{position:relative;z-index:2;background:none}
 .hb .hero .label,.hb .hero-name,.hb .hero-p,.hb .hero-p b{color:#fff}
+.hb .hero-p{color:rgba(255,255,255,.88)}
+.hb .fc-name{color:rgba(255,255,255,.88)}
+.hb .fig-bar,.hb .fig-bar *:not(.fig-av):not(.fig-share){color:#fff}
+.hb .fig-layer,.hb .fig-layer span{color:rgba(255,255,255,.88)}
+.hb .fig-layer.in{color:#fff}
+.hb .fig-layer.on{background:rgba(255,255,255,.16);color:#fff}
+.hb .fig-size{background:#fff;color:#1E33FF}
+.hb .fig-marq{border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.1)}
 .hb .hero-sel{border-color:#fff}.hb .hero-sel i{border-color:#fff}.hb .hero-sel-label{background:#fff;color:#1E33FF}
 .hb-swap{font-size:clamp(30px,3.6vw,56px);margin:0 0 18px;text-align:left}
 .hb .btn{background:#fff;color:#1E33FF}.hb .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
@@ -663,6 +671,6 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 .hb .lg-fill{fill:#fff}.hb .lg-s{stroke:#fff}
 .hb .fig-sel,.hb .fig-hl{border-color:#fff}.hb .fig-sel i,.hb .fig-nodes i,.hb .hero-sel i{border-color:#fff}
 .hb .fig-tool{color:rgba(255,255,255,.9)}.hb .fig-sep{background:rgba(255,255,255,.25)}
-.hb .qb-trash{left:min(46%,590px);right:auto;top:46%;bottom:auto}
+.hb .qb-trash{left:auto;right:calc(var(--pad) + 6px);top:590px;bottom:auto}
 .hb .fig-cursor.me .fig-nm{background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.12))}
 .hb-page .hdr .logo .gb{fill:color-mix(in srgb,var(--blue-t) calc(var(--tt,1)*100%),#fff)}
