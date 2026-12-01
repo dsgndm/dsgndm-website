@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/services.html",
+      "destination": "/about.html#services",
+      "permanent": true
+    },
+    {
+      "source": "/es/services.html",
+      "destination": "/es/about.html#services",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/img/(.*)",
