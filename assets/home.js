@@ -196,7 +196,7 @@ document.body.classList.add("pgin");
   function go(c,to,ms,onf){
     if(!c._p){var b=B();c._p={x:b.width+40,y:rnd(40,b.height-40)};if(Math.random()<.5)c._p.x=-40;c.style.transform='translate('+c._p.x+'px,'+c._p.y+'px)'}
     var from=c._p,dx=to.x-from.x,dy=to.y-from.y,d=Math.hypot(dx,dy);
-    ms=Math.max(520,Math.min(ms*(.5+d/520),2800));
+    ms=Math.max(300,Math.min(ms*(.35+d/760),1500));
     var bend=(Math.random()<.5?-1:1)*Math.min(70,d*.2),cx=(from.x+to.x)/2-dy/(d||1)*bend,cy=(from.y+to.y)/2+dx/(d||1)*bend;
     c.style.opacity=1;var t0=performance.now();
     return new Promise(function(res){(function f(now){
@@ -204,7 +204,7 @@ document.body.classList.add("pgin");
       c.style.transform='translate('+x+'px,'+y+'px)';
       if(onf)onf(x,y,k);
       if(k<1)requestAnimationFrame(f);else{c._p=to;res()}})(t0)})}
-  function click(c){c.classList.remove('down');void c.offsetWidth;c.classList.add('down');return wait(170)}
+  function click(c){c.classList.remove('down');void c.offsetWidth;c.classList.add('down');return wait(110)}
   function box(g){
     var b=B(),r1=g[0].getBoundingClientRect(),r2=g[g.length-1].getBoundingClientRect();
     var x=Math.min(r1.left,r2.left)-b.left-4,y=Math.min(r1.top,r2.top)-b.top+2,w=Math.max(r1.right,r2.right)-b.left+4-x,h=Math.max(r1.bottom,r2.bottom)-b.top-2-y;
@@ -213,41 +213,41 @@ document.body.classList.add("pgin");
     var g=words[i],c=C[i%C.length];
     return run(c,async function(){
       var sel=box([g[0]]);
-      await go(c,pt(g[0],rnd(.45,.75),rnd(.7,.95)),rnd(1000,1500));
+      await go(c,pt(g[0],rnd(.45,.75),rnd(.7,.95)),rnd(520,800));
       sel.classList.add('on');await click(c);
       g.forEach(function(w){w.classList.add('on')});
-      await wait(380);sel.classList.remove('on');setTimeout(function(){sel.remove()},350)})}
+      await wait(220);sel.classList.remove('on');setTimeout(function(){sel.remove()},350)})}
   function del(i){
     var g=words[i],c=C[i%C.length];
     return run(c,async function(){
       var sel=box(g);
-      await go(c,pt(g[0],.5,.8),rnd(800,1200));
+      await go(c,pt(g[0],.5,.8),rnd(450,700));
       sel.classList.add('on');await click(c);
       var s0={x:c._p.x,y:c._p.y},tp=pt(trash,.5,.5);
       g.forEach(function(w){w.style.transition='none'});sel.classList.remove('on');setTimeout(function(){sel.remove()},300);
-      await go(c,tp,rnd(1000,1400),function(x,y,k){
+      await go(c,tp,rnd(550,850),function(x,y,k){
         var s=1-.8*k,dx=x-s0.x,dy=y-s0.y;
         g.forEach(function(w){w.style.transform='translate('+dx+'px,'+dy+'px) scale('+s+')';w.style.opacity=k>.82?String(Math.max(0,1-(k-.82)/.18)):'1'})});
-      trash.classList.add('hit');setTimeout(function(){trash.classList.remove('hit')},520);
+      trash.classList.add('hit');setTimeout(function(){trash.classList.remove('hit')},400);
       g.forEach(function(w){w.classList.remove('on');w.style.transform='';w.style.opacity=''});
       void g[0].offsetWidth;g.forEach(function(w){w.style.transition=''})})}
   var vis=false;
   async function gate(){while(!vis)await wait(300)}
   async function typePhase(){
     var last=null;
-    for(var i=0;i<words.length;i++){last=place(i);await wait(rnd(300,420))}
-    await last;await wait(250);
+    for(var i=0;i<words.length;i++){last=place(i);await wait(rnd(110,170))}
+    await last;await wait(150);
     if(em)em.classList.add('qb-sel')}
   async function hold(){
-    C.forEach(function(c,k){setTimeout(function(){var b=B();run(c,function(){return go(c,{x:rnd(.06,.94)*b.width,y:rnd(.12,.88)*b.height},rnd(2600,3800))})},k*600)});
-    await wait(5200)}
+    C.forEach(function(c,k){setTimeout(function(){var b=B();run(c,function(){return go(c,{x:rnd(.06,.94)*b.width,y:rnd(.12,.88)*b.height},rnd(1500,2300))})},k*300)});
+    await wait(2600)}
   async function deletePhase(){
     if(em)em.classList.remove('qb-sel');
-    trash.classList.add('on');await wait(500);
+    trash.classList.add('on');await wait(300);
     var all=[];
-    for(var i=0;i<words.length;i++){all.push(del(i));await wait(rnd(230,330))}
-    await Promise.all(all);await wait(300);
-    trash.classList.remove('on');await wait(900)}
+    for(var i=0;i<words.length;i++){all.push(del(i));await wait(rnd(90,140))}
+    await Promise.all(all);await wait(150);
+    trash.classList.remove('on');await wait(450)}
   async function loop(){while(true){await gate();await typePhase();await gate();await hold();await deletePhase()}}
   new IntersectionObserver(function(a){vis=a[0].isIntersecting},{threshold:.4}).observe(band);
   loop();
