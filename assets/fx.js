@@ -107,8 +107,8 @@
     }
     async function makeComponent(id, host, label) {
       await run(C.me, async () => {
-        setTool('move'); const rr = rows[id]; await go(C.me, rr.getBoundingClientRect().width ? P(rr, .55, .5) : P(host, .5, .1), 1200); await click(C.me);
-        menu.querySelector('span').textContent = label || 'Create component'; const p = C.me._p; menu.style.transform = `translate(${p.x + 12}px,${p.y + 14}px)`; menu.style.opacity = 1; await wait(900); await click(C.me);
+        setTool('move'); const rr = rows[id]; await go(C.me, rr.getBoundingClientRect().width ? P(rr, .55, .5) : P(host, .5, .1), 900); await click(C.me);
+        menu.querySelector('span').textContent = label || (document.documentElement.lang === 'es' ? 'Crear componente' : 'Create component'); const p = C.me._p; menu.style.transform = `translate(${p.x + 12}px,${p.y + 14}px)`; menu.style.opacity = 1; await wait(650); await click(C.me);
         menu.style.opacity = 0; host.classList.add('is-comp'); rr.classList.add('comp'); rr.querySelector('svg').outerHTML = diamond;
         await wait(500);
       });
@@ -159,7 +159,7 @@
     }
     async function trace(c, path, stroke, from, to, ms, nodes) {
       const L = path.getTotalLength(), ptAt = f => { const q = path.getPointAtLength(f * L), m = path.getScreenCTM(), s = new DOMPoint(q.x, q.y).matrixTransform(m), h = hero.getBoundingClientRect(); return { x: s.x - h.left, y: s.y - h.top }; };
-      await go(c, ptAt(from), 800);
+      await go(c, ptAt(from), 450);
       stroke.style.setProperty('--sc', getComputedStyle(c).getPropertyValue('--c')); stroke.style.strokeDashoffset = -from * 1000;
       const t0 = performance.now(); let made = 0;
       await new Promise(res => { (function f(now) {
@@ -171,18 +171,17 @@
     const nodesBox = canvas.querySelector('.fig-nodes');
     async function epLogo() {
       await resetAll(); eps.logo.classList.add('show');
-      await enter(['me', 'cr', 'de', 'sy', 'em']);
       await draw(C.me, 'lg', { tool: 'pen' });
       const wrap = els.lg, svg = wrap.querySelector('svg'); const strokes = [...svg.querySelectorAll('.lg-s')];
       const pathOf = i => svg.querySelectorAll('.lg-fill')[i];
       const ord = [C.cr, C.de, C.sy, C.em], idx = [0, 1, 2, 3];
       rows.lgA.classList.add('in'); rows.lgB.classList.add('in'); hl('lgA');
       const base = canvas.querySelector('.fig-ep[data-ep="logo"]');
-      await Promise.all(strokes.map((st, k) => { const pi = +st.dataset.i, h = +st.dataset.h; return run(ord[k], () => trace(ord[k], pathOf(pi), st, h ? .5 : 0, h ? 1 : .5, rnd(2400, 3200))); }));
-      hl(null); await wait(1100);
+      await Promise.all(strokes.map((st, k) => { const pi = +st.dataset.i, h = +st.dataset.h; return run(ord[k], () => trace(ord[k], pathOf(pi), st, h ? .5 : 0, h ? 1 : .5, rnd(1100, 1500))); }));
+      hl(null); await wait(450);
       await run(C.me, async () => { setTool('move'); await go(C.me, P(rows.lgC, .5, .5), 1000); await click(C.me); rows.lgC.classList.add('in'); hl('lgC'); wrap.classList.add('filled'); });
-      await wait(900); await makeComponent('lg', wrap);
-      await wait(rnd(1100, 1600));
+      await wait(500); await makeComponent('lg', wrap);
+      await wait(rnd(3400, 3900));
     }
     async function epDS() {
       await resetAll(); eps.ds.classList.add('show');
@@ -212,13 +211,13 @@
     }
     Object.keys(all).forEach(k => { if (all[k] === C[k]) wander(all[k]); });
     (async function loop() {
-      await wait(1200);
+      await wait(150);
       let n = 0;
       while (true) {
         await gate();
-        const which = qep || ['logo', 'ds', 'card'][n % 3];
+        const which = qep || 'logo';
         try { await (which === 'logo' ? epLogo() : which === 'ds' ? epDS() : epCard()); } catch (e) { console.error('fig', e); await wait(1500); }
-        if (Math.random() < .3) { try { await interlude(); } catch (e) { console.error('fig', e); } }
+        if (false) { try { await interlude(); } catch (e) { console.error('fig', e); } }
         n++;
       }
     })();
