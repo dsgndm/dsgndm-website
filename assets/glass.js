@@ -68,7 +68,7 @@ function sample(el){
 }
 function paint(el){
   var g=el._g;if(g==null)return;var t=el._t==null?g:el._t;t+=(g-t)*.09;if(Math.abs(g-t)<.002)t=g;if(t===el._t&&el._p)return;el._t=t;el._p=1;
-  var s=Math.round(t*255);
+  var s=Math.round(t*255);el.style.setProperty("--tt",t.toFixed(3));
   el.style.setProperty("--gt","rgb("+Math.round(255-241*t)+","+Math.round(255-239*t)+","+Math.round(255-223*t)+")");
   el.style.setProperty("--gs","0 1px 7px rgba("+s+","+s+","+s+","+(.35+t*.15).toFixed(2)+")");
 }

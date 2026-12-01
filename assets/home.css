@@ -625,19 +625,44 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
   color:var(--gt,var(--ink));text-shadow:var(--gs,none);
   background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.07));
   -webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(1.08);backdrop-filter:blur(14px) saturate(1.7) brightness(1.08);
-  border:1px solid rgba(255,255,255,.45);border-radius:999px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.15),0 8px 26px rgba(8,10,40,.16)}
-.hdr .logo{padding:9px 22px;justify-self:start;display:flex;align-items:center}
-.hdr .nav{padding:5px;gap:2px;justify-self:center}
-.hdr .nav a{color:inherit;padding:9px 16px;border-radius:999px}
+  border:1px solid rgba(255,255,255,.2);border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 26px rgba(8,10,40,.14)}
+.hdr .logo{padding:0 24px;min-height:52px;justify-self:start;display:flex;align-items:center}
+.hdr .nav{padding:6px;gap:4px;justify-self:center;align-items:center}
+.hdr .nav a{color:inherit;min-height:40px;padding:0 18px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.hdr .nav a.nav-home{width:40px;padding:0}
 .hdr .nav a::after{display:none}
 .hdr .nav a:hover,.hdr .nav a[aria-current]{background:color-mix(in srgb,currentColor 13%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
-.hdr .hr{padding:5px 5px 5px 20px;gap:14px}
-.hdr .lang{color:inherit}.hdr .lang span,.hdr .lang a{opacity:.65}.hdr .lang .on{color:inherit;opacity:1}
+.hdr .hr{padding:6px 6px 6px 22px;gap:14px;min-height:52px;align-items:center}
+.hdr .hr .btn{min-height:40px;padding:0 20px;display:inline-flex;align-items:center}
+.hdr .lang{color:inherit;gap:10px}.hdr .lang a,.hdr .lang a:hover,.hdr .lang a[aria-current="true"]{color:inherit}.hdr .lang a{opacity:.72;font-weight:500}.hdr .lang a:hover{opacity:1}.hdr .lang a[aria-current="true"]{opacity:1;font-weight:700}
 .hdr .thm{box-shadow:inset 0 0 0 1px currentColor;opacity:.9}.hdr .thm::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px currentColor}
-.hdr .menu-b{padding:10px 20px}
+.hdr .menu-b{padding:0 20px;min-height:44px}
 .qband .fig-cursor .fig-nm,.ct-hero .fig-cursor .fig-nm{padding:9px 15px;border-radius:999px;font-size:12px;top:20px;color:var(--gt,#fff);text-shadow:var(--gs,0 1px 6px rgba(0,0,0,.35));
   background:linear-gradient(135deg,color-mix(in srgb,var(--c) 66%,transparent),color-mix(in srgb,var(--c) 30%,transparent));
   -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
   border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(8,10,40,.3)}
-@media (max-width:900px){.hdr .logo{padding:7px 16px}.hdr .menu-b{padding:9px 18px}}
+@media (max-width:900px){.hdr .logo{padding:0 18px;min-height:46px}.hdr .menu-b{padding:0 18px;min-height:46px}}
+
+/* ===== hero on blue (prototype /hero-blue.html) ===== */
+.hb{background:#1E33FF;color:#fff;position:relative;overflow:hidden;--ink:#fff;--ink2:rgba(255,255,255,.86);--muted:rgba(255,255,255,.7)}
+.hb.ct-hero{padding:0}
+.hb .qb-dots{opacity:.9}
+.hb .hero{position:relative;z-index:2;background:none}
+.hb .hero .label,.hb .hero-name,.hb .hero-p,.hb .hero-p b{color:#fff}
+.hb .hero-sel{border-color:#fff}.hb .hero-sel i{border-color:#fff}.hb .hero-sel-label{background:#fff;color:#1E33FF}
+.hb-swap{font-size:clamp(30px,3.6vw,56px);margin:0 0 18px;text-align:left}
+.hb .btn{background:#fff;color:#1E33FF}.hb .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.hb .stats{color:#fff;border-color:rgba(255,255,255,.25)}.hb .stat,.hb .stat span,.hb .stat b{color:#fff;border-color:rgba(255,255,255,.25)}
+/* the Figma canvas melts into the blue: no box, no solid surfaces */
+.hb .fig-win{background:transparent;border:0;box-shadow:none;border-radius:0}
+.hb .fig-bar,.hb .fig-layers{border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.8)}
+.hb .fig-layers h4{color:rgba(255,255,255,.6)}
+.hb .fig-canvas{background:transparent}
+.hb .hero .fig-cursor:not(.me){visibility:hidden}
+.hb .lg-fill{fill:#fff}.hb .lg-s{stroke:#fff}
+.hb .fig-sel,.hb .fig-hl{border-color:#fff}.hb .fig-sel i,.hb .fig-nodes i,.hb .hero-sel i{border-color:#fff}
+.hb .fig-tool{color:rgba(255,255,255,.9)}.hb .fig-sep{background:rgba(255,255,255,.25)}
+.hb .qb-trash{left:min(46%,590px);right:auto;top:46%;bottom:auto}
+.hb .fig-cursor.me .fig-nm{background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.12))}
+.hb-page .hdr .logo .gb{fill:color-mix(in srgb,var(--blue-t) calc(var(--tt,1)*100%),#fff)}
