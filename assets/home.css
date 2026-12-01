@@ -458,3 +458,5 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 }
 
 @media (min-width:901px){.sv{grid-template-columns:48px minmax(0,4fr) minmax(0,4fr) minmax(0,4fr) 32px;row-gap:10px}}
+.nav{align-items:center}.nav .nav-home{display:inline-flex;align-items:center}
+.nav .nav-home svg{display:block}
