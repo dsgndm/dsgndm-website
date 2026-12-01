@@ -19,7 +19,7 @@
     const C = {}; Object.keys(all).forEach(k => { C[k] = avail.includes(k) ? all[k] : all[fb[k]]; });
     Object.values(all).forEach(c => { c._n = 0; c._q = Promise.resolve(); c._p = { x: hero.clientWidth + 30, y: 80 + Math.random() * 300 }; c.style.transform = `translate(${c._p.x}px,${c._p.y}px)`; });
     const rnd = (a, b) => a + Math.random() * (b - a);
-    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const wait = ms => new Promise(r => setTimeout(r, ms * .72));
     const frame = () => new Promise(r => requestAnimationFrame(r));
     let live = true; new IntersectionObserver(e => { live = e[0].isIntersecting; }).observe(hero);
     const gate = async () => { while (!live || document.hidden) await wait(300); };
@@ -86,14 +86,14 @@
         await go(c, { x: ra.x + ra.w + 14, y: (ra.y + ra.h + rb.y) / 2 }, rnd(800, 1100));
         const gap = rb.y - (ra.y + ra.h), q = toCanvas({ x: ra.x, y: ra.y + ra.h });
         Object.assign(ms.style, { left: q.x + 'px', top: q.y + 'px', width: ra.w + 'px', height: Math.max(6, gap) + 'px', opacity: 1 });
-        ms.querySelector('b').textContent = dpx(gap); await wait(1300); ms.style.opacity = 0;
+        ms.querySelector('b').textContent = dpx(gap); await wait(800); ms.style.opacity = 0;
       });
     }
     function selectEl(c, id, txt) {
       return run(c, async () => {
         const r = R(els[id]); await go(c, { x: r.x + r.w * .5, y: r.y + r.h * .5 }, rnd(600, 900)); await click(c);
         const q = toCanvas(r); Object.assign(sel.style, { left: q.x + 'px', top: q.y + 'px', width: r.w + 'px', height: r.h + 'px', opacity: 1 });
-        sel.querySelector('.fig-size').textContent = txt || `${dpx(r.w)} × ${dpx(r.h)}`; hl(id); await wait(1200); sel.style.opacity = 0; hl(null);
+        sel.querySelector('.fig-size').textContent = txt || `${dpx(r.w)} × ${dpx(r.h)}`; hl(id); await wait(700); sel.style.opacity = 0; hl(null);
       });
     }
     function comment(c, id) {
@@ -102,7 +102,7 @@
         await go(c, { x: r.x + r.w * .85, y: r.y + r.h * .4 }, rnd(900, 1200)); setTool('comment'); await click(c);
         pinTxt.textContent = msgs[Math.floor(Math.random() * msgs.length)] || '';
         pin.style.left = r.x - cv.x + r.w * .85 + 'px'; pin.style.top = r.y - cv.y + r.h * .4 + 'px'; pin.classList.add('on');
-        await wait(2200); pin.classList.remove('on'); setTool('move');
+        await wait(1200); pin.classList.remove('on'); setTool('move');
       });
     }
     async function makeComponent(id, host, label) {
@@ -120,9 +120,9 @@
         await gate();
         if (c._n === 0 && c.style.opacity === '1') {
           const cv = CR(); const to = { x: cv.x + rnd(.12, .9) * cv.w, y: cv.y + rnd(.12, .9) * cv.h };
-          await run(c, () => go(c, to, rnd(1300, 2400)));
+          await run(c, () => go(c, to, rnd(800, 1500)));
         }
-        await wait(rnd(500, 1800));
+        await wait(rnd(250, 800));
       }
     }
     const enter = (keys) => Promise.all(keys.map(async (k, i) => { const cv = CR(); const c = C[k]; await wait(i * 180); if (c.style.opacity !== '1') { c._p = { x: cv.x + cv.w + 40, y: cv.y + rnd(20, cv.h - 20) }; c.style.transform = `translate(${c._p.x}px,${c._p.y}px)`; } await run(c, () => go(c, { x: cv.x + rnd(.15, .85) * cv.w, y: cv.y + rnd(.15, .85) * cv.h }, rnd(800, 1300))); }));
@@ -155,7 +155,7 @@
       await makeComponent('card', els.card);
       eps.card.classList.remove('guides');
       await Promise.all([measure(C.de, 'title', 'desc'), selectEl(C.sy, 'body', 'Auto layout ↓ · 8'), comment(C.em, 'btn')]);
-      await wait(rnd(2200, 3200));
+      await wait(rnd(800, 1300));
     }
     async function trace(c, path, stroke, from, to, ms, nodes) {
       const L = path.getTotalLength(), ptAt = f => { const q = path.getPointAtLength(f * L), m = path.getScreenCTM(), s = new DOMPoint(q.x, q.y).matrixTransform(m), h = hero.getBoundingClientRect(); return { x: s.x - h.left, y: s.y - h.top }; };
@@ -182,7 +182,7 @@
       hl(null); await wait(1100);
       await run(C.me, async () => { setTool('move'); await go(C.me, P(rows.lgC, .5, .5), 1000); await click(C.me); rows.lgC.classList.add('in'); hl('lgC'); wrap.classList.add('filled'); });
       await wait(900); await makeComponent('lg', wrap);
-      await wait(rnd(3000, 4200));
+      await wait(rnd(1100, 1600));
     }
     async function epDS() {
       await resetAll(); eps.ds.classList.add('show');
@@ -195,10 +195,10 @@
       await Promise.all([pHead, pCol, pTy, pSp]);
       await makeComponent('ds', els.ds, 'Publish library');
       await Promise.all([selectEl(C.sy, 'colors', 'Color styles · 5'), comment(C.em, 'sp')]);
-      await wait(rnd(2200, 3200));
+      await wait(rnd(800, 1300));
     }
     async function interlude() {
-      await run(C.me, async () => { setTool('text'); await go(C.me, P(name, rnd(.35, .6), .5), rnd(1100, 1500)); await click(C.me); nameSel.classList.add('in'); await wait(1700); nameSel.classList.remove('in'); setTool('move'); });
+      await run(C.me, async () => { setTool('text'); await go(C.me, P(name, rnd(.35, .6), .5), rnd(1100, 1500)); await click(C.me); nameSel.classList.add('in'); await wait(1000); nameSel.classList.remove('in'); setTool('move'); });
     }
 
     /* ---------- boot ---------- */
@@ -218,7 +218,7 @@
         await gate();
         const which = qep || ['logo', 'ds', 'card'][n % 3];
         try { await (which === 'logo' ? epLogo() : which === 'ds' ? epDS() : epCard()); } catch (e) { console.error('fig', e); await wait(1500); }
-        if (Math.random() < .6) { try { await interlude(); } catch (e) { console.error('fig', e); } }
+        if (Math.random() < .3) { try { await interlude(); } catch (e) { console.error('fig', e); } }
         n++;
       }
     })();
