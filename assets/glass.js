@@ -98,9 +98,9 @@ requestAnimationFrame(loop);
     d.innerHTML='<div class="list"></div><button type="button" aria-expanded="false"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="12" cy="12" r="10"/><circle class="p" cx="12" cy="12" r="10"/></svg><span class="nm"></span><span class="pct">0%</span><svg class="up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
     var place=function(){var h=document.querySelector('.hdr'),nv=h&&h.querySelector('.nav'),hr=h&&h.querySelector('.hr');
       var fits=false;
-      if(nv&&hr&&innerWidth>=1100){var nr=nv.getBoundingClientRect(),hl=hr.getBoundingClientRect().left;fits=hl-nr.right>=192+8+8}
-      if(fits){if(d.parentNode!==h)h.insertBefore(d,nv.nextSibling);d.classList.add('inhdr');d.style.setProperty('--nw',nv.offsetWidth+'px')}
-      else{if(d.parentNode!==document.body)document.body.appendChild(d);d.classList.remove('inhdr');d.style.removeProperty('--nw')}};
+      if(nv&&hr&&innerWidth>=1100){var nr=nv.getBoundingClientRect(),hb=h.getBoundingClientRect(),cx=(hb.left+hb.right)/2,dw=d.classList.contains('inhdr')?d.offsetWidth:194,lg=h.querySelector('.logo').getBoundingClientRect().right,hl=hr.getBoundingClientRect().left;fits=cx+(nr.width+dw+8)/2<=hl-8&&cx-(nr.width+dw+8)/2>=lg+8}
+      if(fits){if(d.parentNode!==h)h.insertBefore(d,nv.nextSibling);d.classList.add('inhdr');d.style.setProperty('--nw',nv.offsetWidth+'px');h.style.setProperty('--dw',d.offsetWidth+'px')}
+      else{if(d.parentNode!==document.body)document.body.appendChild(d);d.classList.remove('inhdr');d.style.removeProperty('--nw');if(h)h.style.removeProperty('--dw')}};
     d.classList.remove('inhdr');document.body.appendChild(d);place();setTimeout(place,400);addEventListener('resize',place);
     var list=d.querySelector('.list'),btn=d.querySelector('button'),nm=d.querySelector('.nm'),pc=d.querySelector('.pct'),rp=d.querySelector('.ring .p'),links=[];
     secs.forEach(function(s){var a=document.createElement('a');a.href='#';a.textContent=s._lbl;a.addEventListener('click',function(e){e.preventDefault();s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});d.classList.remove('open');btn.setAttribute('aria-expanded','false')});list.appendChild(a);links.push(a)});
