@@ -891,3 +891,6 @@ body[class*="theme-"] .case-meta-row div span{opacity:.9}
 .lp-f figcaption span{font-size:14px;line-height:1.5;color:var(--muted)}
 @media (max-width:900px){.lp-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad) 8px;scrollbar-width:none}.lp-strip::-webkit-scrollbar{display:none}.lp-f{flex:0 0 78%;scroll-snap-align:start}}
 @media (max-width:900px){.lp-strip{scroll-padding-left:var(--pad)}}
+
+.lp-intro{margin:clamp(16px,1.6vw,24px) 0 0;max-width:56ch;font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:var(--ink2)}
+.lp-f figcaption span{font-size:14.5px}
