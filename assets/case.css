@@ -290,3 +290,7 @@ body[class*="theme-"] .cblue .wbtn:hover,body[class*="theme-"] .cblue .cform .bt
 .page-service .faq-item[open] summary{margin-bottom:0}
 .page-service .why-split .ill-wrap,.page-service .why-split .ia-wrap{margin-left:0!important;margin-right:auto}
 .page-service .faq-item{padding:12px 0}
+.page-service .faq-item summary{user-select:none;-webkit-user-select:none;transition:color .3s var(--ease)}
+.page-service .faq-item summary:hover{color:var(--blue-t,#1E33FF)}
+.page-service .faq-item summary::after{content:"+"!important;display:inline-block;font-size:22px;line-height:1;transition:transform .5s var(--ease)}
+.page-service .faq-item[open]:not(.closing) summary::after{transform:rotate(45deg)}

@@ -120,3 +120,25 @@ if(cf)cf.addEventListener("submit",function(e){e.preventDefault();
   new IntersectionObserver(function(a){vis=a[0].isIntersecting},{threshold:.25}).observe(hero);
   loop();
 })();
+
+/* FAQ: smooth open and close for <details> (height + content fade), respects reduced motion */
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.faq-item'),function(d){
+    var s=d.querySelector('summary'),body=d.querySelector('p');if(!s||!body)return;var a=null;
+    s.addEventListener('click',function(e){
+      e.preventDefault();
+      if(rm){d.open=!d.open;return}
+      if(a){a.cancel();a=null}
+      var from=d.offsetHeight,opening=!d.open;
+      if(opening)d.open=true;
+      var cs=getComputedStyle(d),to=opening?d.offsetHeight:s.offsetHeight+(cs.boxSizing==='border-box'?parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom):0);
+      if(!opening)d.classList.add('closing');
+      d.style.overflow='hidden';
+      a=d.animate({height:[from+'px',to+'px']},{duration:opening?520:380,easing:'cubic-bezier(.22,1,.36,1)'});
+      body.animate({opacity:opening?[0,1]:[1,0],transform:opening?['translateY(-6px)','none']:['none','translateY(-6px)']},{duration:opening?520:260,easing:'ease-out',delay:opening?80:0,fill:'backwards'});
+      a.onfinish=function(){a=null;d.style.overflow='';d.classList.remove('closing');if(!opening)d.open=false};
+      a.oncancel=function(){d.style.overflow=''};
+    });
+  });
+})();
