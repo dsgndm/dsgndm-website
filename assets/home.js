@@ -341,7 +341,7 @@ document.body.classList.add("pgin");
     ch.forEach(function(c){s+='<feDisplacementMap in="SourceGraphic" in2="m" scale="'+S*c[1]+'" xChannelSelector="R" yChannelSelector="G" result="d'+c[0]+'"/><feColorMatrix in="d'+c[0]+'" type="matrix" values="'+c[2]+'" result="'+c[0]+'"/>'});
     s+='<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>';
     f.innerHTML=s;defs.appendChild(f);
-    b.style.webkitBackdropFilter=b.style.backdropFilter="url(#"+id+") blur(.6px) saturate(1.5) brightness(1.06)";
+    b.style.webkitBackdropFilter=b.style.backdropFilter="url(#"+id+") blur(4px) saturate(1.5) brightness(1.06)";
   }
   var tmp=document.createElement("canvas");tmp.width=tmp.height=24;var tx=tmp.getContext("2d",{willReadFrequently:true});
   function lin(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}
