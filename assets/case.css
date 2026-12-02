@@ -179,3 +179,5 @@ body[class*="theme-"] .cblue .wbtn:hover,body[class*="theme-"] .cblue .cform .bt
 .results-grid .result-card{cursor:default}
 
 .hdr:has(>.cdock.inhdr)>.nav{transform:translateX(calc(var(--dw,194px)/-2 - 4px))}
+/* menu links: soft hover */
+.hdr .nav a{transition:background-color .55s cubic-bezier(.22,1,.36,1),box-shadow .55s cubic-bezier(.22,1,.36,1),color .4s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
