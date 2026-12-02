@@ -294,3 +294,5 @@ body[class*="theme-"] .cblue .wbtn:hover,body[class*="theme-"] .cblue .cform .bt
 .page-service .faq-item summary:hover{color:var(--blue-t,#1E33FF)}
 .page-service .faq-item summary::after{content:"+"!important;display:inline-block;font-size:22px;line-height:1;transition:transform .5s var(--ease)}
 .page-service .faq-item[open]:not(.closing) summary::after{transform:rotate(45deg)}
+.svc-hero .svc-meta span:first-child,.svc-hero .svc-meta dt,.svc-hero .clabel{color:rgba(255,255,255,.82);opacity:1}
+.svc-hero .lede{color:rgba(255,255,255,.95)}
