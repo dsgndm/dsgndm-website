@@ -695,6 +695,20 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
   .hb .fig-bar{display:none}
   .hb .fig-canvas{aspect-ratio:16/11}
   .hb .hero-cta .btn{padding:12px 18px;font-size:14px}
-  .hb .hero-cta .btn.ghost:nth-child(2){display:none}
+  
   .hb .stats{margin-top:52px}
 }
+
+/* hero buttons always above the animation layers */
+.hb .hero-cta{position:relative;z-index:8}
+/* frost: every floating label, cursor and menu inside animations and hovers */
+.fig-cursor .fig-nm{padding:8px 14px;border-radius:999px;font-size:12px;top:20px;color:var(--gt,#fff);text-shadow:0 1px 6px rgba(0,0,0,.35);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 66%,transparent),color-mix(in srgb,var(--c) 30%,transparent));
+  -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(8,10,40,.3)}
+.fig-menu{background:color-mix(in srgb,var(--card) 60%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-color:rgba(255,255,255,.45)}
+.fig-menu span{background:color-mix(in srgb,var(--volt) 82%,transparent)}
+.cur{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 72%,transparent),color-mix(in srgb,var(--blue) 40%,transparent));-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px rgba(8,10,40,.28);text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.stk-btn:hover,.cta-c .stk-btn:hover{background:color-mix(in srgb,var(--blue) 82%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
+.hg .tags span:hover,.svc .tags span:hover{background:color-mix(in srgb,var(--blue) 82%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
+.bt-cur b{padding:8px 14px;border-radius:999px;top:22px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 66%,transparent),color-mix(in srgb,var(--c) 30%,transparent));-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(8,10,40,.3)}
