@@ -849,3 +849,12 @@ body:not([class*="theme-"]):not(.pg-contact) .hdr .logo .gb{fill:color-mix(in sr
 .mm .mm-sub{font-size:clamp(28px,8vw,38px);font-stretch:112%;padding:2px 0 2px 22px;line-height:1.2;opacity:.8;min-height:46px;display:flex;align-items:center}
 .mm .mm-sub::before{content:"";width:14px;height:1.5px;background:currentColor;opacity:.5;margin-right:14px;flex:none}
 .mm a:not(.mm-sub){padding:2px 0}
+
+/* a11y contrast fixes */
+.page-service .case-section .eyebrow{opacity:1}
+.page-service .svc-plain li b{opacity:1;color:var(--muted)}
+.svc-go{color:var(--blue-t)}
+.stk-k{color:var(--blue-t)}
+#dmForm .clabel,#dmForm label .mono,.cblue form .clabel,.cblue form label>.mono{color:#fff}
+body[class*="theme-"] .case-meta-row div span{opacity:.9}
+.page-service .sec-dark:not(.sec-cta) .svc-step p:last-child{opacity:1}

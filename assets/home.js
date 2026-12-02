@@ -152,12 +152,12 @@ document.body.classList.add("pgin");
   var p=band.querySelector('.qb-t');if(!p)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
   var es=document.documentElement.lang==='es';
-  var full=p.textContent;p.setAttribute('aria-label',full);
+  var full=p.textContent;
   var em=p.querySelector('em'),words=[];
   function wrap(node){Array.from(node.childNodes).forEach(function(n){
     if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){
       if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
-      var s=document.createElement('span');s.className='qw';s.textContent=t;s.setAttribute('aria-hidden','true');f.appendChild(s);
+      var s=document.createElement('span');s.className='qw';s.textContent=t;f.appendChild(s);
       if(/[A-Za-z0-9\u00C0-\u017F]/.test(t)||!words.length)words.push([s]);else words[words.length-1].push(s)});
       n.parentNode.replaceChild(f,n)}
     else if(n.nodeType===1)wrap(n)})}
