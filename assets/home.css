@@ -819,3 +819,16 @@ html[data-theme="dark"] .subm a:hover,html[data-theme="dark"] .subm a:focus-visi
 .about-i .dk{display:none}
 html[data-theme="dark"] .about-i .lt{display:none}html[data-theme="dark"] .about-i .dk{display:block}
 @media (max-width:900px){.about-c{grid-template-columns:1fr}.about-i{order:-1}.about-i img{width:min(70%,320px)}}
+
+/* blue animated page header, shared with the service pages (About, Work) */
+.svc-hero{background:#1E33FF;color:#fff}
+.svc-hero .ct-h{max-width:18ch}
+.svc-hero-b{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,56px);align-items:start;margin-top:clamp(40px,5vw,84px)}
+.svc-hero .lede{font-size:clamp(17px,1.5vw,22px);line-height:1.5;color:rgba(255,255,255,.95);max-width:46ch;margin:0}
+.svc-meta{display:grid;gap:0}
+.svc-meta div{display:grid;grid-template-columns:7.5rem 1fr;gap:12px;padding:9px 0;align-items:baseline}
+.svc-meta span{font:400 12px/1.4 var(--font-mono,'IBM Plex Mono',monospace);color:rgba(255,255,255,.82)}
+.svc-meta b{font-weight:400;color:#fff;font-size:15px}
+.svc-hero .clabel{color:rgba(255,255,255,.82)}
+.svc-hero + .w-top{padding-top:clamp(28px,3vw,48px)}
+@media (max-width:900px){.svc-hero-b{grid-template-columns:1fr;gap:28px}.svc-hero .ct-h{max-width:none}}
