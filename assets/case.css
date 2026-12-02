@@ -296,3 +296,9 @@ body[class*="theme-"] .cblue .wbtn:hover,body[class*="theme-"] .cblue .cform .bt
 .page-service .faq-item[open]:not(.closing) summary::after{transform:rotate(45deg)}
 .svc-hero .svc-meta span:first-child,.svc-hero .svc-meta dt,.svc-hero .clabel{color:rgba(255,255,255,.82);opacity:1}
 .svc-hero .lede{color:rgba(255,255,255,.95)}
+
+/* breadcrumbs */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 clamp(18px,2vw,28px);font-size:12px;letter-spacing:.04em;color:inherit}
+.crumbs a,.crumbs span{opacity:.7;transition:opacity .2s}.crumbs a:hover{opacity:1}.crumbs [aria-current]{opacity:1}
+.crumbs [aria-hidden]{opacity:.4}
+.svc-hero .crumbs + .clabel{display:none}
