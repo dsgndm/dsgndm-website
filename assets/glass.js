@@ -123,3 +123,15 @@ requestAnimationFrame(loop);
     new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!tm)step();if(!vis){clearTimeout(tm);tm=0;cards.forEach(function(c){c.classList.remove('hot')})}},{threshold:.3}).observe(rg);
   }
 })();
+
+/* Services dropdown: opens under the Services link on hover or focus, closes on leave, Escape or outside click */
+(function(){
+  var h=document.querySelector('.hdr'),lk=h&&h.querySelector('.nav-svc'),sm=h&&h.querySelector('.subm');if(!lk||!sm)return;
+  var t=0;
+  function pos(){var hb=h.getBoundingClientRect(),lb=lk.getBoundingClientRect(),w=sm.offsetWidth||300;var x=lb.left-hb.left+lb.width/2-w/2;x=Math.max(8,Math.min(x,hb.width-w-8));sm.style.left=x+'px'}
+  function open(){clearTimeout(t);pos();sm.classList.add('open');lk.setAttribute('aria-expanded','true')}
+  function close(d){clearTimeout(t);t=setTimeout(function(){sm.classList.remove('open');lk.setAttribute('aria-expanded','false')},d==null?160:d)}
+  [lk,sm].forEach(function(e){e.addEventListener('mouseenter',open);e.addEventListener('mouseleave',function(){close()});e.addEventListener('focusin',open);e.addEventListener('focusout',function(){close(60)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close(0)});
+  addEventListener('resize',pos);
+})();
