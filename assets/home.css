@@ -905,3 +905,12 @@ body[class*="theme-"] .case-meta-row div span{opacity:.9}
 .edu .label{grid-column:1/4;margin:0}
 .edu-l{grid-column:4/-1;display:flex;flex-wrap:wrap;gap:6px 34px;list-style:none;margin:0;padding:0;font-size:clamp(14.5px,1.05vw,16px);color:var(--muted);font-weight:300}
 @media (max-width:760px){.edu .label,.edu-l{grid-column:1/-1}.edu .label{margin-bottom:8px}}
+
+/* pressed state on touch: no native square highlight, rounded feedback that follows each shape */
+a,button,summary,label,[role=button],input,textarea{-webkit-tap-highlight-color:transparent}
+.btn,.svc-card,.lp-f,.mm a,.mm .thm,.hdr .nav a,.hdr .burger,.hdr .thm,.hdr .lang,.cform button{transition-property:background-color,color,box-shadow,transform,opacity}
+@media (hover:none){
+ .btn:active,.mm .thm:active,.hdr .thm:active,.cform button:active{transform:scale(.96);transition-duration:.12s}
+ .svc-card:active,.lp-f:active,.card:active,.next-case:active{transform:scale(.985);transition-duration:.12s}
+ .mm a:active{background:color-mix(in srgb,currentColor 12%,transparent);border-radius:999px}
+}

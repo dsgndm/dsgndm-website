@@ -474,3 +474,5 @@
 @media (min-width:901px){.ct-h .ct-l1,.ct-h .ct-w{white-space:nowrap}}
 
 .ct-hero{padding-bottom:clamp(72px,8vw,120px)}
+@media (hover:none){
+ .mm a:active{background:color-mix(in srgb,currentColor 12%,transparent);border-radius:999px}}
