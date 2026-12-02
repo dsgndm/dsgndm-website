@@ -861,3 +861,10 @@ body[class*="theme-"] .case-meta-row div span{opacity:.9}
 
 .lab-x .svc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){.lab-x .svc-cards{grid-template-columns:1fr}}
+
+/* mobile menu: smaller type, never collides with the header, scrolls if short screen */
+.mm{justify-content:flex-start;overflow-y:auto;padding-top:calc(104px + env(safe-area-inset-top,0px));padding-bottom:max(32px,env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.mm a:not(.mm-sub){font-size:clamp(30px,8.4vw,38px);line-height:1.12;padding:3px 0}
+.mm .mm-sub{font-size:clamp(21px,5.8vw,26px);min-height:42px;padding-left:18px}
+.mm-tools{margin-top:28px}
+.mm .lang a{font-size:16px;font-stretch:100%;letter-spacing:0}
