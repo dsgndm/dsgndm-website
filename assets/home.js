@@ -104,7 +104,7 @@ if(fb.length){
     fb.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     var f=b.dataset.f;
     cards.forEach(function(c){var show=f==="all"||c.dataset.t.split(" ").indexOf(f)>-1;c.hidden=!show;c.classList.remove("fade");if(show){void c.offsetWidth;c.classList.add("fade")}});
-    layout();var n=$("#n")[0];if(n)n.textContent=cards.filter(function(c){return !c.hidden}).length;
+    var g=$(".grid.wk")[0];if(g)g.classList.toggle("all",f==="all");layout();var n=$("#n")[0];if(n)n.textContent=cards.filter(function(c){return !c.hidden}).length;
   })});
   layout();addEventListener("resize",layout);
 }
