@@ -10,7 +10,7 @@ $(".thm").forEach(function(b){
 /* header: scrolled state + progress hairline */
 var hdr=$(".hdr")[0];
 function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
-  if(hdr){hdr.classList.toggle("s",y>20);hdr.style.setProperty("--p",h>0?(y/h).toFixed(4):0)}}
+  if(hdr){hdr.classList.toggle("s",y>20)}}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 /* mobile menu */
 var mb=$(".menu-b")[0],mm=$(".mm")[0];

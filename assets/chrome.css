@@ -73,8 +73,6 @@
 
 .hdr .btn{padding:11px 18px}
 
-.sprog{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--blue-t);transform:scaleX(var(--p,0));transform-origin:left;opacity:0;transition:opacity .4s}
-
 .hdr .sprog{display:none}
 
 .menu-b{display:none;font-family:var(--mono);font-size:12.5px;justify-self:end;color:var(--ink)}

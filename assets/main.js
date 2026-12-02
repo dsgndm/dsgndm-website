@@ -1151,14 +1151,12 @@ function hoverIntent(el,fn){
 (function(){
   if(!document.body||!/(^|\s)theme-/.test(document.body.className)) return;
   var es=(document.documentElement.lang||'').indexOf('es')===0;
-  var bar=document.createElement('div'); bar.className='read-progress'; bar.setAttribute('aria-hidden','true');
   var top=document.createElement('button'); top.type='button'; top.className='to-top'; top.setAttribute('aria-label',es?'Volver arriba':'Back to top');
   top.innerHTML='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M8 3L3.5 7.5M8 3l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  document.body.appendChild(bar); document.body.appendChild(top);
+  document.body.appendChild(top);
   var tick=false;
   function upd(){
     tick=false; var h=document.documentElement.scrollHeight-innerHeight, y=scrollY;
-    bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
     top.classList.toggle('show',y>innerHeight*.8);
   }
   addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true}); upd();
