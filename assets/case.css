@@ -335,3 +335,16 @@ body[class*="theme-"] .case-meta-row div span{opacity:.9}
 .mm .mm-sub{font-size:clamp(21px,5.8vw,26px);min-height:42px;padding-left:18px}
 .mm-tools{margin-top:28px}
 .mm .lang a{font-size:16px;font-stretch:100%;letter-spacing:0}
+
+/* hero v5: always two lines on desktop, lede under the headline when there is no meta column */
+@media (min-width:901px){.ct-h .ct-l1,.ct-h .ct-w{white-space:nowrap}.svc-hero .ct-h{max-width:none}}
+.svc-hero-b>div:empty{display:none}
+.svc-hero-b:not(:has(.svc-meta)){grid-template-columns:minmax(0,1fr);margin-top:clamp(28px,3vw,48px)}
+.svc-hero-b:not(:has(.svc-meta)) .lede{max-width:46ch}
+.ct-hero{padding-bottom:clamp(72px,8vw,120px)}
+
+/* no numbering anywhere */
+.page-service .svc-plain li{grid-template-columns:minmax(0,1fr)}
+.page-service .svc-plain li b{display:none!important}
+.svc-card>.mono:first-child{display:none}
+.svc-card{min-height:clamp(250px,21vw,330px)}.svc-card .display{margin:0 0 4px}.svc-card .svc-tl{margin-top:auto;padding-top:18px}

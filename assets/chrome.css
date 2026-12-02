@@ -471,3 +471,6 @@
 .mm-tools{margin-top:28px}
 
 .mm .lang a{font-size:16px;font-stretch:100%;letter-spacing:0}
+@media (min-width:901px){.ct-h .ct-l1,.ct-h .ct-w{white-space:nowrap}}
+
+.ct-hero{padding-bottom:clamp(72px,8vw,120px)}
