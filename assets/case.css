@@ -283,3 +283,10 @@ body[class*="theme-"] .cblue .wbtn:hover,body[class*="theme-"] .cblue .cform .bt
 .page-service .svc-viz-top{padding-bottom:0}
 .page-service .sec-dark:not(.sec-cta) .eyebrow{color:var(--muted,inherit)}
 @media (max-width:900px){.page-service .svc-step,.page-service .sec-dark:not(.sec-cta) .svc-step{grid-template-columns:1fr;gap:2px}}
+/* single supporting illustration, kept inside "why" and not oversized */
+.page-service .why-split .ill-wrap{max-width:min(100%,520px)}
+.page-service .faq-item summary{display:flex;justify-content:space-between;gap:16px;align-items:baseline;cursor:pointer}
+.page-service .faq-item summary::after{color:var(--muted);font-weight:300}
+.page-service .faq-item[open] summary{margin-bottom:0}
+.page-service .why-split .ill-wrap,.page-service .why-split .ia-wrap{margin-left:0!important;margin-right:auto}
+.page-service .faq-item{padding:12px 0}
