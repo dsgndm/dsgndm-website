@@ -1,7 +1,7 @@
 @font-face{font-family:"Archivo";src:url("fonts/archivo-wdth.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 
 :root{
-  --bg:#F5F5F2; --bg2:#ECECE7; --ink:#1F2236; --ink2:#4A4D63; --muted:#5F6173;
+  --bg:#F5F5F2; --bg2:#ECECE7; --ink:#1F2236; --ink2:#4A4D63; --muted:#52546A;
   --hair:rgba(31,34,54,.16); --blue:#1E33FF; --blue-t:#1E33FF; --on-blue:#fff; --card:#fff;
   --r:16px; --pad:clamp(20px,3.6vw,56px); --gap:clamp(14px,1.8vw,28px);
   --ease:cubic-bezier(.22,.8,.2,1); --wipe:cubic-bezier(.77,0,.18,1);
@@ -768,3 +768,6 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 .tai li b{font-size:clamp(28px,3.1vw,50px);white-space:nowrap}
 .tai ul{padding-right:clamp(0px,4vw,64px)}
 .tr .ti span{max-width:44ch}
+
+.card .wl{color:var(--ink2);font-size:14px;line-height:1.5;margin-top:8px;max-width:38ch;font-weight:400}
+.card p.wl{display:block}
