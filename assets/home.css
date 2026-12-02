@@ -601,7 +601,7 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 .stk-badge{position:absolute;left:0;top:0;z-index:5;padding:16px 26px;border-radius:999px;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;pointer-events:none;
   color:var(--gt,#fff);text-shadow:var(--gs,0 1px 8px rgba(0,0,0,.35));
   background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08));
-  -webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(1.08);backdrop-filter:blur(14px) saturate(1.7) brightness(1.08);
+  -webkit-backdrop-filter:blur(3px) saturate(1.7) brightness(1.08);backdrop-filter:blur(3px) saturate(1.7) brightness(1.08);
   border:1px solid rgba(255,255,255,.45);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.15),0 10px 30px rgba(8,10,40,.28);
   opacity:0;transform:translate3d(var(--x,18px),var(--y,18px),0) scale(.85);transition:opacity .35s var(--ease),transform .14s cubic-bezier(.2,.8,.2,1)}
@@ -624,7 +624,7 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 .hdr .logo,.hdr .nav,.hdr .hr,.hdr .menu-b{
   color:var(--gt,var(--ink));text-shadow:var(--gs,none);
   background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.26));
-  -webkit-backdrop-filter:blur(16px) saturate(1.7) brightness(1.08);backdrop-filter:blur(16px) saturate(1.7) brightness(1.08);
+  -webkit-backdrop-filter:blur(4px) saturate(1.7) brightness(1.08);backdrop-filter:blur(4px) saturate(1.7) brightness(1.08);
   border:1px solid rgba(255,255,255,.2);border-radius:999px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 26px rgba(8,10,40,.14)}
 .hdr .logo{padding:0 24px;min-height:52px;justify-self:start;display:flex;align-items:center}
@@ -640,7 +640,7 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 .hdr .menu-b{padding:0 20px;min-height:44px}
 .qband .fig-cursor .fig-nm,.ct-hero .fig-cursor .fig-nm{padding:9px 15px;border-radius:999px;font-size:12px;top:20px;color:var(--gt,#fff);text-shadow:var(--gs,0 1px 6px rgba(0,0,0,.35));
   background:linear-gradient(135deg,color-mix(in srgb,var(--c) 66%,transparent),color-mix(in srgb,var(--c) 30%,transparent));
-  -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
+  -webkit-backdrop-filter:blur(3px) saturate(1.6);backdrop-filter:blur(3px) saturate(1.6);
   border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(8,10,40,.3)}
 @media (max-width:900px){.hdr .logo{padding:0 18px;min-height:46px}.hdr .menu-b{padding:0 18px;min-height:46px}}
 
@@ -704,11 +704,16 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 /* frost: every floating label, cursor and menu inside animations and hovers */
 .fig-cursor .fig-nm{padding:8px 14px;border-radius:999px;font-size:12px;top:20px;color:var(--gt,#fff);text-shadow:0 1px 6px rgba(0,0,0,.35);
   background:linear-gradient(135deg,color-mix(in srgb,var(--c) 66%,transparent),color-mix(in srgb,var(--c) 30%,transparent));
-  -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
+  -webkit-backdrop-filter:blur(3px) saturate(1.6);backdrop-filter:blur(3px) saturate(1.6);
   border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(8,10,40,.3)}
-.fig-menu{background:color-mix(in srgb,var(--card) 60%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-color:rgba(255,255,255,.45)}
+.fig-menu{background:color-mix(in srgb,var(--card) 60%,transparent);-webkit-backdrop-filter:blur(3px) saturate(1.6);backdrop-filter:blur(3px) saturate(1.6);border-color:rgba(255,255,255,.45)}
 .fig-menu span{background:color-mix(in srgb,var(--volt) 82%,transparent)}
-.cur{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 72%,transparent),color-mix(in srgb,var(--blue) 40%,transparent));-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px rgba(8,10,40,.28);text-shadow:0 1px 6px rgba(0,0,0,.3)}
-.stk-btn:hover,.cta-c .stk-btn:hover{background:color-mix(in srgb,var(--blue) 82%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
-.hg .tags span:hover,.svc .tags span:hover{background:color-mix(in srgb,var(--blue) 82%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
-.bt-cur b{padding:8px 14px;border-radius:999px;top:22px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 66%,transparent),color-mix(in srgb,var(--c) 30%,transparent));-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(8,10,40,.3)}
+.cur{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 72%,transparent),color-mix(in srgb,var(--blue) 40%,transparent));-webkit-backdrop-filter:blur(3px) saturate(1.6);backdrop-filter:blur(3px) saturate(1.6);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px rgba(8,10,40,.28);text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.stk-btn:hover,.cta-c .stk-btn:hover{background:color-mix(in srgb,var(--blue) 82%,transparent);-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5)}
+.hg .tags span:hover,.svc .tags span:hover{background:color-mix(in srgb,var(--blue) 82%,transparent);-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5)}
+.bt-cur b{padding:8px 14px;border-radius:999px;top:22px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 66%,transparent),color-mix(in srgb,var(--c) 30%,transparent));-webkit-backdrop-filter:blur(3px) saturate(1.6);backdrop-filter:blur(3px) saturate(1.6);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(8,10,40,.3)}
+
+/* hero buttons: visible hover */
+.hb .btn{transition:background .35s var(--ease),color .35s var(--ease),backdrop-filter .35s}
+.hb .btn:hover{background:rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.hb .btn.ghost:hover{background:#fff;color:#1E33FF;box-shadow:inset 0 0 0 1px #fff}
