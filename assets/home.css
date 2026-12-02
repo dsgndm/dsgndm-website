@@ -894,3 +894,7 @@ body[class*="theme-"] .case-meta-row div span{opacity:.9}
 
 .lp-intro{margin:clamp(16px,1.6vw,24px) 0 0;max-width:56ch;font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:var(--ink2)}
 .lp-f figcaption span{font-size:14.5px}
+/* lab cards: no shadow at rest, lift + soft shadow on hover like the other cards */
+.lp-f{box-shadow:none;transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.lp-f:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(31,34,54,.35)}
+@media (prefers-reduced-motion:reduce){.lp-f:hover{transform:none}}
