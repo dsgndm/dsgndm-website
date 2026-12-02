@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/services.html",
-      "destination": "/about.html#services",
+      "destination": "/what-i-do.html",
       "permanent": true
     },
     {
       "source": "/es/services.html",
-      "destination": "/es/about.html#services",
+      "destination": "/es/what-i-do.html",
       "permanent": true
     }
   ],
