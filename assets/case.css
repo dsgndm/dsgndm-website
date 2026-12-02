@@ -181,3 +181,55 @@ body[class*="theme-"] .cblue .wbtn:hover,body[class*="theme-"] .cblue .cform .bt
 .hdr:has(>.cdock.inhdr)>.nav{transform:translateX(calc(var(--dw,194px)/-2 - 4px))}
 /* menu links: soft hover */
 .hdr .nav a{transition:background-color .55s cubic-bezier(.22,1,.36,1),box-shadow .55s cubic-bezier(.22,1,.36,1),color .4s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+
+/* ===== service pages (UX/UI, Branding, Design systems): same language as the cases ===== */
+.page-service,.page-service p,.page-service li,.page-service summary{hyphens:none;-webkit-hyphens:none}
+.page-service .case-section{border:0!important;padding-block:clamp(44px,5.4vw,88px)}
+.page-service .eyebrow{font-weight:400}
+.page-service .what-lead,.page-service .why-lead{font-family:var(--font-display);font-weight:250;font-stretch:112%;font-size:clamp(22px,2.3vw,36px);letter-spacing:-.03em;line-height:1.18;color:var(--ink);max-width:44ch;margin:20px 0 clamp(28px,3.4vw,52px)}
+.page-service .why-lead,.page-service .why-text p.why-lead{margin-top:0;color:var(--ink)}
+.page-service .what-grid{gap:clamp(12px,1.4vw,20px)}
+.page-service .what-card,.page-service .get-grid li,.page-service .who-track li,.page-service .svc-step,.page-service .faq-item{border:0;border-radius:28px;background:var(--card);box-shadow:none}
+.page-service .what-card:hover,.page-service .get-grid li:hover,.page-service .who-track li:hover{transform:none;box-shadow:none}
+.page-service .what-card{padding:clamp(22px,2.6vw,40px);height:auto;overflow:visible}
+.page-service .what-card h2{font-weight:300;font-stretch:110%;font-size:clamp(21px,1.9vw,28px);letter-spacing:-.025em;line-height:1.15;margin:0 0 12px}
+.page-service .what-card p,.page-service .why-text p,.page-service .body-text{font-weight:400;line-height:1.6;color:var(--muted)}
+.page-service .why-text p:not(.why-lead){max-width:58ch}
+/* stats: plain, no lines */
+.page-service .svc-stats{border:0}
+.page-service .svc-stats>div{border:0}
+.page-service .svc-stats b{font-weight:200;font-stretch:118%;letter-spacing:-.04em}
+/* who it's for: static grid instead of a carousel */
+.page-service .who-nav,.page-service .who-bar{display:none}
+.page-service .who-scroller{overflow:visible;cursor:default;margin-top:clamp(20px,2.4vw,36px)}
+.page-service .who-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.page-service .who-track li{flex:none;min-height:0;padding:clamp(22px,2.6vw,40px);font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--ink)}
+.page-service .who-track li:last-child{background:var(--card);color:var(--ink)}
+.page-service .who-track li b,.page-service .get-grid li b,.page-service .svc-step .n{display:none}
+/* process: five soft steps, no numbers */
+.page-service .svc-steps{gap:clamp(10px,1.2vw,16px)}
+.page-service .svc-step{padding:clamp(20px,2vw,30px)}
+.page-service .svc-step .st{font-weight:300;font-stretch:112%;font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;margin-top:0;margin-bottom:12px}
+.page-service .sec-dark .svc-step{background:rgba(255,255,255,.08)}
+.page-service .sec-dark .svc-step .st{color:#fff}
+/* what you get */
+.page-service .get-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.page-service .get-grid li{min-height:0;padding:clamp(20px,2.4vw,34px);font-size:clamp(16px,1.2vw,18px);line-height:1.5}
+.page-service .get-grid li::after{display:none}
+.page-service .get-grid li::before{display:none}
+/* faq: soft rows */
+.page-service .sec-faq .faq{gap:12px clamp(12px,1.4vw,20px)}
+.page-service .sec-faq .faq-item,.page-service .faq-item{padding:clamp(18px,2vw,26px) clamp(20px,2.4vw,34px)}
+.page-service .faq-item summary{font-weight:400;font-stretch:108%;font-size:clamp(16px,1.3vw,20px);letter-spacing:-.01em}
+@media (max-width:980px){.page-service .who-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.page-service .who-track,.page-service .get-grid{grid-template-columns:1fr}}
+
+.page-service .who-track li::before,.page-service .who-track li::after{display:none}
+.page-service .sec-dark:not(.sec-cta){background:transparent;color:var(--ink)}
+.page-service .sec-dark:not(.sec-cta) .eyebrow{color:var(--blue-t,#1E33FF)}
+.page-service .sec-dark:not(.sec-cta) .svc-step{background:var(--card);color:var(--ink);min-height:0}
+.page-service .sec-dark:not(.sec-cta) .svc-step .st{color:var(--ink)}
+.page-service .sec-dark:not(.sec-cta) .svc-step p:last-child{color:var(--muted);font-size:15px;line-height:1.55}
+.page-service .svc-step{padding:clamp(20px,2vw,30px)!important;border:0!important;border-radius:28px!important;gap:0}
+.page-service .svc-step .st{background:none!important;height:auto;padding:0;border:0}
+.page-service .svc-step p.st{background:none!important;overflow:visible;flex:none;isolation:auto;position:static;border-radius:0;color:var(--ink)}
