@@ -849,7 +849,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Cards: soft lift on hover (shadow and motion live in CSS) */
 (function glassCards(){
-  [].slice.call(document.querySelectorAll('.proof-card,.what-card,.svc-link,.who-track li,.results-grid > *')).forEach(function(c){c.classList.add('gl');});
+  [].slice.call(document.querySelectorAll('.proof-card,.what-card,.svc-link,.who-track li')).forEach(function(c){c.classList.add('gl');});
 })();
 
 /* Home impact moments */

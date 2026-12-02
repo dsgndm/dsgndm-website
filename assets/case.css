@@ -163,13 +163,17 @@ body[class*="theme-"] .cblue .wbtn:hover,body[class*="theme-"] .cblue .cform .bt
 /* chapter pill in the header on desktop, bottom pill hides at the footer */
 .cdock.away{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(14px)}
 .cdock{transition:opacity .3s,transform .3s}
-.cdock.inhdr{position:relative;left:auto;bottom:auto;transform:none;z-index:2;grid-column:1;grid-row:1;justify-self:start;padding:6px;margin:0;color:var(--gt,var(--ink));background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.2);align-self:center}
-.cdock.inhdr>button{color:inherit;min-height:40px}
+.cdock.inhdr{position:relative;left:auto;bottom:auto;transform:none;z-index:2;grid-column:2;grid-row:1;justify-self:center;transform:translateX(calc(var(--nw,0px)/2 + 8px + 50%));padding:6px;margin:0;color:var(--gt,var(--ink));background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.2);align-self:center}
+.cdock.inhdr>button{color:inherit;min-height:40px;padding:0 12px;gap:8px}
 .cdock.inhdr .list{bottom:auto;top:calc(100% + 12px);left:0;right:auto;transform:translateY(-8px);color:var(--ink)}
 .cdock.inhdr.open .list{transform:none}
+.cdock.inhdr .nm{display:inline-block;width:4.9em;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .cdock.inhdr .up{transform:rotate(180deg)}
 .cdock.inhdr.open .up{transform:none}
 .hdr:has(>.cdock.inhdr)>.logo{grid-column:1;grid-row:1}
 .hdr:has(>.cdock.inhdr)>.nav{grid-column:2;grid-row:1}
 .hdr:has(>.cdock.inhdr)>.hr{grid-column:3;grid-row:1}
 .cdock .list{background:color-mix(in srgb,var(--paper) 82%,transparent)}
+/* impact: the animation runs by itself (like a video), no mouse interaction */
+.results-grid{pointer-events:none}
+.results-grid .result-card{cursor:default}
