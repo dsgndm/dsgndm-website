@@ -18,9 +18,9 @@
 .case-hero>.case-hero-inner>.eyebrow:only-child,.case-hero>.case-hero-inner>h1:last-child{grid-column:1/-1}
 .case-section-inner,.case-hero-inner{max-width:none}
 .legal-doc .case-section-inner{max-width:760px}
-.theme-whizzle .hdr .btn,.theme-siroko .hdr .btn{background:#fff;color:#1F2236}
-.theme-whizzle .hdr .btn:hover,.theme-siroko .hdr .btn:hover{background:#1F2236;color:#fff}
-.theme-whizzle .hdr .nav a::after,.theme-siroko .hdr .nav a::after,.theme-whizzle .sprog,.theme-siroko .sprog{background:#fff}
+.theme-siroko .hdr .btn{background:#fff;color:#1F2236}
+.theme-siroko .hdr .btn:hover{background:#1F2236;color:#fff}
+.theme-siroko .hdr .nav a::after,.theme-siroko .sprog{background:#fff}
 @media (max-width:900px){
   .case-hero>.case-hero-inner>.lede,.case-hero>.case-hero-inner>.case-meta-row{grid-column:1/-1;grid-row:auto}
   .case-meta-row div{grid-template-columns:6.5rem 1fr}
@@ -97,9 +97,9 @@ body[class*="theme-"] .flag-band{display:none}
 /* impact */
 body[class*="theme-"] .results-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:none;border:0;border-radius:0;overflow:visible;margin-top:clamp(20px,3vw,36px)}
 body[class*="theme-"] .result-card{background:var(--card);border-radius:28px;padding:clamp(22px,3vw,36px);min-width:0;overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),background .5s}
-body.theme-whizzle .result-card{background:rgba(255,255,255,.12)}
+
 body[class*="theme-"] .result-card.hot{transform:translateY(-6px)}
-body.theme-whizzle .result-card.hot{background:rgba(255,255,255,.2)}
+
 body[class*="theme-"] .result-card b{font-weight:300;font-stretch:100%;font-size:clamp(2.2rem,4.2vw,4rem);letter-spacing:-.04em;line-height:.95;overflow-wrap:anywhere}
 body[class*="theme-"] .result-card span{font-family:inherit;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.4;display:block;margin-top:14px}
 body[class*="theme-"] .result-card b span{display:inline;margin:0;font-size:inherit;line-height:inherit}
@@ -142,8 +142,8 @@ body[class*="theme-"] .case-next a{display:block;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.nmq{animation:none}}
 .cdock>button,.cdock .list a{font-weight:400}
 body[class*="theme-"] .results-grid .result-card{background:var(--card)!important;border-radius:28px!important;padding:clamp(22px,3vw,36px)!important;color:var(--ink)}
-body.theme-whizzle .results-grid .result-card{background:rgba(255,255,255,.12)!important}
-body.theme-whizzle .results-grid .result-card.hot{background:rgba(255,255,255,.2)!important}
+
+
 body[class*="theme-"] .result-card::before{display:none!important}
 body.theme-ayucell .result-card span,body.theme-ayucell .results-grid .result-card span{color:var(--muted)}
 

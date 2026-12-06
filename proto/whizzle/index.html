@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Whizzle · The sales you care about, in your size</title>
+<meta name="description" content="Whizzle follows your favourite fashion brands, filters every sale by your discount and your size, and tells you when a price is really worth it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F6F5FF;--bg2:#EDEBFF;--card:#fff;--chip:#EFEDFF;--ink:#283069;--tx:#1E1F26;--mute:#6E7087;--line:#E4E1F7;--pri:#5B49F6;--pri2:#9A8EFF;--pro:#FF6B35;--prob:#FFF1EA;--lv:#5B49F6;--ok:#2FB34A;
+--shadow:0 1px 2px rgba(40,48,105,.06),0 12px 32px -8px rgba(40,48,105,.12);--deep:0 40px 80px -24px rgba(40,48,105,.35),0 18px 36px -18px rgba(40,48,105,.25);
+--g1:rgba(255,255,255,.68);--g2:rgba(255,255,255,.26);--gb:rgba(255,255,255,.75);--gi:rgba(255,255,255,.95);
+--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.23,1,.32,1);--w:1200px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0B0C1E;--bg2:#121433;--card:#171936;--chip:#23264A;--ink:#EEF0FF;--tx:#E3E4F0;--mute:#9597B5;--line:#262950;--pri:#6E5EFF;--pri2:#A69BFF;--pro:#FF7D4D;--prob:#2B1D24;--lv:#8B7DFF;--ok:#4FD268;
+--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -10px rgba(0,0,0,.5);--deep:0 40px 90px -24px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.05);
+--g1:rgba(70,72,125,.55);--g2:rgba(26,28,66,.38);--gb:rgba(255,255,255,.14);--gi:rgba(255,255,255,.2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 Inter,system-ui,-apple-system,sans-serif;font-optical-sizing:auto;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .4s}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.l-only{}.d-only{display:none!important}
+:root[data-theme=dark] .l-only{display:none!important}:root[data-theme=dark] .d-only{display:revert!important}
+:focus-visible{outline:2px solid var(--pri);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* glass */
+.glass{background:linear-gradient(135deg,var(--g1),var(--g2));backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);border:1px solid var(--gb);box-shadow:inset 0 1px 0 var(--gi),inset 1px 0 0 rgba(255,90,140,.16),inset -1px 0 0 rgba(80,170,255,.18),0 18px 40px -14px rgba(30,30,90,.28)}
+:root[data-theme=dark] .glass{box-shadow:inset 0 1px 0 var(--gi),inset 1px 0 0 rgba(255,90,140,.12),inset -1px 0 0 rgba(80,170,255,.14),0 18px 40px -14px rgba(0,0,0,.6)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:26px;font-weight:600;font-size:16px;transition:transform .3s var(--ease),background-color .25s,box-shadow .3s;white-space:nowrap}
+.btn:active{transform:scale(.97);transition-duration:.1s}
+.b-pri{background:var(--pri);color:#fff;box-shadow:0 10px 24px -10px var(--pri)}
+.b-pri:hover{background:color-mix(in srgb,var(--pri) 88%,#000)}
+.b-sec{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.store{display:inline-flex;align-items:center;gap:11px;height:56px;padding:0 20px 0 16px;border-radius:16px;background:var(--pri);color:#fff;transition:transform .3s var(--ease),box-shadow .3s,background-color .25s;box-shadow:0 14px 28px -14px color-mix(in srgb,var(--pri) 85%,transparent)}
+.store:hover{background:color-mix(in srgb,var(--pri) 88%,#000)}
+.store:hover{transform:translateY(-2px)}.store:active{transform:scale(.97)}
+.store svg{width:26px;height:26px;flex:none}
+.store span{display:flex;flex-direction:column;line-height:1.1;font-size:11px;font-weight:500;opacity:.92}
+.store b{font-size:17px;font-weight:700;letter-spacing:-.01em;opacity:1}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+
+/* nav */
+.nav{position:fixed;top:12px;left:0;right:0;z-index:50;pointer-events:none}
+.nav .bar{pointer-events:auto;max-width:calc(var(--w) - 24px);margin:0 auto;height:62px;border-radius:31px;display:flex;align-items:center;gap:8px;padding:0 8px;transition:background .3s,box-shadow .3s,border-color .3s}
+.nav:not(.stuck) .bar{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.logo{display:block;width:112px;color:var(--ink)}.logo svg{width:100%;height:auto;display:block}
+.nav .mark{display:grid;place-items:center;height:46px;padding:0 10px;transition:transform .4s var(--spring)}.nav .mark:hover{transform:rotate(-6deg) scale(1.06)}.nav .mark svg{width:44px;height:40px;display:block}
+.tools{display:flex;align-items:center;gap:2px;height:46px;padding:3px;border-radius:23px;background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.tools .tt{width:40px;height:40px}
+.lang{position:relative;display:flex;height:40px;border-radius:20px}
+.lang button{position:relative;z-index:1;width:40px;height:40px;border-radius:20px;font-size:13px;font-weight:700;color:var(--mute);transition:color .3s}
+.lang button[aria-pressed=true]{color:#fff}
+.lang .lk{position:absolute;top:0;left:0;width:40px;height:40px;border-radius:20px;background:var(--pri);transition:transform .45s var(--spring)}
+.lang[data-l=nl] .lk{transform:translateX(40px)}
+.tools .sep{width:1px;height:20px;background:var(--line);margin:0 3px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;place-items:center;color:var(--ink)}
+.burger svg{width:22px;height:22px}
+.mmenu{position:absolute;top:70px;left:12px;right:12px;border-radius:26px;padding:10px;display:grid;gap:2px;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top;pointer-events:none;transition:opacity .25s,transform .4s var(--spring)}
+.mmenu.glass{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6)}
+.nav.open .mmenu{opacity:1;transform:none;pointer-events:auto}
+.mmenu a{padding:14px 16px;border-radius:16px;font-size:17px;font-weight:600;color:var(--ink)}
+.mmenu a.on{background:var(--chip);color:var(--lv)}
+.nav ul{position:relative}.nav ul .ind{position:absolute;top:0;height:100%;border-radius:18px;background:var(--chip);opacity:0;transition:left .5s var(--spring),width .5s var(--spring),opacity .3s;pointer-events:none}
+.nav ul a{position:relative;z-index:1}.nav ul a.on{opacity:1;color:var(--lv);font-weight:600}
+.nav ul{display:flex;gap:2px;margin:0 auto;padding:0;list-style:none}
+.nav ul a{display:block;padding:8px 14px;border-radius:18px;font-size:15px;color:var(--ink);opacity:.8;transition:background .2s,opacity .2s}
+.nav ul a:hover{opacity:1}
+.tt{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background .2s,transform .4s var(--spring)}
+.tt:hover{background:var(--chip)}.tt:active{transform:rotate(-30deg) scale(.9)}
+.tt svg{width:20px;height:20px}
+.nav .btn{height:46px;padding:0 18px;font-size:15px}
+@media (max-width:900px){.nav ul{display:none}.burger{display:grid}.nav .b-pri{display:none}.nav .bar{justify-content:space-between;margin:0 12px}.nav .grow{margin-left:auto}}
+
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* hero */
+.hero{position:relative;padding:112px 0 40px;overflow:clip}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(40% 50% at 78% 40%,color-mix(in srgb,var(--pri) 22%,transparent),transparent 70%),radial-gradient(35% 40% at 20% 10%,color-mix(in srgb,var(--pri2) 22%,transparent),transparent 70%);pointer-events:none}
+.ghostw{position:absolute;right:-8vw;top:40px;width:min(62vw,900px);color:var(--ink);opacity:.04;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 10px;border-radius:17px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:750;margin:22px 0 22px}
+.hero h1 em{font-style:normal;color:var(--lv);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
+.hero h1 em path{stroke:var(--pro);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.2s .9s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:33em;margin:0 0 32px}
+.hero .micro{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14px;color:var(--mute)}
+.micro span{display:inline-flex;align-items:center;gap:6px}.micro svg{width:16px;height:16px;color:var(--ok)}
+
+/* device */
+.dev{--s:.86;position:relative;width:calc(390px * var(--s) + 20px);height:calc(844px * var(--s) + 20px);border-radius:calc(54px * var(--s) + 10px);background:#0B0B10;padding:10px;box-shadow:0 0 0 1.5px #2C2C36,var(--deep);flex:none}
+.dev::after{content:"";position:absolute;top:calc(10px + 11px * var(--s));left:50%;translate:-50% 0;width:calc(110px * var(--s));height:calc(32px * var(--s));border-radius:20px;background:#0B0B10;z-index:3;pointer-events:none}
+.dev .scr{position:relative;width:100%;height:100%;border-radius:calc(54px * var(--s));overflow:hidden;background:var(--bg);isolation:isolate}
+.dev iframe{position:absolute;top:0;left:0;width:390px;height:844px;border:0;transform:scale(var(--s));transform-origin:0 0;background:var(--bg)}
+.dev .scr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.stagehero{position:relative;height:calc(844px * .8 + 64px);display:grid;place-items:center}
+.stagehero .dev{z-index:2;--s:.8}
+.ph{position:absolute;border-radius:28px;overflow:hidden;box-shadow:var(--deep)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph1{width:250px;height:330px;left:-4%;top:12%;rotate:-7deg;z-index:1}
+.ph2{width:210px;height:260px;right:-6%;bottom:8%;rotate:6deg;z-index:1}
+.fl{position:absolute;z-index:4;border-radius:22px;animation:bob 6s ease-in-out infinite;will-change:transform}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.fl1{left:-12%;top:52%;width:270px;padding:12px 14px;display:flex;gap:12px;align-items:center;animation-delay:-1s}
+.fl1 .ic{width:40px;height:40px;border-radius:11px;background:var(--pri);display:grid;place-items:center;flex:none;color:#fff}
+.fl1 .ic svg{width:21px;height:21px}
+.fl1 b{display:block;font-size:13.5px;color:var(--ink);line-height:1.25}.fl1 small{display:block;font-size:12.5px;color:var(--mute);line-height:1.3;margin-top:2px}
+.fl2{right:-8%;top:14%;padding:10px 14px 10px 10px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);animation-delay:-3.5s}
+.fl2 i{width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);display:grid;place-items:center}.fl2 i svg{width:16px;height:16px}
+.fl2 small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.fl3{right:2%;top:58%;padding:8px 8px 8px 8px;display:flex;align-items:center;gap:8px;animation-delay:-2.2s}
+.fl3 img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--card)}
+.fl3 b{font-size:13px;color:var(--ink);display:block;line-height:1.2}.fl3 small{font-size:12px;color:var(--mute);padding-right:8px}
+.hint{position:absolute;bottom:-6px;left:50%;translate:-50% 0;z-index:5;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 14px 7px 10px;border-radius:18px}
+.hint i{width:18px;height:18px;border-radius:50%;border:2px solid var(--pri);position:relative}.hint i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--pri);animation:tap 2s infinite}
+@keyframes tap{50%{transform:scale(.5);opacity:.5}}
+@media (max-width:1000px){.hero .wrap{grid-template-columns:1fr;text-align:left}.stagehero{margin-top:12px}}
+@media (max-width:600px){.hero{padding-top:104px}.stagehero{height:calc(844px * .74 + 70px)}.stagehero .dev{--s:.74}.ph1{width:150px;height:200px;left:-6%;top:6%}.ph2{width:130px;height:170px;right:-8%;bottom:14%}.fl1{left:-2%;top:auto;bottom:16%;width:230px;padding:10px 12px}.fl1 .ic{width:34px;height:34px}.fl2{right:-4%;top:4%;font-size:13px}.fl3{display:none}}
+
+/* marquee */
+.brands{padding:46px 0 26px;position:relative}
+.brands>*{position:relative}
+.cap{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center;margin:0 0 22px}
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq .tr{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite;padding:8px 0 20px}
+.mq:hover .tr{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lg{width:96px;height:80px;opacity:.85;display:grid;place-items:center;flex:none;transition:transform .4s var(--spring)}
+.lg:hover{transform:translateY(-3px) scale(1.06);opacity:1}
+.lg img{width:80px;height:80px}
+.mq .tr{padding:14px 0 30px}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.eyb{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--lv);margin-bottom:16px}
+
+.h2{font-size:clamp(34px,4.6vw,60px);font-weight:750}
+.sub{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:36em;margin:18px 0 0}
+.center{text-align:center}.center .sub{margin-inline:auto}
+
+/* filter section */
+.vs{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;margin-top:56px;align-items:stretch}
+.vcard{border-radius:32px;padding:34px;position:relative;overflow:hidden}
+.vcard h3{font-size:22px;letter-spacing:-.02em;margin-bottom:22px}
+.vcard ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.vcard li{display:flex;gap:12px;align-items:center;font-size:16.5px;padding:14px 16px;border-radius:16px}
+.vcard li svg{width:20px;height:20px;flex:none}
+.v0{background:transparent;border:1.5px dashed var(--line)}
+.v0 h3{color:var(--mute)}
+.v0 li{color:var(--mute);background:color-mix(in srgb,var(--card) 50%,transparent)}
+.v0 li s{text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.v1{background:linear-gradient(150deg,var(--pri),#3A2DB8 70%,#283069);color:#fff;box-shadow:0 30px 60px -24px color-mix(in srgb,var(--pri) 70%,transparent)}
+.v1 h3{color:#fff}
+.v1 li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.v1 li svg{color:#B7FFC6}
+.v1 .glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);right:-90px;top:-110px;animation:drift 12s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(-40px,30px)}}
+.v1 .wic{position:absolute;right:26px;bottom:22px;width:90px;opacity:.14;color:#fff}
+@media (max-width:820px){.vs{grid-template-columns:1fr}.vcard{padding:24px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.st{background:var(--card);border-radius:32px;padding:14px 14px 30px;box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s}
+.st:hover{transform:translateY(-6px);box-shadow:var(--deep)}
+.st .im{aspect-ratio:1.18;border-radius:22px;overflow:hidden;background:#EEEBFF;position:relative}
+.st .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.st:hover .im img{transform:scale(1.05)}
+.st .n{position:absolute;left:14px;top:14px;height:30px;padding:0 12px;border-radius:15px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink)}
+.st h3{font-size:23px;letter-spacing:-.02em;margin:24px 16px 8px}
+.st p{margin:0 16px;color:var(--mute);font-size:16px}
+@media (max-width:900px){.steps{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+
+:root[data-theme=dark] .st .im img{filter:brightness(.9) saturate(.95)}
+/* features scrolly */
+.ftabs{display:grid;grid-template-columns:repeat(6,auto);gap:6px;margin-top:36px;padding:6px;border-radius:24px;background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.ftab{position:relative;display:flex;align-items:center;gap:10px;height:56px;padding:0 14px;border-radius:18px;font-size:15px;font-weight:600;color:var(--mute);text-align:left;overflow:hidden;white-space:nowrap;justify-content:center;transition:color .3s,background .3s}
+.ftab:hover{color:var(--ink)}
+.ftab svg{width:20px;height:20px;flex:none}
+.ftab.on{color:var(--ink);background:var(--card);box-shadow:var(--shadow)}
+.ftab.on svg{color:var(--lv)}
+.ftab .pb{position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:2px;background:var(--line);opacity:0;transition:opacity .3s}
+.ftab.on .pb{opacity:1}
+.ftab .pb i{display:block;height:100%;width:0;border-radius:2px;background:var(--pri)}
+.ftab.on .pb i{animation:prog var(--dur,7s) linear forwards}
+.fstage.paused .ftab.on .pb i{animation-play-state:paused}
+@keyframes prog{to{width:100%}}
+.fstage{position:relative}
+.fpanel{display:grid;grid-template-columns:1fr auto;gap:clamp(40px,7vw,110px);align-items:center;margin-top:20px;padding:clamp(28px,3.4vw,48px) clamp(28px,4vw,56px);border-radius:40px;background:var(--card);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.fpanel::before{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:160%;background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--pri) 16%,transparent),transparent 70%);pointer-events:none}
+.ftexts{display:grid;position:relative}
+.fp{grid-area:1/1;align-self:center;pointer-events:none;visibility:hidden}
+.fp.on{pointer-events:auto;visibility:visible}
+.fp>*{opacity:0;transform:translateY(18px);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.fp.on>*{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .8s var(--spring)}
+.fp.on>:nth-child(2){transition-delay:.06s}.fp.on>:nth-child(3){transition-delay:.12s}.fp.on>:nth-child(4){transition-delay:.18s}.fp.on>:nth-child(5){transition-delay:.26s}
+.fp.out>*{opacity:0;transform:translateY(-14px);transition:opacity .3s,transform .4s var(--ease);transition-delay:0s!important}
+.fp.out{visibility:visible}
+.fh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.fp .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--pri);color:#fff}
+.fp .ic svg{width:24px;height:24px}
+.nm{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.nm i{font-style:normal;color:var(--mute);font-weight:500}
+.fp h3{font-size:clamp(30px,3vw,42px);font-weight:750}
+.fp p{font-size:17.5px;color:var(--mute);max-width:30em;margin:14px 0 0}
+.fphone{position:relative;justify-self:center}
+.fphone .dev{--s:.62}
+.fphone .scr img{opacity:0;transform:translateX(40px) scale(.96);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.fphone .scr img.on{opacity:1;transform:none;transition:opacity .6s var(--ease) .08s,transform .9s var(--spring) .08s}
+.fphone .scr img.out{opacity:0;transform:translateX(-40px) scale(.96)}
+.fnav{position:absolute;right:clamp(28px,4vw,56px);bottom:clamp(22px,3vw,36px);display:flex;gap:8px;z-index:2}
+.fnav button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--ink);transition:transform .3s var(--spring),background .2s}
+.fnav button:hover{background:var(--line)}.fnav button:active{transform:scale(.9)}
+.fnav svg{width:18px;height:18px}
+.fb{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}
+.fb li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--tx)}
+.fb svg{width:20px;height:20px;color:var(--lv);flex:none;margin-top:2px}
+.wd{margin-top:26px;max-width:430px;border-radius:24px;opacity:0;transform:translateY(20px) scale(.97);transition:opacity .7s var(--ease) .1s,transform .8s var(--spring) .1s}
+.fp.on .wd{opacity:1;transform:none}
+.fp:not(.on) .wd{transition-duration:1.2s;transition-delay:.15s}
+.wd.glass{padding:18px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--card) 88%,transparent),color-mix(in srgb,var(--card) 55%,transparent))}
+.wd small{font-size:13px;color:var(--mute)}
+.wh{display:flex;align-items:center;justify-content:space-between}
+.wh b{display:block;font-size:26px;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.wh em{font-style:normal;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;font-size:14px;font-weight:600}
+.wh em svg{width:16px;height:16px}
+.okp{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.wh em.bl{background:var(--chip);color:var(--lv)}
+.spark{width:100%;height:90px;margin-top:12px;overflow:visible}
+.spark .ln{stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 1.6s var(--ease) .3s}
+.fp.on .spark .ln{stroke-dashoffset:0}
+.spark circle{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s var(--spring) 1.5s}
+.fp.on .spark circle{transform:scale(1)}
+.wf{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:8px}
+.sz{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.sz span{height:42px;border-radius:12px;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:15px;color:var(--ink);transition:transform .5s var(--spring)}
+.sz .sel{background:var(--ink);color:var(--bg);box-shadow:none}
+:root[data-theme=dark] .sz .sel{background:var(--pri);color:#fff}
+.sz .out{color:var(--mute);opacity:.45;text-decoration:line-through}
+.fp.on .sz .sel{animation:pop .6s var(--spring) .5s}
+@keyframes pop{40%{transform:scale(1.15)}}
+.wd-swipe{display:flex;align-items:center;gap:26px;padding:6px 0 0 10px}
+.stk{position:relative;width:250px;height:190px}
+.stk span{position:absolute;left:50%;top:50%;width:120px;height:156px;margin:-78px 0 0 -60px;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:var(--deep);transform:translateX(0) rotate(0);transition:transform .9s var(--spring) .2s}
+.stk span:nth-child(2){z-index:2}
+.fp.on .stk span{transform:translateX(var(--x)) rotate(var(--r))}
+.stk img{width:100%;height:100%;object-fit:cover}
+.sb{display:flex;gap:14px}
+.sb i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--shadow)}
+.sb i svg{width:24px;height:24px}.sb .no{color:#E5484D}.sb .yes{color:#fff;background:var(--pri)}
+.fp.on .sb .yes{animation:pop .7s var(--spring) 1s}
+.q{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--pri);font-size:15px;color:var(--ink)}
+.q svg{width:18px;height:18px;color:var(--lv);flex:none}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.ch span{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:15px;background:var(--chip);color:var(--lv);font-size:13.5px;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--spring)}
+.ch span svg{width:14px;height:14px}
+.fp.on .ch span{opacity:1;transform:none}.fp.on .ch span:nth-child(1){transition-delay:.5s}.fp.on .ch span:nth-child(2){transition-delay:.7s}.fp.on .ch span:nth-child(3){transition-delay:.9s}
+.wd small b{color:var(--ink)}
+.trk{position:relative;height:8px;border-radius:4px;background:var(--line);margin:22px 0 4px}
+.trk i{position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:4px;background:var(--pri);transition:width 1.2s var(--spring) .3s}
+.trk b{position:absolute;top:50%;left:38%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(30,30,90,.3),0 0 0 4px color-mix(in srgb,var(--pri) 30%,transparent);transition:left 1.2s var(--spring) .3s}
+.fp:not(.on) .trk i{width:70%}.fp:not(.on) .trk b{left:70%}
+.wd-tr{padding:8px 12px!important}
+.wd-tr .row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid var(--line)}
+.wd-tr .row:first-child{border-top:0}
+.wd-tr img{width:40px;height:40px;border-radius:10px}
+.wd-tr b{font-size:16px;color:var(--ink)}
+.wd-tr em{margin-left:auto;font-style:normal;display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:14px}
+.wd-tr em svg{width:16px;height:16px}.wd-tr .up{color:var(--ok)}.wd-tr .dn{color:#E5484D}
+@media (max-width:1000px){.ftabs{display:flex;overflow-x:auto;scrollbar-width:none;border-radius:22px}.ftabs::-webkit-scrollbar{display:none}.ftab{flex:none;height:48px}
+.fpanel{grid-template-columns:1fr;padding:26px 22px 30px;border-radius:30px;margin-top:22px}.fphone .dev{--s:.66}.fnav{position:static;justify-content:center;margin-top:4px}}
+
+/* gallery */
+.gal{overflow:hidden;margin-top:56px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal .tr{display:flex;gap:18px;width:max-content;animation:mq 80s linear infinite;padding:10px 0 40px}
+.gal:hover .tr{animation-play-state:paused}
+.gi{position:relative;width:300px;height:400px;border-radius:30px;overflow:hidden;flex:none;box-shadow:var(--shadow)}
+.gi:nth-child(even){height:360px;margin-top:40px}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.gi:hover img{transform:scale(1.06)}
+.gi .tag{position:absolute;left:12px;right:12px;bottom:12px;border-radius:20px;padding:10px 12px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.3));border-color:rgba(255,255,255,.7)}
+:root[data-theme=dark] .gi .tag{background:linear-gradient(135deg,rgba(30,32,70,.62),rgba(14,15,36,.45))}
+.gi .tag img{width:38px;height:38px;border-radius:10px;flex:none}
+.gi .tag b{display:block;font-size:14px;color:var(--ink);line-height:1.2}
+.gi .tag small{font-size:12.5px;color:var(--mute)}
+.gi .tag em{margin-left:auto;font-style:normal;font-weight:700;font-size:13px;color:#fff;background:var(--pro);height:26px;padding:0 9px;border-radius:8px;display:grid;place-items:center}
+
+/* make it yours */
+.mine{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.orbit{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.orbit::before,.orbit::after{content:"";position:absolute;inset:8%;border-radius:50%;border:1.5px dashed var(--line)}
+.orbit::after{inset:26%;border-style:solid;border-color:color-mix(in srgb,var(--pri) 18%,transparent)}
+.ring{position:absolute;inset:0}
+@keyframes spin{to{rotate:360deg}}
+.av{position:absolute;width:19%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;animation:bob 6s ease-in-out infinite}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:var(--shadow);border:3px solid var(--card);transition:transform .5s var(--spring)}
+.av:hover img{transform:scale(1.12)}
+.me{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;translate:-50% -50%}
+.me img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid var(--card);box-shadow:var(--deep)}
+.me .ed{position:absolute;right:-12%;bottom:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.me .ed svg{width:18px;height:18px}
+.och{position:absolute;height:38px;padding:0 15px;border-radius:19px;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink);animation:bob 7s ease-in-out infinite;white-space:nowrap}
+.och b{color:var(--lv)}
+.perks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.perks li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.perks li i{width:34px;height:34px;border-radius:11px;background:var(--chip);color:var(--lv);display:grid;place-items:center;flex:none;margin-top:-4px}
+.perks li i svg{width:18px;height:18px}
+.perks b{color:var(--ink)}
+.gift{margin-top:30px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:var(--prob);color:var(--ink);font-size:15.5px}
+.gift svg{width:28px;height:28px;color:var(--pro);flex:none}
+@media (max-width:900px){.mine{grid-template-columns:1fr}.orbit{max-width:420px}}
+
+/* pricing */
+.cyc{display:inline-flex;margin:34px auto 0;padding:5px;border-radius:26px;background:var(--card);box-shadow:var(--shadow);position:relative}
+.cyc button{position:relative;z-index:1;height:42px;padding:0 20px;border-radius:21px;font-size:15px;font-weight:600;color:var(--mute);transition:color .3s;display:flex;align-items:center;gap:8px}
+.cyc button[aria-pressed=true]{color:#fff}
+.cyc .knob{position:absolute;top:5px;bottom:5px;border-radius:21px;background:var(--ink);transition:left .5s var(--spring),width .5s var(--spring)}
+:root[data-theme=dark] .cyc .knob{background:var(--pri)}
+.cyc small{font-size:11px;font-weight:700;color:var(--pro);background:var(--prob);padding:2px 7px;border-radius:7px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:40px auto 0;text-align:left}
+.plan{background:var(--card);border-radius:32px;padding:34px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.plan h3{font-size:20px;letter-spacing:-.01em}
+.plan .pr{display:flex;align-items:baseline;gap:6px;margin:16px 0 4px;color:var(--ink)}
+.plan .pr b{font-size:56px;font-weight:750;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .pr span{color:var(--mute);font-size:16px}
+.plan .bl{color:var(--mute);font-size:14px;min-height:22px;margin:0}
+.plan ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px;flex:1}
+.plan li{display:flex;gap:10px;font-size:16px;align-items:flex-start}
+.plan li svg{width:20px;height:20px;color:var(--lv);flex:none;margin-top:2px}
+.plan .btn{justify-content:center;width:100%}
+.plan.pro{position:relative;overflow:hidden;background:linear-gradient(170deg,color-mix(in srgb,var(--pro) 14%,var(--card)),var(--card) 46%);box-shadow:0 0 0 2px var(--pro),var(--shadow)}
+.plan.pro h3{color:var(--pro);display:flex;align-items:center;gap:8px}
+.plan.pro li svg{color:var(--pro)}
+.plan.pro .badge{position:absolute;right:22px;top:24px;height:28px;padding:0 11px;border-radius:14px;background:var(--pro);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.b-pro{background:var(--pro);color:#fff;box-shadow:0 10px 24px -10px var(--pro)}
+.b-pro:hover{background:color-mix(in srgb,var(--pro) 88%,#000)}
+.pr b.tick{animation:tick .45s var(--spring)}
+@keyframes tick{from{transform:translateY(12px);opacity:0}}
+@media (max-width:760px){.plans{grid-template-columns:1fr}.plan{padding:26px}}
+
+/* faq */
+.faq{max-width:820px;margin:48px auto 0;display:grid;gap:12px}
+.faq details{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:22px 24px;font-size:18px;font-weight:600;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--chip);display:grid;place-items:center;flex:none;transition:transform .45s var(--spring),background .3s}
+.faq summary i svg{width:16px;height:16px;color:var(--lv)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--pri)}.faq details[open] summary i svg{color:#fff}
+.faq .a{overflow:hidden}
+.faq details.closing summary i{transform:none;background:var(--chip)}.faq details.closing summary i svg{color:var(--lv)}
+.faq .a p{margin:0;padding:0 24px 22px;color:var(--mute);font-size:16.5px;max-width:42em}
+
+/* cta */
+.cta{margin:0 clamp(12px,2vw,24px);border-radius:44px;overflow:hidden;position:relative;background:radial-gradient(60% 80% at 85% 20%,#7A6BFF,transparent 60%),linear-gradient(160deg,#4B3BE6,#283069 70%,#1B2052);color:#fff}
+:root[data-theme=dark] .cta{background:radial-gradient(60% 80% at 85% 20%,#5B49F6,transparent 60%),linear-gradient(160deg,#2C2390,#141739 70%,#0B0C1E);box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.cta .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:90px;padding-bottom:0}
+.cta h2{color:#fff;font-size:clamp(38px,5vw,68px);font-weight:750}
+.cta p{color:rgba(255,255,255,.78);font-size:19px;max-width:28em;margin:20px 0 34px}
+.cta .store,.cta .store:hover{background:#fff;color:#283069;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.cta .txt{padding-bottom:90px}
+.cta .pk{position:relative;height:540px;align-self:end}
+.cta .pk .dev{--s:.78;position:absolute;left:50%;translate:-50% 0;top:0}
+.cta .pk .ph{width:220px;height:280px;left:-6%;top:70px;rotate:-8deg}
+.cta .wm{position:absolute;left:-60px;bottom:-80px;width:440px;opacity:.07;color:#fff;pointer-events:none}
+@media (max-width:900px){.cta .wrap{grid-template-columns:1fr;padding-top:64px}.cta .txt{padding-bottom:10px}.cta .pk{height:420px}.cta .pk .ph{display:none}}
+
+/* footer */
+footer{padding:70px 0 0;overflow:hidden;font-size:15px;color:var(--mute)}
+footer .top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
+footer h4{margin:0 0 14px;font-size:14px;color:var(--ink)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+footer a:hover{color:var(--ink)}
+footer .bot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}
+footer .mark2{display:block;width:44px;margin-bottom:16px;color:var(--ink)}footer .mark2 svg{width:100%;height:auto;display:block}
+.giant{max-width:var(--w);margin:48px auto 0;padding:0 clamp(20px,4vw,40px);aspect-ratio:230/30;overflow:hidden;opacity:.06;pointer-events:none;mask-image:linear-gradient(#000 40%,transparent);-webkit-mask-image:linear-gradient(#000 40%,transparent)}.giant svg{width:100%;height:auto;display:block}
+@media (max-width:760px){footer .top{grid-template-columns:1fr 1fr}footer .top>div:first-child{grid-column:1/-1}}
+
+/* theme VT */
+:root:not(.vt-lang)::view-transition-old(root),:root:not(.vt-lang)::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.vt-lang::view-transition-old(root){animation:.25s ease both lfo}.vt-lang::view-transition-new(root){animation:.45s cubic-bezier(.23,1,.32,1) both lfi}
+@keyframes lfo{to{opacity:0}}@keyframes lfi{from{opacity:0;filter:blur(3px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 230 74"><path d="M58.7132 21.7259C58.8071 21.4124 58.7471 21.073 58.5519 20.8105C58.3564 20.548 58.0484 20.3935 57.7212 20.3935C55.3447 20.3935 50.5759 20.3935 48.6859 20.3935C48.2155 20.3935 47.8041 20.7106 47.6845 21.1654C47.0614 23.5324 45.1455 30.8096 43.9212 35.4603C43.7998 35.9211 43.3797 36.2398 42.9033 36.232C42.4267 36.2245 42.0172 35.8927 41.9105 35.4282C41.2986 32.7608 40.5056 29.3029 39.9043 26.6813C39.7986 26.2218 39.3963 25.8915 38.9252 25.8778C38.454 25.8638 38.0331 26.17 37.9008 26.6225C36.3913 31.7926 33.8279 40.5721 33.3366 42.2545C33.2825 42.4399 33.2812 42.6364 33.3329 42.8223C33.8152 44.5557 36.3628 53.7137 37.1177 56.4267C37.2422 56.8746 37.6502 57.1847 38.1152 57.1847H47.3319C47.7894 57.1847 48.1927 56.8844 48.3239 56.4459C49.6846 51.8982 56.9267 27.6966 58.7132 21.7259Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--lv)"/>
+<path d="M77.4658 37.3094V56.147C77.4658 56.4228 77.3588 56.6873 77.1618 56.8787C76.9704 57.0757 76.7059 57.1827 76.4301 57.1827H68.1228C67.5543 57.1827 67.0874 56.7211 67.0874 56.147V7.00134C67.0874 6.72556 67.1997 6.46663 67.3911 6.26964C67.588 6.07828 67.847 5.9658 68.1228 5.9658H76.4806C76.7564 5.9658 77.0209 6.07828 77.2123 6.26964C77.4093 6.46663 77.5163 6.72556 77.5163 7.00134C77.5163 10.5471 77.5163 22.085 77.5163 24.1055C77.5163 24.19 77.55 24.2688 77.6063 24.3251C77.6626 24.3813 77.7415 24.4151 77.8203 24.4151H77.9498C78.8166 23.5539 81.2536 20.4079 88.4578 20.4079C90.2475 20.4079 92.431 20.8356 94.4347 21.905C96.3876 22.9462 97.8117 24.4208 98.8698 26.4976C99.9392 28.5632 100.536 31.4336 100.525 33.8706V56.147C100.525 56.7211 100.057 57.1827 99.4889 57.1827C97.4965 57.1827 93.1629 57.1827 91.1705 57.1827C90.9004 57.1827 90.6358 57.0757 90.4388 56.8787C90.2475 56.6873 90.1403 56.4228 90.1403 56.147C90.1403 52.0215 90.1403 36.9717 90.1403 36.9717C90.1516 34.7036 89.5775 32.9362 88.4124 31.6755C87.2586 30.4092 85.9248 29.8408 84.2194 29.8408C82.8236 29.8408 81.7825 30.0772 80.7131 30.6681C79.655 31.2591 78.8222 32.1202 78.2143 33.2571C77.6234 34.3771 77.4827 35.7279 77.4658 37.3094Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--ink)"/>
+<path d="M207.098 41.4087C206.525 41.4087 206.064 41.8731 206.064 42.4415V42.8514C206.064 43.5673 206.364 44.7148 206.953 45.8624C207.553 47.01 208.404 47.8897 209.499 48.5127C210.594 49.1357 211.895 49.4418 213.396 49.4418C214.391 49.4418 215.302 49.3051 216.131 49.0319C216.959 48.7532 217.67 48.3379 218.26 47.7859C218.704 47.3761 219.066 46.8898 219.349 46.3324C219.527 45.9881 219.883 45.7695 220.272 45.7695C221.962 45.7695 226.415 45.7968 228.661 45.8077C228.988 45.8132 229.294 45.9662 229.489 46.2285C229.683 46.4908 229.744 46.8296 229.65 47.1465C229.049 48.9717 228.054 50.8353 226.87 52.1578C225.42 53.7917 223.541 55.0596 221.234 55.9776C218.944 56.8793 216.298 57.3273 213.301 57.3273C209.555 57.3273 206.336 56.5841 203.634 55.0923C200.95 53.5895 198.882 51.4583 197.431 48.715C195.975 45.9499 195.246 42.6819 195.246 38.9113C195.246 35.2281 195.975 31.9984 197.431 29.2223C198.882 26.4408 200.927 24.2768 203.562 22.7248C206.214 21.1729 209.327 20.3969 212.896 20.3969C215.297 20.3969 217.532 20.774 219.6 21.5391C221.684 22.2823 223.502 23.4079 225.047 24.9107C226.615 26.4189 227.827 28.3152 228.7 30.594C229.567 32.8619 230 35.5177 230 38.5616V40.2556C230 40.8239 229.539 41.2884 228.972 41.2884C225.042 41.3103 211.022 41.3868 207.098 41.4087ZM206.253 33.4521C206.186 33.7527 206.258 34.0695 206.453 34.31C206.647 34.5504 206.942 34.6925 207.248 34.6925C209.805 34.7089 215.986 34.7089 218.51 34.7089C218.81 34.7089 219.099 34.5778 219.294 34.3483C219.494 34.1188 219.577 33.8127 219.533 33.5121C219.394 32.7307 219.149 32.0094 218.771 31.3536C218.215 30.3809 217.437 29.6214 216.448 29.0749C215.475 28.512 214.335 28.2279 213.04 28.2279C211.684 28.2279 210.489 28.5393 209.438 29.1568C208.41 29.7579 207.598 30.5721 207.014 31.5995C206.653 32.2279 206.397 32.8073 206.253 33.4521Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--ink)"/>
+<path d="M115.075 10.9888C115.075 11.8126 114.91 12.5835 114.587 13.3013C114.281 14.0133 113.863 14.6429 113.316 15.1843C112.774 15.708 112.139 16.1315 111.397 16.4551C110.685 16.7611 109.914 16.9083 109.091 16.9083C108.267 16.9083 107.484 16.7611 106.749 16.4551C106.031 16.1315 105.407 15.708 104.86 15.1843C104.342 14.6429 103.919 14.0133 103.595 13.3013C103.289 12.5835 103.136 11.8126 103.136 10.9888C103.136 10.1886 103.289 9.42945 103.595 8.71747C103.919 7.97607 104.342 7.34657 104.86 6.82877C105.407 6.28743 106.031 5.86376 106.749 5.55778C107.484 5.23416 108.267 5.07528 109.091 5.07528C109.914 5.07528 110.685 5.23416 111.397 5.55778C112.139 5.86376 112.774 6.28743 113.316 6.82877C113.863 7.34657 114.281 7.97607 114.587 8.71747C114.91 9.42945 115.075 10.1886 115.075 10.9888ZM113.816 56.2906C113.816 56.8672 113.351 57.3262 112.78 57.3262C110.956 57.3262 107.19 57.3262 105.366 57.3262C104.795 57.3262 104.331 56.8672 104.331 56.2906C104.331 50.9713 104.331 26.7582 104.331 21.439C104.331 20.8682 104.795 20.4034 105.366 20.4034C107.19 20.4034 110.956 20.4034 112.78 20.4034C113.351 20.4034 113.816 20.8682 113.816 21.439C113.816 26.7582 113.816 50.9713 113.816 56.2906Z" style="fill:var(--ink)"/>
+<path d="M178.486 56.2907C178.486 56.8673 178.022 57.3263 177.451 57.3263H119.128C118.757 57.3263 118.422 57.1321 118.233 56.8143C118.051 56.4966 118.045 56.1024 118.228 55.7847C120.958 50.9597 129.295 36.2199 132.026 31.3949C132.208 31.0772 132.208 30.683 132.02 30.3653C131.837 30.0476 131.496 29.8474 131.126 29.8474H118.386C118.116 29.8474 117.851 29.7415 117.657 29.5474C117.463 29.3532 117.351 29.0884 117.351 28.8178V21.5097C117.351 20.9389 117.815 20.4741 118.386 20.4741H176.71C177.08 20.4741 177.422 20.6683 177.604 20.9861C177.792 21.3038 177.792 21.698 177.61 22.0157C174.88 26.8407 166.542 41.5805 163.812 46.4054C163.629 46.7232 163.629 47.1174 163.817 47.4351C164.006 47.7528 164.341 47.953 164.712 47.953H177.451C177.722 47.953 177.987 48.0588 178.181 48.253C178.375 48.4472 178.486 48.712 178.486 48.9885V56.2907ZM147.813 24.2399C147.813 24.0045 147.654 23.8045 147.43 23.7398C147.207 23.6809 146.966 23.7751 146.848 23.9752C144.1 28.6001 136.233 41.8275 133.52 46.3877C133.332 46.7054 133.326 47.1055 133.515 47.4292C133.697 47.7528 134.038 47.953 134.415 47.953H147.107C147.678 47.953 148.142 48.4119 148.142 48.9885C148.142 50.1418 148.142 52.0365 148.142 53.4781C148.142 53.7135 148.301 53.9194 148.525 53.9782C148.754 54.0371 148.995 53.9371 149.107 53.7311C151.773 49.018 159.198 35.9022 161.746 31.3949C161.929 31.0772 161.929 30.683 161.741 30.3653C161.558 30.0476 161.217 29.8474 160.846 29.8474H148.848C148.272 29.8474 147.813 29.3885 147.813 28.8178V24.2399Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--ink)"/>
+<path d="M191.608 56.2908C191.608 56.8674 191.143 57.3264 190.572 57.3264C188.748 57.3264 184.988 57.3264 183.164 57.3264C182.588 57.3264 182.129 56.8674 182.129 56.2908C182.129 49.6771 182.129 13.3721 182.129 6.75248C182.129 6.18172 182.588 5.71691 183.164 5.71691C184.988 5.71691 188.748 5.71691 190.572 5.71691C191.143 5.71691 191.608 6.18172 191.608 6.75248C191.608 13.3721 191.608 49.6771 191.608 56.2908Z" style="fill:var(--ink)"/>
+<path d="M25.0779 21.0461C25.1998 20.5941 25.6096 20.2803 26.0777 20.2803C27.9703 20.2803 32.7681 20.2803 35.1552 20.2803C35.4826 20.2803 35.791 20.4351 35.9862 20.6982C36.1816 20.9609 36.2411 21.3008 36.1467 21.6143C34.3441 27.6014 27.0293 51.8954 25.6585 56.4477C25.5268 56.8852 25.124 57.1847 24.667 57.1847C22.6817 57.1847 17.404 57.1847 15.4117 57.1847C14.9517 57.1847 14.5468 56.8813 14.4179 56.4399C12.7649 50.7894 2.20745 14.6979 0.0416915 7.29407C-0.0499507 6.98109 0.0114031 6.64325 0.206855 6.3823C0.402306 6.12136 0.709347 5.96785 1.03553 5.96785C3.44852 5.96785 8.35499 5.96785 10.2624 5.96785C10.7255 5.96785 11.1325 6.27565 11.2588 6.72118C13.9814 16.3397 16.6458 25.9666 19.1307 35.6193C19.2485 36.0788 19.6635 36.3995 20.138 36.3975C20.6125 36.3957 21.0249 36.0715 21.1388 35.611C22.7125 29.1997 22.7045 29.8507 25.0779 21.0461Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--ink)"/>
+<path d="M26.3177 66.285C26.3177 68.0161 27.2906 69.0891 29.1788 69.4754L30.7957 69.8044C31.4965 69.9476 31.7683 70.2479 31.7683 70.8345C31.7683 71.5068 31.1103 71.9218 30.066 71.9218C29.2122 71.9218 28.6729 71.6269 28.5132 71.0861C28.4469 70.8744 28.251 70.7304 28.0291 70.7304C27.6563 70.7201 27.1171 70.7201 26.7135 70.7201C26.561 70.7201 26.4161 70.7871 26.3177 70.9036C26.2193 71.0201 26.1774 71.1741 26.2027 71.3245C26.4917 72.9625 27.9393 73.9819 30.0517 73.9819C32.4839 73.9819 34.0861 72.6515 34.0861 70.6056C34.0861 68.9317 33.1847 68.0303 31.2964 67.6441C31.2964 67.6441 29.7108 67.3156 29.7082 67.3151C28.9644 67.1577 28.6354 66.8429 28.6354 66.1993C28.6354 65.4983 29.2363 65.0691 30.1804 65.0691C30.899 65.0691 31.4044 65.3794 31.5602 65.9047C31.6267 66.117 31.8232 66.2614 32.0456 66.2614C32.4194 66.2708 32.9602 66.2708 33.364 66.2708C33.5155 66.2708 33.6592 66.2045 33.7578 66.0895C33.8562 65.9746 33.8991 65.8221 33.8758 65.6728C33.6095 64.0209 32.2486 63.0089 30.2091 63.0089C27.9344 63.0089 26.3177 64.368 26.3177 66.285Z" style="fill:var(--ink)"/>
+<path d="M40.9675 63.727C40.9675 63.441 40.7356 63.2093 40.4498 63.2093C40.0677 63.2093 39.5496 63.2093 39.1675 63.2093C38.8817 63.2093 38.6498 63.441 38.6498 63.727C38.6498 65.5242 38.6498 71.4809 38.6498 73.2783C38.6498 73.5641 38.8817 73.796 39.1675 73.796C40.3837 73.796 43.411 73.796 44.6272 73.796C44.913 73.796 45.145 73.5641 45.145 73.2783C45.145 72.9415 45.145 72.5042 45.145 72.1677C45.145 72.0305 45.0904 71.8987 44.9933 71.8017C44.8962 71.7046 44.7645 71.6499 44.6272 71.6499C43.8242 71.6499 42.288 71.6499 41.4853 71.6499C41.3478 71.6499 41.2163 71.5953 41.1192 71.4982C41.0221 71.4012 40.9675 71.2694 40.9675 71.1322C40.9675 69.6224 40.9675 65.2365 40.9675 63.727Z" style="fill:var(--ink)"/>
+<path d="M51.9547 63.727C51.9547 63.441 51.723 63.2093 51.437 63.2093C51.0549 63.2093 50.5371 63.2093 50.155 63.2093C49.869 63.2093 49.6373 63.441 49.6373 63.727C49.6373 65.5242 49.6373 71.4809 49.6373 73.2783C49.6373 73.5641 49.869 73.796 50.155 73.796C50.5371 73.796 51.0549 73.796 51.437 73.796C51.723 73.796 51.9547 73.5641 51.9547 73.2783C51.9547 71.4809 51.9547 65.5242 51.9547 63.727Z" style="fill:var(--ink)"/>
+<path d="M58.9193 73.796C59.2053 73.796 59.437 73.5641 59.437 73.2783C59.437 72.4299 59.437 70.8324 59.437 70.8324C59.437 70.6121 59.5939 70.4229 59.8106 70.3825C60.027 70.3424 60.2416 70.4622 60.3209 70.6678C60.7451 71.769 61.1868 72.9153 61.398 73.4641C61.4752 73.664 61.667 73.796 61.8813 73.796C62.2725 73.796 62.8977 73.796 63.2886 73.796C63.5024 73.796 63.694 73.6645 63.7714 73.4652C63.9705 72.9516 64.373 71.913 64.7746 70.8777C64.8646 70.6455 65.1077 70.5104 65.3529 70.5564C65.5978 70.6028 65.7751 70.8169 65.7749 71.0662C65.7749 71.2262 65.7749 71.3968 65.7749 71.5785C65.7749 71.5785 65.7749 72.6233 65.7749 73.2783C65.7749 73.4155 65.8295 73.5473 65.9266 73.6443C66.0236 73.7414 66.1554 73.796 66.2926 73.796C66.6561 73.796 67.1399 73.796 67.5031 73.796C67.6406 73.796 67.7721 73.7414 67.8694 73.6443C67.9665 73.5473 68.0209 73.4155 68.0209 73.2783C68.0209 71.4809 68.0209 65.5242 68.0209 63.727C68.0209 63.5896 67.9665 63.4578 67.8694 63.3607C67.7721 63.2637 67.6406 63.2093 67.5031 63.2093C67.0728 63.2093 66.4725 63.2093 66.0966 63.2093C65.8849 63.2093 65.6946 63.3379 65.6159 63.5344C65.1877 64.6044 63.8077 68.051 63.0662 69.9031C62.9875 70.0995 62.797 70.2285 62.5852 70.2285C62.3735 70.2282 62.1829 70.099 62.1048 69.9023C61.3667 68.0508 59.9936 64.6059 59.567 63.5352C59.4885 63.3385 59.298 63.2093 59.086 63.2093C58.7166 63.2093 58.1313 63.2093 57.7088 63.2093C57.5713 63.2093 57.4398 63.2637 57.3427 63.3607C57.2454 63.4578 57.191 63.5896 57.191 63.727C57.191 65.5242 57.191 71.4809 57.191 73.2783C57.191 73.4155 57.2454 73.5473 57.3427 73.6443C57.4398 73.7414 57.5713 73.796 57.7088 73.796C58.072 73.796 58.5561 73.796 58.9193 73.796Z" style="fill:var(--ink)"/>
+<path d="M74.9854 73.796C75.2715 73.796 75.5032 73.5641 75.5032 73.2783C75.5032 72.4299 75.5032 70.8324 75.5032 70.8324C75.5032 70.6121 75.66 70.4229 75.8767 70.3825C76.0931 70.3424 76.3077 70.4622 76.387 70.6678C76.8113 71.769 77.2529 72.9153 77.4641 73.4641C77.5413 73.664 77.7331 73.796 77.9475 73.796C78.3386 73.796 78.9638 73.796 79.3547 73.796C79.5686 73.796 79.7601 73.6645 79.8375 73.4652C80.0366 72.9516 80.4391 71.913 80.8407 70.8777C80.931 70.6455 81.1738 70.5104 81.419 70.5564C81.6639 70.6028 81.8412 70.8169 81.841 71.0662C81.841 71.2262 81.841 71.3968 81.841 71.5785C81.841 71.5785 81.841 72.6233 81.841 73.2783C81.841 73.4155 81.8956 73.5473 81.9927 73.6443C82.0898 73.7414 82.2215 73.796 82.3587 73.796C82.7222 73.796 83.206 73.796 83.5692 73.796C83.7067 73.796 83.8385 73.7414 83.9355 73.6443C84.0326 73.5473 84.087 73.4155 84.087 73.2783C84.087 71.4809 84.087 65.5242 84.087 63.727C84.087 63.5896 84.0326 63.4578 83.9355 63.3607C83.8385 63.2637 83.7067 63.2093 83.5692 63.2093C83.139 63.2093 82.5386 63.2093 82.1627 63.2093C81.951 63.2093 81.7607 63.3379 81.682 63.5344C81.2538 64.6044 79.8738 68.051 79.1323 69.9031C79.0536 70.0995 78.8631 70.2285 78.6514 70.2285C78.4396 70.2282 78.2491 70.099 78.1709 69.9023C77.4328 68.0508 76.0597 64.6059 75.6331 63.5352C75.5547 63.3385 75.3641 63.2093 75.1521 63.2093C74.7827 63.2093 74.1974 63.2093 73.7749 63.2093C73.6374 63.2093 73.5059 63.2637 73.4089 63.3607C73.3118 63.4578 73.2571 63.5896 73.2571 63.727C73.2571 65.5242 73.2571 71.4809 73.2571 73.2783C73.2571 73.4155 73.3118 73.5473 73.4089 73.6443C73.5059 73.7414 73.6374 73.796 73.7749 73.796C74.1381 73.796 74.6222 73.796 74.9854 73.796Z" style="fill:var(--ink)"/>
+<path d="M95.5296 73.796C95.8154 73.796 96.0473 73.5641 96.0473 73.2783C96.0473 72.9415 96.0473 72.5042 96.0473 72.1677C96.0473 71.8816 95.8154 71.6499 95.5296 71.6499C94.6815 71.6499 93.0066 71.6499 92.1588 71.6499C91.8727 71.6499 91.641 71.4183 91.641 71.1322C91.641 70.784 91.641 70.3271 91.641 69.9789C91.641 69.8415 91.6954 69.7099 91.7924 69.6129C91.8895 69.5155 92.0213 69.4612 92.1588 69.4612C92.9064 69.4612 94.281 69.4612 95.0289 69.4612C95.1661 69.4612 95.2979 69.4065 95.395 69.3095C95.492 69.2124 95.5467 69.0806 95.5467 68.9434C95.5467 68.6379 95.5467 68.2527 95.5467 67.9472C95.5467 67.81 95.492 67.6783 95.395 67.5812C95.2979 67.4841 95.1661 67.4295 95.0289 67.4295C94.281 67.4295 92.9064 67.4295 92.1588 67.4295C91.8727 67.4295 91.641 67.1978 91.641 66.9117C91.641 66.5946 91.641 66.19 91.641 65.8729C91.641 65.5868 91.8727 65.3551 92.1588 65.3551C93.0066 65.3551 94.6815 65.3551 95.5296 65.3551C95.8154 65.3551 96.0473 65.1234 96.0473 64.8374C96.0473 64.5008 96.0473 64.0636 96.0473 63.727C96.0473 63.441 95.8154 63.2093 95.5296 63.2093C94.2769 63.2093 91.0937 63.2093 89.841 63.2093C89.7036 63.2093 89.5721 63.2637 89.475 63.3607C89.3779 63.4578 89.3233 63.5896 89.3233 63.727C89.3233 65.5242 89.3233 71.4809 89.3233 73.2783C89.3233 73.4155 89.3779 73.5473 89.475 73.6443C89.5721 73.7414 89.7036 73.796 89.841 73.796C91.0937 73.796 94.2769 73.796 95.5296 73.796Z" style="fill:var(--ink)"/>
+<path d="M102.782 73.796C103.069 73.796 103.3 73.5641 103.3 73.2783C103.3 72.5721 103.3 71.3144 103.3 70.6082C103.3 70.3224 103.533 70.0905 103.817 70.0905C104.118 70.0905 104.485 70.0905 104.747 70.0905C104.954 70.0905 105.143 70.214 105.223 70.4042C105.523 71.1035 106.243 72.7828 106.543 73.482C106.624 73.6726 106.81 73.796 107.017 73.796C107.374 73.796 107.944 73.796 108.415 73.796C108.589 73.796 108.752 73.7075 108.847 73.5607C108.943 73.4139 108.959 73.2288 108.889 73.0688C108.498 72.1856 107.851 70.7252 107.535 70.0105C107.434 69.7793 107.514 69.508 107.724 69.369C108.648 68.7635 109.109 67.8605 109.109 66.6428C109.109 64.4537 107.649 63.2093 105.076 63.2093C105.076 63.2093 102.601 63.2093 101.501 63.2093C101.216 63.2093 100.983 63.441 100.983 63.727C100.983 65.5242 100.983 71.4809 100.983 73.2783C100.983 73.5641 101.216 73.796 101.501 73.796C101.884 73.796 102.401 73.796 102.782 73.796ZM103.3 65.7869C103.3 65.6497 103.354 65.518 103.452 65.4209C103.548 65.3238 103.68 65.2692 103.817 65.2692C104.34 65.2692 105.076 65.2692 105.076 65.2692C106.106 65.2692 106.663 65.7556 106.663 66.6428C106.663 67.5439 106.077 68.0591 105.06 68.0591C105.06 68.0591 104.338 68.0591 103.817 68.0591C103.68 68.0591 103.548 68.0045 103.452 67.9074C103.354 67.8103 103.3 67.6785 103.3 67.5413C103.3 67.0409 103.3 66.2873 103.3 65.7869Z" style="fill:var(--ink)"/>
+<path d="M120.096 66.285C120.096 68.0161 121.069 69.0891 122.956 69.4754L124.574 69.8044C125.276 69.9476 125.548 70.2479 125.548 70.8345C125.548 71.5068 124.89 71.9218 123.844 71.9218C122.99 71.9218 122.451 71.6269 122.291 71.0861C122.226 70.8744 122.029 70.7304 121.807 70.7304C121.434 70.7201 120.896 70.7201 120.492 70.7201C120.339 70.7201 120.194 70.7871 120.096 70.9036C119.997 71.0201 119.956 71.1741 119.982 71.3245C120.272 72.9625 121.719 73.9819 123.831 73.9819C126.262 73.9819 127.865 72.6515 127.865 70.6056C127.865 68.9317 126.964 68.0303 125.074 67.6441C125.074 67.6441 123.489 67.3156 123.487 67.3151C122.744 67.1577 122.415 66.8429 122.415 66.1993C122.415 65.4983 123.016 65.0691 123.958 65.0691C124.678 65.0691 125.183 65.3794 125.338 65.9047C125.405 66.117 125.602 66.2614 125.825 66.2614C126.197 66.2708 126.738 66.2708 127.142 66.2708C127.295 66.2708 127.437 66.2045 127.536 66.0895C127.634 65.9746 127.678 65.8221 127.655 65.6728C127.388 64.0209 126.026 63.0089 123.987 63.0089C121.714 63.0089 120.096 64.368 120.096 66.285Z" style="fill:var(--ink)"/>
+<path d="M134.228 73.796C134.515 73.796 134.745 73.5641 134.745 73.2783C134.745 72.4582 134.745 70.8702 134.745 70.0504C134.745 69.7643 134.978 69.5326 135.263 69.5326C136.05 69.5326 137.534 69.5326 138.321 69.5326C138.605 69.5326 138.838 69.7643 138.838 70.0504C138.838 70.8702 138.838 72.4582 138.838 73.2783C138.838 73.5641 139.069 73.796 139.356 73.796C139.737 73.796 140.257 73.796 140.637 73.796C140.925 73.796 141.155 73.5641 141.155 73.2783C141.155 71.4809 141.155 65.5242 141.155 63.727C141.155 63.441 140.925 63.2093 140.637 63.2093C140.257 63.2093 139.737 63.2093 139.356 63.2093C139.069 63.2093 138.838 63.441 138.838 63.727C138.838 64.5298 138.838 66.066 138.838 66.8688C138.838 67.0062 138.784 67.138 138.686 67.2351C138.59 67.3322 138.458 67.3865 138.321 67.3865C137.534 67.3865 136.05 67.3865 135.263 67.3865C135.126 67.3865 134.994 67.3322 134.898 67.2351C134.8 67.138 134.745 67.0062 134.745 66.8688C134.745 66.066 134.745 64.5298 134.745 63.727C134.745 63.441 134.515 63.2093 134.228 63.2093C133.847 63.2093 133.329 63.2093 132.946 63.2093C132.662 63.2093 132.429 63.441 132.429 63.727C132.429 65.5242 132.429 71.4809 132.429 73.2783C132.429 73.5641 132.662 73.796 132.946 73.796C133.329 73.796 133.847 73.796 134.228 73.796Z" style="fill:var(--ink)"/>
+<path d="M156.178 68.4883C156.178 65.2549 154.06 63.0232 150.985 63.0232C147.922 63.0232 145.805 65.2692 145.805 68.5025C145.805 71.7359 147.909 73.9677 150.969 73.9677C154.045 73.9677 156.178 71.7214 156.178 68.4883ZM153.731 68.4883C153.731 70.4912 152.701 71.7359 150.998 71.7359C149.281 71.7359 148.251 70.5197 148.251 68.4883C148.251 66.4711 149.281 65.2549 150.998 65.2549C152.701 65.2549 153.731 66.4711 153.731 68.4883Z" style="fill:var(--ink)"/>
+<path d="M163.662 70.2766C164.247 70.2766 165.119 70.2766 165.119 70.2766C167.278 70.2766 168.723 68.8603 168.723 66.743C168.723 64.6256 167.278 63.2093 165.119 63.2093C165.119 63.2093 162.487 63.2093 161.345 63.2093C161.058 63.2093 160.827 63.441 160.827 63.727C160.827 65.5242 160.827 71.4809 160.827 73.2783C160.827 73.5641 161.058 73.796 161.345 73.796C161.726 73.796 162.243 73.796 162.626 73.796C162.914 73.796 163.144 73.5641 163.144 73.2783C163.144 72.6117 163.144 71.4607 163.144 70.7944C163.144 70.5083 163.377 70.2766 163.662 70.2766ZM163.662 65.2692C164.081 65.2692 164.604 65.2692 164.604 65.2692C165.72 65.2692 166.277 65.7556 166.277 66.743C166.277 67.73 165.72 68.2165 164.604 68.2165C164.604 68.2165 164.081 68.2165 163.662 68.2165C163.377 68.2165 163.144 67.9845 163.144 67.6987C163.144 67.161 163.144 66.3246 163.144 65.7869C163.144 65.5011 163.377 65.2692 163.662 65.2692Z" style="fill:var(--ink)"/>
+<path d="M176.052 70.2766C176.637 70.2766 177.509 70.2766 177.509 70.2766C179.668 70.2766 181.113 68.8603 181.113 66.743C181.113 64.6256 179.668 63.2093 177.509 63.2093C177.509 63.2093 174.874 63.2093 173.735 63.2093C173.447 63.2093 173.217 63.441 173.217 63.727C173.217 65.5242 173.217 71.4809 173.217 73.2783C173.217 73.5641 173.447 73.796 173.735 73.796C174.115 73.796 174.633 73.796 175.016 73.796C175.301 73.796 175.534 73.5641 175.534 73.2783C175.534 72.6117 175.534 71.4607 175.534 70.7944C175.534 70.5083 175.764 70.2766 176.052 70.2766ZM176.052 65.2692C176.471 65.2692 176.994 65.2692 176.994 65.2692C178.11 65.2692 178.666 65.7556 178.666 66.743C178.666 67.73 178.11 68.2165 176.994 68.2165C176.994 68.2165 176.471 68.2165 176.052 68.2165C175.764 68.2165 175.534 67.9845 175.534 67.6987C175.534 67.161 175.534 66.3246 175.534 65.7869C175.534 65.5011 175.764 65.2692 176.052 65.2692Z" style="fill:var(--ink)"/>
+<path d="M191.812 73.796C192.097 73.796 192.33 73.5641 192.33 73.2783C192.33 72.9415 192.33 72.5042 192.33 72.1677C192.33 71.8816 192.097 71.6499 191.812 71.6499C190.963 71.6499 189.288 71.6499 188.442 71.6499C188.154 71.6499 187.924 71.4183 187.924 71.1322C187.924 70.784 187.924 70.3271 187.924 69.9789C187.924 69.8415 187.978 69.7099 188.074 69.6129C188.172 69.5155 188.304 69.4612 188.442 69.4612C189.19 69.4612 190.564 69.4612 191.313 69.4612C191.45 69.4612 191.579 69.4065 191.678 69.3095C191.773 69.2124 191.83 69.0806 191.83 68.9434C191.83 68.6379 191.83 68.2527 191.83 67.9472C191.83 67.81 191.773 67.6783 191.678 67.5812C191.579 67.4841 191.45 67.4295 191.313 67.4295C190.564 67.4295 189.19 67.4295 188.442 67.4295C188.154 67.4295 187.924 67.1978 187.924 66.9117C187.924 66.5946 187.924 66.19 187.924 65.8729C187.924 65.5868 188.154 65.3551 188.442 65.3551C189.288 65.3551 190.963 65.3551 191.812 65.3551C192.097 65.3551 192.33 65.1234 192.33 64.8374C192.33 64.5008 192.33 64.0636 192.33 63.727C192.33 63.441 192.097 63.2093 191.812 63.2093C190.559 63.2093 187.375 63.2093 186.122 63.2093C185.985 63.2093 185.855 63.2637 185.757 63.3607C185.661 63.4578 185.604 63.5896 185.604 63.727C185.604 65.5242 185.604 71.4809 185.604 73.2783C185.604 73.4155 185.661 73.5473 185.757 73.6443C185.855 73.7414 185.985 73.796 186.122 73.796C187.375 73.796 190.559 73.796 191.812 73.796Z" style="fill:var(--ink)"/>
+<path d="M199.037 73.796C199.175 73.796 199.307 73.7414 199.402 73.6443C199.501 73.5473 199.555 73.4155 199.555 73.2783C199.555 72.3295 199.555 70.274 199.555 68.7881C199.555 68.5597 199.703 68.3583 199.923 68.2923C200.14 68.2263 200.378 68.3115 200.503 68.5018C201.605 70.1632 203.342 72.7779 203.865 73.5646C203.961 73.7091 204.122 73.796 204.295 73.796C204.665 73.796 205.326 73.796 205.789 73.796C205.926 73.796 206.058 73.7414 206.156 73.6443C206.252 73.5473 206.307 73.4155 206.307 73.2783C206.307 71.4809 206.307 65.5242 206.307 63.727C206.307 63.5896 206.252 63.4578 206.156 63.3607C206.058 63.2637 205.926 63.2093 205.789 63.2093C205.414 63.2093 204.911 63.2093 204.536 63.2093C204.399 63.2093 204.267 63.2637 204.168 63.3607C204.073 63.4578 204.018 63.5896 204.018 63.727C204.018 64.6771 204.018 66.7385 204.018 68.2284C204.018 68.4567 203.868 68.6581 203.651 68.7241C203.431 68.7899 203.195 68.7047 203.068 68.5142C201.965 66.8491 200.231 64.2293 199.708 63.441C199.612 63.2963 199.449 63.2093 199.276 63.2093C198.908 63.2093 198.245 63.2093 197.784 63.2093C197.645 63.2093 197.515 63.2637 197.417 63.3607C197.321 63.4578 197.267 63.5896 197.267 63.727C197.267 65.5242 197.267 71.4809 197.267 73.2783C197.267 73.4155 197.321 73.5473 197.417 73.6443C197.515 73.7414 197.645 73.796 197.784 73.796C198.157 73.796 198.662 73.796 199.037 73.796Z" style="fill:var(--ink)"/>
+<path d="M57.0006 0.324204C57.0691 0.129775 57.2545 0 57.4602 0C57.6674 0.000155793 57.8512 0.129775 57.9213 0.324204C58.761 2.74725 60.682 4.6674 63.1045 5.50744C63.2993 5.57708 63.4286 5.76138 63.4286 5.96796C63.4286 6.17454 63.2993 6.35885 63.1045 6.42849C60.682 7.26868 58.761 9.18883 57.9213 11.6117C57.8512 11.8062 57.6674 11.9359 57.4602 11.9359C57.2545 11.9359 57.0691 11.8062 57.0006 11.6117C56.1593 9.18883 54.2399 7.26868 51.8173 6.42849C51.6226 6.35885 51.4933 6.17454 51.4933 5.96796C51.4933 5.76154 51.6226 5.57723 51.8173 5.50759C54.2399 4.6674 56.1593 2.74725 57.0006 0.324204Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--lv)"/>
+<path d="M51.8857 10.6772C51.9206 10.5783 52.0149 10.5123 52.1195 10.5123C52.2248 10.5124 52.3183 10.5783 52.354 10.6772C52.7811 11.9096 53.7581 12.8862 54.9903 13.3135C55.0894 13.3489 55.1551 13.4427 55.1551 13.5477C55.1551 13.6528 55.0894 13.7465 54.9903 13.782C53.7581 14.2093 52.7811 15.1859 52.354 16.4183C52.3183 16.5172 52.2248 16.5832 52.1195 16.5832C52.0149 16.5832 51.9206 16.5172 51.8857 16.4183C51.4578 15.1859 50.4816 14.2093 49.2494 13.782C49.1503 13.7465 49.0846 13.6528 49.0846 13.5477C49.0846 13.4427 49.1503 13.349 49.2494 13.3136C50.4816 12.8862 51.4578 11.9096 51.8857 10.6772Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--lv)"/>
+<path d="M57.3194 15.3412C57.3405 15.2814 57.3975 15.2415 57.4608 15.2415C57.5246 15.2415 57.5812 15.2814 57.6028 15.3412C57.8612 16.087 58.4524 16.678 59.198 16.9365C59.258 16.958 59.2978 17.0147 59.2978 17.0783C59.2978 17.1419 59.258 17.1986 59.198 17.22C58.4524 17.4786 57.8612 18.0696 57.6028 18.8153C57.5812 18.8751 57.5246 18.9151 57.4608 18.9151C57.3975 18.9151 57.3405 18.8751 57.3194 18.8153C57.0604 18.0696 56.4697 17.4786 55.7241 17.22C55.6641 17.1986 55.6243 17.1419 55.6243 17.0783C55.6243 17.0147 55.6641 16.958 55.7241 16.9366C56.4697 16.678 57.0604 16.087 57.3194 15.3412Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--lv)"/></symbol>
+  <symbol id="wic" viewBox="0 0 100 90"><path d="M92.8119 33.4075C92.9047 33.0967 92.8457 32.7607 92.6518 32.5004C92.4583 32.2402 92.1528 32.087 91.8286 32.087C88.3131 32.087 79.0965 32.087 76.3382 32.087C75.8718 32.087 75.4641 32.4011 75.3456 32.852C74.4242 36.3512 70.5764 50.9695 68.6832 58.1606C68.563 58.6176 68.1463 58.9332 67.6743 58.9255C67.2018 58.9181 66.7957 58.589 66.6902 58.1288C65.5391 53.1107 63.5955 44.6375 62.4684 39.7237C62.3638 39.2683 61.965 38.9408 61.4982 38.9274C61.031 38.9135 60.614 39.217 60.4828 39.6654C58.2389 47.3505 53.2999 64.2657 52.6046 66.6477C52.5508 66.8314 52.5496 67.0261 52.6009 67.2106C53.2477 69.5351 57.7017 85.546 58.7244 89.222C58.8478 89.666 59.2523 89.9735 59.7134 89.9735H75.1215C75.5749 89.9735 75.9744 89.6758 76.1048 89.2411C77.9169 83.1853 90.4197 41.4022 92.8119 33.4075Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--lv)"/>
+<path d="M39.7784 32.6682C39.8993 32.2202 40.3054 31.909 40.7698 31.909C43.5297 31.909 52.796 31.909 56.3254 31.909C56.65 31.909 56.9555 32.0626 57.149 32.3228C57.3424 32.5835 57.4015 32.9204 57.3078 33.2311C54.8949 41.2462 42.2679 83.182 40.4431 89.2428C40.3124 89.6765 39.9132 89.9735 39.4603 89.9735C36.6413 89.9735 26.8275 89.9735 23.9983 89.9735C23.5422 89.9735 23.141 89.6725 23.0131 89.235C20.838 81.7992 2.90374 20.4893 0.0411609 10.7045C-0.049262 10.3945 0.0110356 10.0597 0.204915 9.80105C0.398795 9.54241 0.703043 9.39008 1.02645 9.39008C4.58349 9.39008 14.0302 9.39008 16.804 9.39008C17.2631 9.39008 17.6663 9.69514 17.7918 10.1367C22.3382 26.1912 26.7831 42.26 30.8998 58.376C31.0163 58.8326 31.4285 59.1511 31.8998 59.1487C32.371 59.1462 32.78 58.8232 32.8916 58.3654C35.9884 45.5958 35.6523 47.9998 39.7784 32.6682Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--ink)"/>
+<path d="M89.8863 0.510095C89.9941 0.204184 90.2858 0 90.6094 0C90.9354 0.000245121 91.2246 0.204184 91.335 0.510095C92.6562 4.32246 95.6785 7.34358 99.4902 8.66528C99.7966 8.77484 100 9.06482 100 9.38985C100 9.71488 99.7966 10.0049 99.4902 10.1144C95.6785 11.4364 92.6562 14.4575 91.335 18.2696C91.2246 18.5755 90.9354 18.7797 90.6094 18.7797C90.2858 18.7797 89.9941 18.5755 89.8863 18.2696C88.5626 14.4575 85.5427 11.4364 81.7311 10.1144C81.4247 10.0049 81.2212 9.71488 81.2212 9.38985C81.2212 9.06507 81.4247 8.77509 81.7311 8.66552C85.5427 7.34358 88.5626 4.32246 89.8863 0.510095Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--lv)"/>
+<path d="M81.8363 16.7993C81.8912 16.6437 82.0395 16.5398 82.2041 16.5398C82.3699 16.5399 82.517 16.6437 82.5731 16.7993C83.2451 18.7383 84.7823 20.2749 86.721 20.9471C86.8769 21.0029 86.9803 21.1504 86.9803 21.3157C86.9803 21.481 86.8769 21.6285 86.721 21.6842C84.7823 22.3566 83.2451 23.8932 82.5731 25.8321C82.517 25.9877 82.3699 26.0915 82.2041 26.0915C82.0395 26.0915 81.8912 25.9877 81.8363 25.8321C81.1631 23.8932 79.6271 22.3566 77.6884 21.6842C77.5326 21.6285 77.4291 21.481 77.4291 21.3157C77.4291 21.1505 77.5326 21.003 77.6884 20.9473C79.6271 20.2749 81.1631 18.7383 81.8363 16.7993Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--lv)"/>
+<path d="M90.3855 24.1375C90.4186 24.0434 90.5084 23.9805 90.608 23.9805C90.7084 23.9806 90.7974 24.0434 90.8313 24.1375C91.238 25.3109 92.1682 26.2407 93.3413 26.6475C93.4356 26.6813 93.4982 26.7705 93.4982 26.8705C93.4982 26.9706 93.4356 27.0598 93.3413 27.0936C92.1682 27.5004 91.238 28.4303 90.8313 29.6035C90.7974 29.6977 90.7084 29.7605 90.608 29.7605C90.5084 29.7605 90.4186 29.6977 90.3855 29.6035C89.9781 28.4303 89.0486 27.5004 87.8755 27.0936C87.7812 27.0598 87.7186 26.9706 87.7186 26.8705C87.7186 26.7706 87.7812 26.6813 87.8755 26.6476C89.0486 26.2407 89.9781 25.3109 90.3855 24.1375Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--lv)"/></symbol>
+  <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v7m-3-3l3 3 3-3M10.5 18.5h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.9l13.2-8.2a1 1 0 0 0 0-1.7L7.5 2.9A1 1 0 0 0 6 3.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 4v16h18M7 15l4-4 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-size" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v3"/></g></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="3" width="11" height="16" rx="2.5" transform="rotate(10 12 11)"/><path d="M4.5 6.5l-1 11a2 2 0 0 0 1.8 2.2l7.2.7" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5 13.9 12.4 12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 7.8 4.2C6 5 7 8 12 8zm0 0s1.5-5 4.2-3.8C18 5 17 8 12 8z"/></g></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="bar glass">
+    <a class="mark" href="#top" aria-label="Whizzle home"><svg viewBox="0 0 100 90"><use href="#wic"/></svg></a>
+    <ul id="nl"><span class="ind" id="ind"></span>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#yours">Profile</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="tools grow"><div class="lang" id="lang" role="group" aria-label="Language"><span class="lk"></span><button data-l="en" aria-pressed="true">EN</button><button data-l="nl" aria-pressed="false">NL</button></div><span class="sep"></span><button class="tt" id="tt" aria-label="Switch to dark mode"><svg class="l-only"><use href="#moon"/></svg><svg class="d-only"><use href="#sun"/></svg></button></div>
+    <a class="btn b-pri" href="#get"><svg width="18" height="18"><use href="#dl"/></svg><span>Get the app</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="mmenu glass" id="mmenu"><a href="#how">How it works</a><a href="#features">Features</a><a href="#yours">Profile</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#get" style="color:var(--lv)">Get the app</a></nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <svg class="ghostw" viewBox="0 0 100 90" aria-hidden="true"><use href="#wic"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="pill glass rv"><i></i>Now on iOS and Android</div>
+      <h1 class="rv" style="--d:.08s">The sales you care about. <em>In your size.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 80 4, 200 4, 296 12"/></svg></em></h1>
+      <p class="lede rv" style="--d:.16s">Whizzle follows your favourite fashion brands, filters every sale by your discount and your size, and tells you when a price is really worth it.</p>
+      <div class="stores rv" style="--d:.24s" id="get">
+        <a class="store" href="#get" aria-label="Download on the App Store"><svg><use href="#dl"/></svg><span>Download on the<b>App Store</b></span></a>
+        <a class="store" href="#get" aria-label="Get it on Google Play"><svg><use href="#play"/></svg><span>Get it on<b>Google Play</b></span></a>
+      </div>
+      <div class="micro rv" style="--d:.32s"><span><svg><use href="#ck"/></svg>Free to start</span><span><svg><use href="#ck"/></svg>3 brands included</span><span><svg><use href="#ck"/></svg>Cancel PRO anytime</span></div>
+    </div>
+    <div class="stagehero rv" style="--d:.2s" id="stage">
+      <div class="ph ph1"><img src="assets/p/welcome-3.jpg" alt="Woman sitting on canal steps checking deals on her phone" fetchpriority="high"></div>
+      <div class="ph ph2"><img src="assets/p/puma-1-life.jpg" alt="Runner at sunset in new running shoes"></div>
+      <div class="dev" id="hdev"><div class="scr"><iframe id="appf" title="Whizzle app, live and interactive" src="app.html?embed" loading="eager"></iframe></div></div>
+      <div class="fl fl1 glass"><span class="ic"><svg><use href="#i-bell"/></svg></span><span><b>Price alert set</b><small>Ultra Light Down, below €54,00</small></span></div>
+      <div class="fl fl2 glass"><i><svg><use href="#ck"/></svg></i><span>Good time to buy<small>Lowest price in 60 days</small></span></div>
+      <div class="fl fl3 glass"><img src="assets/av-michelle.jpg" alt=""><span><b>13 deals for you</b><small>from 3 brands</small></span></div>
+      <div class="hint glass"><i></i>It's the real app. Tap around.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands" aria-label="Brands">
+  <p class="cap">Watching the sales of 26 brands</p>
+  <div class="mq"><div class="tr" id="mq"></div></div>
+</section>
+
+<!-- FILTER -->
+<section class="sec" id="filter" style="padding-top:clamp(60px,7vw,100px)">
+  <div class="wrap">
+    <div class="eyb rv">Why Whizzle</div>
+    <h2 class="h2 rv" style="max-width:14em">Sales are noise. Whizzle is the filter.</h2>
+    <p class="sub rv">Most "deals" aren't. Whizzle reads every sale from your brands and only keeps the ones that pass your rules.</p>
+    <div class="vs">
+      <div class="vcard v0 rv">
+        <h3>Without Whizzle</h3>
+        <ul>
+          <li><svg><use href="#x"/></svg><s>14 sale newsletters a week</s></li>
+          <li><svg><use href="#x"/></svg><s>"Up to −70%" on things you'd never wear</s></li>
+          <li><svg><use href="#x"/></svg><s>Sold out in your size</s></li>
+          <li><svg><use href="#x"/></svg><s>A "was" price that was never real</s></li>
+        </ul>
+      </div>
+      <div class="vcard v1 rv" style="--d:.1s">
+        <i class="glow"></i><svg class="wic" viewBox="0 0 100 90" aria-hidden="true"><use href="#wic"/></svg>
+        <h3>With Whizzle</h3>
+        <ul>
+          <li><svg><use href="#ck"/></svg>One feed for all your brands</li>
+          <li><svg><use href="#ck"/></svg>Only discounts above your minimum</li>
+          <li><svg><use href="#ck"/></svg>Only what's in stock in your size</li>
+          <li><svg><use href="#ck"/></svg>Every price checked against 60 days</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="how" style="background:var(--bg2)">
+  <div class="wrap center">
+    <div class="eyb rv">How it works</div>
+    <h2 class="h2 rv">Set it once. Shop smarter forever.</h2>
+    <p class="sub rv">Three steps, about a minute. Then Whizzle does the refreshing for you.</p>
+    <div class="steps" style="text-align:left">
+      <article class="st rv"><div class="im"><img class="l-only" src="assets/p/splash.jpg" alt="Sneaker, cap, tote bag and sweater floating" loading="lazy"><img class="d-only" src="assets/p/splash-dark.jpg" alt="" loading="lazy"><span class="n glass">01</span></div><h3>Pick your brands</h3><p>Three for free, up to 25 with PRO. Narrow it to the lines you like: Originals, Running, Golf…</p></article>
+      <article class="st rv" style="--d:.1s"><div class="im"><img src="assets/p/empty-done.jpg" alt="Folded garments with a check badge" loading="lazy"><span class="n glass">02</span></div><h3>Set your rules</h3><p>Your minimum discount, your sizes and what you actually wear. Change them any time.</p></article>
+      <article class="st rv" style="--d:.2s"><div class="im"><img src="assets/p/empty-saved.jpg" alt="Shopping bag with a heart tag" loading="lazy"><span class="n glass">03</span></div><h3>Get only real deals</h3><p>We scan the stores every hour and ping you when something matches. Buy it on the brand's own site.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="eyb rv">Features</div>
+    <h2 class="h2 rv" style="max-width:13em">Everything a good deal needs. Nothing it doesn't.</h2>
+    <div class="fstage" id="fstage">
+      <div class="ftabs rv" role="tablist" id="ftabs"></div>
+      <div class="fpanel rv">
+        <div class="ftexts" id="ftexts"></div>
+        <div class="fphone"><div class="dev"><div class="scr" id="fscr"></div></div></div>
+        <div class="fnav"><button id="fprev" aria-label="Previous feature"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="fnext" aria-label="Next feature"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" style="background:var(--bg2);padding-bottom:clamp(50px,6vw,90px)">
+  <div class="wrap">
+    <div class="eyb rv">Real life</div>
+    <h2 class="h2 rv" style="max-width:13em">Made for life, not for refreshing sale pages.</h2>
+  </div>
+  <div class="gal rv"><div class="tr" id="gal"></div></div>
+</section>
+
+<!-- YOURS -->
+<section class="sec" id="yours">
+  <div class="wrap mine">
+    <div class="orbit rv" id="orbit">
+      <div class="ring" id="ring"></div>
+      <div class="me"><img src="assets/av-michelle.jpg" alt="Michelle's 3D avatar"><span class="ed glass"><svg><use href="#i-pen"/></svg></span></div>
+      <span class="och glass" style="left:77.0%;top:12.8%;translate:-50% -50%">Size <b>39</b></span>
+      <span class="och glass" style="left:93.7%;top:64.2%;translate:-50% -50%;animation-delay:-2s">Clothing <b>M</b></span>
+      <span class="och glass" style="left:6.3%;top:64.2%;translate:-50% -50%;animation-delay:-4s">Sneakers</span>
+      <span class="och glass" style="left:23.0%;top:12.8%;translate:-50% -50%;animation-delay:-1s">Min. <b>−30%</b></span>
+    </div>
+    <div>
+      <div class="eyb rv">Make it yours</div>
+      <h2 class="h2 rv">Your look, your sizes, your rules.</h2>
+      <ul class="perks">
+        <li class="rv"><i><svg><use href="#i-user"/></svg></i><span><b>Pick a 3D avatar.</b> Six to choose from, or keep it simple.</span></li>
+        <li class="rv" style="--d:.06s"><i><svg><use href="#i-size"/></svg></i><span><b>Set your sizes once.</b> Shoes 38 to 48, clothing XS to 4XL.</span></li>
+        <li class="rv" style="--d:.12s"><i><svg><use href="#i-layers"/></svg></i><span><b>Choose what you wear.</b> Women, men or both. Sneakers, outerwear, accessories.</span></li>
+      </ul>
+      <div class="gift rv"><svg><use href="#i-gift"/></svg><span>Complete your profile and get <b>one extra brand for free.</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing" style="background:var(--bg2)">
+  <div class="wrap center">
+    <div class="eyb rv">Pricing</div>
+    <h2 class="h2 rv">Start free. Go PRO when it pays.</h2>
+    <p class="sub rv">One good deal usually covers a year of PRO.</p>
+    <div class="cyc rv" role="group" aria-label="Billing period"><span class="knob" id="knob"></span><button id="bm" aria-pressed="false">Monthly</button><button id="by" aria-pressed="true">Yearly <small>−20%</small></button></div>
+    <div class="plans">
+      <article class="plan rv">
+        <h3>Free</h3>
+        <div class="pr"><b>€0</b><span>forever</span></div><p class="bl">No card needed</p>
+        <ul>
+          <li><svg><use href="#ck"/></svg>3 brands, +1 with a complete profile</li>
+          <li><svg><use href="#ck"/></svg>Deals above your minimum discount</li>
+          <li><svg><use href="#ck"/></svg>Size filter, Discover and Ask Whizzle</li>
+          <li><svg><use href="#ck"/></svg>Daily digest</li>
+        </ul>
+        <a class="btn b-sec" href="#get">Download free</a>
+      </article>
+      <article class="plan pro rv" style="--d:.1s">
+        <span class="badge">Best value</span>
+        <h3>PRO</h3>
+        <div class="pr"><b id="pnum">€3,99</b><span>/ month</span></div><p class="bl" id="pbl">Billed €47,88 yearly</p>
+        <ul>
+          <li><svg><use href="#ck"/></svg>Up to 25 brands</li>
+          <li><svg><use href="#ck"/></svg>Price history and "buy or wait" verdicts</li>
+          <li><svg><use href="#ck"/></svg>Instant alerts and price alerts</li>
+          <li><svg><use href="#ck"/></svg>Early access to private sales</li>
+          <li><svg><use href="#ck"/></svg>Full profile customization</li>
+        </ul>
+        <a class="btn b-pro" href="#get">Go PRO</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap center">
+    <div class="eyb rv">FAQ</div>
+    <h2 class="h2 rv">Good questions.</h2>
+    <div class="faq" style="text-align:left" id="faql"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <svg class="wm" viewBox="0 0 100 90" aria-hidden="true"><use href="#wic"/></svg>
+  <div class="wrap">
+    <div class="txt">
+      <h2 class="rv">Stop refreshing sale pages.</h2>
+      <p class="rv">Get Whizzle and let the good deals come to you. Free on iOS and Android.</p>
+      <div class="stores rv">
+        <a class="store" href="#get" aria-label="Download on the App Store"><svg><use href="#dl"/></svg><span>Download on the<b>App Store</b></span></a>
+        <a class="store" href="#get" aria-label="Get it on Google Play"><svg><use href="#play"/></svg><span>Get it on<b>Google Play</b></span></a>
+      </div>
+    </div>
+    <div class="pk rv">
+      <div class="ph"><img src="assets/p/welcome-1.jpg" alt="Friends walking along a canal with shopping bags" loading="lazy"></div>
+      <div class="dev"><div class="scr"><img class="l-only" src="shots/push-light.webp" alt="Whizzle feed with a price drop notification" loading="lazy"><img class="d-only" src="shots/push-dark.webp" alt="" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div><a class="mark2" href="#top" aria-label="Whizzle"><svg viewBox="0 0 100 90"><use href="#wic"/></svg></a><p style="margin:0;max-width:22em">The sales you care about, in your size. Since 2025.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#top">About</a></li><li><a href="#top">Press kit</a></li><li><a href="#top">Suggest a brand</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#faq">Help</a></li><li><a href="#top">Instagram</a></li><li><a href="#top">TikTok</a></li></ul></div>
+    </div>
+    <div class="bot"><span>© 2025 Whizzle. Prices and stock come from each brand's store.</span><span><a href="/case-whizzle.html">Portfolio case study · design by dsgn·dm</a></span></div>
+  </div>
+  <div class="giant" aria-hidden="true"><svg viewBox="0 0 230 74"><use href="#logo"/></svg></div>
+</footer>
+
+<script>
+const DNL={
+"How it works":"Hoe het werkt","Features":"Functies","Profile":"Profiel","Pricing":"Prijzen","FAQ":"FAQ",
+"Now on iOS and Android":"Nu op iOS en Android","The sales you care about.":"De sales die jij wilt.","In your size.":"In jouw maat.",
+"Whizzle follows your favourite fashion brands, filters every sale by your discount and your size, and tells you when a price is really worth it.":"Whizzle volgt je favoriete modemerken, filtert elke sale op jouw korting en jouw maat, en vertelt je wanneer een prijs het echt waard is.",
+"Download on the":"Download in de","App Store":"App Store","Get it on":"Ontdek het op","Google Play":"Google Play",
+"Free to start":"Gratis beginnen","3 brands included":"3 merken inbegrepen","Cancel PRO anytime":"PRO altijd opzegbaar",
+"Price alert set":"Prijsalert ingesteld","Ultra Light Down, below €54,00":"Ultra Light Down, onder €54,00","Good time to buy":"Goed moment om te kopen","Lowest price in 60 days":"Laagste prijs in 60 dagen",
+"13 deals for you":"13 deals voor jou","from 3 brands":"van 3 merken","It's the real app. Tap around.":"Dit is de echte app. Probeer maar.",
+"Watching the sales of 26 brands":"We volgen de sales van 26 merken","Why Whizzle":"Waarom Whizzle","Sales are noise. Whizzle is the filter.":"Sales zijn ruis. Whizzle is het filter.",
+"Most \"deals\" aren't. Whizzle reads every sale from your brands and only keeps the ones that pass your rules.":"De meeste \"deals\" zijn het niet. Whizzle leest elke sale van jouw merken en houdt alleen over wat door jouw regels komt.",
+"Without Whizzle":"Zonder Whizzle","14 sale newsletters a week":"14 sale-nieuwsbrieven per week","\"Up to −70%\" on things you'd never wear":"\"Tot −70%\" op dingen die je nooit zou dragen",
+"Sold out in your size":"Uitverkocht in jouw maat","A \"was\" price that was never real":"Een \"van\"-prijs die nooit echt bestond","With Whizzle":"Met Whizzle",
+"One feed for all your brands":"Eén feed voor al je merken","Only discounts above your minimum":"Alleen kortingen boven jouw minimum","Only what's in stock in your size":"Alleen wat op voorraad is in jouw maat","Every price checked against 60 days":"Elke prijs getoetst aan 60 dagen",
+"Set it once. Shop smarter forever.":"Eén keer instellen. Voor altijd slimmer shoppen.","Three steps, about a minute. Then Whizzle does the refreshing for you.":"Drie stappen, ongeveer een minuut. Daarna ververst Whizzle de pagina's voor jou.",
+"Pick your brands":"Kies je merken","Three for free, up to 25 with PRO. Narrow it to the lines you like: Originals, Running, Golf…":"Drie gratis, tot 25 met PRO. Kies de lijnen die je leuk vindt: Originals, Running, Golf…",
+"Set your rules":"Stel je regels in","Your minimum discount, your sizes and what you actually wear. Change them any time.":"Je minimale korting, je maten en wat je echt draagt. Altijd aan te passen.",
+"Get only real deals":"Alleen echte deals","We scan the stores every hour and ping you when something matches. Buy it on the brand's own site.":"We scannen de winkels elk uur en sturen je een seintje als iets past. Je koopt het op de site van het merk zelf.",
+"Everything a good deal needs. Nothing it doesn't.":"Alles wat een goede deal nodig heeft. Meer niet.",
+"Buy now or wait?":"Nu kopen of wachten?","Every deal gets a clear verdict, based on 60 days of price history. No more guessing if \"−40%\" is really a good price.":"Elke deal krijgt een helder oordeel, gebaseerd op 60 dagen prijsgeschiedenis. Nooit meer gokken of \"−40%\" echt een goede prijs is.",
+"Green means it is the lowest price in two months":"Groen betekent de laagste prijs in twee maanden","Amber means it was cheaper recently, so wait":"Oranje betekent dat het onlangs goedkoper was, dus wacht","Each verdict explains itself in one line":"Elk oordeel legt zichzelf uit in één regel",
+"Buy now":"Nu kopen","60 days ago":"60 dagen geleden","Today":"Vandaag",
+"Your size, or nothing.":"Jouw maat, of niets.","Sold-out sizes disappear before you fall in love with a deal. Set your sizes once and the whole app adapts.":"Uitverkochte maten verdwijnen voordat je verliefd wordt op een deal. Stel je maten één keer in en de hele app past zich aan.",
+"Shoes from 38 to 48, clothing from XS to 4XL":"Schoenen van 38 tot 48, kleding van XS tot 4XL","Separate sizes for shoes, tops and bottoms":"Aparte maten voor schoenen, tops en broeken","A \"My size\" filter that is always one tap away":"Een \"Mijn maat\"-filter, altijd één tik verwijderd","Sizes in stock":"Maten op voorraad",
+"Discover by swiping.":"Ontdek door te swipen.","A faster way to browse. Every deal from your brands, one card at a time, with the price and discount always in sight.":"Een snellere manier om te bladeren. Elke deal van je merken, kaart voor kaart, met prijs en korting altijd in beeld.",
+"Swipe right to save, left to pass":"Naar rechts om te bewaren, naar links om over te slaan","Undo the last swipe if you change your mind":"Maak je laatste swipe ongedaan als je van gedachten verandert","Tap a card to see the full deal":"Tik op een kaart voor de hele deal",
+"Just ask.":"Vraag het gewoon.","Type it the way you would say it. Ask Whizzle understands what you want and searches every brand, even the ones you don't follow yet.":"Typ het zoals je het zou zeggen. Ask Whizzle begrijpt wat je zoekt en zoekt bij elk merk, ook die je nog niet volgt.",
+"Understands size, price, colour and category":"Begrijpt maat, prijs, kleur en categorie","Shows how it read your request":"Laat zien hoe je vraag is begrepen","Save any result straight to your list":"Bewaar elk resultaat direct in je lijst",
+"Sneakers under €100 in size 39":"Sneakers onder €100 in maat 39","Under €100":"Onder €100","Size 39":"Maat 39","19 deals":"19 deals","found, including brands you don't follow":"gevonden, ook van merken die je niet volgt",
+"Name your price.":"Noem je prijs.","Not ready to buy yet? Pick the price you want to pay and forget about it. Whizzle keeps watching.":"Nog niet klaar om te kopen? Kies de prijs die je wilt betalen en vergeet het. Whizzle blijft opletten.",
+"One slider to set your target price":"Eén schuifje voor je doelprijs","An alert the moment it drops below it":"Een alert zodra de prijs eronder zakt","Back-in-stock alerts when your size returns":"Een alert als je maat weer op voorraad is",
+"Alert me below":"Alert onder","On":"Aan","That is 32% off":"Dat is 32% korting",
+"Your brands, in one place.":"Je merken, op één plek.","Follow the brands you love and choose the lines you care about. See at a glance which brands are getting more popular.":"Volg de merken waar je van houdt en kies de lijnen die je interesseren. Zie in één oogopslag welke merken populairder worden.",
+"3 brands free, up to 25 with PRO":"3 merken gratis, tot 25 met PRO","Pick lines like Originals, Running or Golf":"Kies lijnen zoals Originals, Running of Golf","Trending arrows show what people follow now":"Trendpijlen laten zien wat mensen nu volgen",
+"Real life":"Het echte leven","Made for life, not for refreshing sale pages.":"Gemaakt voor het leven, niet voor het verversen van salepagina's.",
+"Piqué polo":"Piqué polo","Tech fleece hoodie":"Tech fleece hoodie","Wool-blend coat":"Jas van wolmix","Leather tote":"Leren tas","Pegasus running":"Pegasus hardloopschoen","Relaxed jeans":"Relaxed jeans","Hooded down parka":"Donsparka met capuchon",
+"Size":"Maat","Clothing":"Kleding","Min.":"Min.","Make it yours":"Maak het van jou","Your look, your sizes, your rules.":"Jouw look, jouw maten, jouw regels.",
+"Pick a 3D avatar.":"Kies een 3D-avatar.","Six to choose from, or keep it simple.":"Zes om uit te kiezen, of houd het simpel.","Set your sizes once.":"Stel je maten één keer in.","Shoes 38 to 48, clothing XS to 4XL.":"Schoenen 38 tot 48, kleding XS tot 4XL.",
+"Choose what you wear.":"Kies wat je draagt.","Women, men or both. Sneakers, outerwear, accessories.":"Dames, heren of allebei. Sneakers, jassen, accessoires.",
+"Complete your profile and get":"Maak je profiel compleet en krijg","one extra brand for free.":"één extra merk gratis.",
+"Start free. Go PRO when it pays.":"Begin gratis. Ga PRO als het loont.","One good deal usually covers a year of PRO.":"Eén goede deal betaalt meestal een jaar PRO.",
+"Monthly":"Maandelijks","Yearly":"Jaarlijks","Free":"Gratis","forever":"voor altijd","No card needed":"Geen creditcard nodig",
+"3 brands, +1 with a complete profile":"3 merken, +1 met een compleet profiel","Deals above your minimum discount":"Deals boven je minimale korting","Size filter, Discover and Ask Whizzle":"Maatfilter, Discover en Ask Whizzle","Daily digest":"Dagelijks overzicht",
+"Download free":"Gratis downloaden","Best value":"Beste deal","/ month":"/ maand","Billed €47,88 yearly":"€47,88 per jaar gefactureerd","Billed monthly, cancel anytime":"Maandelijks gefactureerd, altijd opzegbaar",
+"Up to 25 brands":"Tot 25 merken","Price history and \"buy or wait\" verdicts":"Prijsgeschiedenis en \"kopen of wachten\"-oordeel","Instant alerts and price alerts":"Directe alerts en prijsalerts","Early access to private sales":"Vroege toegang tot private sales","Full profile customization":"Profiel volledig aanpassen","Go PRO":"Ga PRO",
+"Good questions.":"Goede vragen.",
+"Which brands can I follow?":"Welke merken kan ik volgen?","26 fashion brands for now, from adidas, Nike and Puma to Uniqlo, Lacoste and Mango. Missing one? Suggest it in the app and we add the most requested every month.":"Voorlopig 26 modemerken, van adidas, Nike en Puma tot Uniqlo, Lacoste en Mango. Mis je er een? Stel het voor in de app; elke maand voegen we de meest gevraagde toe.",
+"How do you know a deal is real?":"Hoe weten jullie of een deal echt is?","We track the price of every product for 60 days. If the \"was\" price never actually existed, or the price was lower last week, you will see it in the verdict.":"We volgen de prijs van elk product 60 dagen lang. Bestond de \"van\"-prijs nooit, of was de prijs vorige week lager, dan zie je dat in het oordeel.",
+"Do I buy through Whizzle?":"Koop ik via Whizzle?","No. Whizzle shows you the deal and sends you to the brand's own store to buy it. When you come back, we ask if you bought it so your feed stays clean.":"Nee. Whizzle laat je de deal zien en stuurt je naar de winkel van het merk om te kopen. Als je terugkomt vragen we of je het gekocht hebt, zodat je feed overzichtelijk blijft.",
+"What happens when my size sells out?":"Wat gebeurt er als mijn maat uitverkocht is?","The deal disappears from your feed. Turn on a back-in-stock alert and we tell you when your size returns, at the same price or lower.":"De deal verdwijnt uit je feed. Zet een voorraad-alert aan en we laten het weten als je maat terug is, voor dezelfde prijs of lager.",
+"Can I cancel PRO?":"Kan ik PRO opzeggen?","Anytime, from your profile. You keep PRO until the end of the period you paid for, and your brands are never deleted.":"Altijd, via je profiel. Je houdt PRO tot het einde van de periode die je betaald hebt, en je merken worden nooit verwijderd.",
+"Stop refreshing sale pages.":"Stop met salepagina's verversen.","Get Whizzle and let the good deals come to you. Free on iOS and Android.":"Download Whizzle en laat de goede deals naar jou komen. Gratis op iOS en Android.",
+"The sales you care about, in your size. Since 2025.":"De sales die jij wilt, in jouw maat. Sinds 2025.","Product":"Product","Company":"Bedrijf","About":"Over ons","Press kit":"Persmap","Suggest a brand":"Stel een merk voor","Contact":"Contact",
+"© 2025 Whizzle. Prices and stock come from each brand's store.":"© 2025 Whizzle. Prijzen en voorraad komen uit de winkel van elk merk.","Portfolio case study · design by dsgn·dm":"Portfolio case study · ontwerp door dsgn·dm",
+"Now":"Nu"
+};
+Object.assign(DNL,{"Buy or wait":"Kopen of wachten","Your size":"Jouw maat","Price alerts":"Prijsalerts","Brands":"Merken"});
+
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg=id=>`<svg><use href="#${id}"/></svg>`;
+const EN=new WeakMap(),AT=new WeakMap();let lang='en';
+
+/* brands marquee */
+const BR=['adidas-originals','nike','puma','uniqlo','lacoste','tommy','northface','carhartt','stussy','vans','underarmour','fila','hm','mango','zalando','asos','bershka','gap','riverisland','scotchsoda','obey','offwhite','ca','gucci','lv','chanel'];
+const lg=BR.map(b=>`<span class="lg"><img class="l-only" src="assets/brands-t/${b}.png" alt="${b}" loading="lazy"><img class="d-only" src="assets/brands/${b}-dark.png" alt="" loading="lazy"></span>`).join('');
+$('#mq').innerHTML=lg+lg.replaceAll('alt="','aria-hidden="true" alt="');
+
+/* features */
+const P0='assets/p/';
+const FE=[
+ ['i-chart','Buy now or wait?','Every deal gets a clear verdict, based on 60 days of price history. No more guessing if "−40%" is really a good price.',
+  ['Green means it is the lowest price in two months','Amber means it was cheaper recently, so wait','Each verdict explains itself in one line'],
+  `<div class="wd wd-chart glass"><div class="wh"><span><small>Ultraboost Light</small><b>€94,98</b></span><em class="okp">${svg('ck')}Buy now</em></div><svg class="spark" viewBox="0 0 300 90" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pri)" stop-opacity=".28"/><stop offset="1" stop-color="var(--pri)" stop-opacity="0"/></linearGradient></defs><path class="ar" d="M0 22 L40 22 L60 30 L95 30 L120 18 L160 18 L185 44 L220 44 L245 40 L270 76 L300 76 L300 90 L0 90Z" fill="url(#sg)"/><path class="ln" d="M0 22 L40 22 L60 30 L95 30 L120 18 L160 18 L185 44 L220 44 L245 40 L270 76 L300 76" fill="none" stroke="var(--pri)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="286" cy="76" r="6" fill="var(--ok)" stroke="var(--card)" stroke-width="3"/></svg><div class="wf"><span>60 days ago</span><span>Today</span></div></div>`,'deal'],
+ ['i-size','Your size, or nothing.','Sold-out sizes disappear before you fall in love with a deal. Set your sizes once and the whole app adapts.',
+  ['Shoes from 38 to 48, clothing from XS to 4XL','Separate sizes for shoes, tops and bottoms','A "My size" filter that is always one tap away'],
+  `<div class="wd wd-size glass"><small>Sizes in stock</small><div class="sz">${['38','39','40','41','42','43','44','45','46','47','48'].map(s=>`<span class="${s==='39'?'sel':['43','45','47'].includes(s)?'out':''}">${s}</span>`).join('')}</div></div>`,'deal2'],
+ ['i-swipe','Discover by swiping.','A faster way to browse. Every deal from your brands, one card at a time, with the price and discount always in sight.',
+  ['Swipe right to save, left to pass','Undo the last swipe if you change your mind','Tap a card to see the full deal'],
+  `<div class="wd wd-swipe"><div class="stk">${['nike-3','puma-2','adidas-4'].map((im,i)=>`<span style="--r:${(i-1)*9}deg;--x:${(i-1)*62}px"><img src="${P0+im}.jpg" alt="" loading="lazy"></span>`).join('')}</div><div class="sb"><i class="no">${svg('x')}</i><i class="yes"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/></svg></i></div></div>`,'swipe'],
+ ['i-spark','Just ask.','Type it the way you would say it. Ask Whizzle understands what you want and searches every brand, even the ones you don\'t follow yet.',
+  ['Understands size, price, colour and category','Shows how it read your request','Save any result straight to your list'],
+  `<div class="wd wd-ask glass"><div class="q">${svg('i-spark')}<span>Sneakers under €100 in size 39</span></div><div class="ch"><span>${svg('ck')}Sneakers</span><span>${svg('ck')}Under €100</span><span>${svg('ck')}Size 39</span></div><small><b>19 deals</b> found, including brands you don't follow</small></div>`,'ask'],
+ ['i-bell','Name your price.','Not ready to buy yet? Pick the price you want to pay and forget about it. Whizzle keeps watching.',
+  ['One slider to set your target price','An alert the moment it drops below it','Back-in-stock alerts when your size returns'],
+  `<div class="wd wd-alert glass"><div class="wh"><span><small>Alert me below</small><b>€54,00</b></span><em class="bl">${svg('i-bell')}On</em></div><div class="trk"><i></i><b></b></div><div class="wf"><span>€38</span><span>That is 32% off</span><span>€80</span></div></div>`,'alert'],
+ ['i-layers','Your brands, in one place.','Follow the brands you love and choose the lines you care about. See at a glance which brands are getting more popular.',
+  ['3 brands free, up to 25 with PRO','Pick lines like Originals, Running or Golf','Trending arrows show what people follow now'],
+  `<div class="wd wd-tr glass">${[['adidas-originals','adidas','+12%',1],['uniqlo','UNIQLO','+8%',1],['lacoste','Lacoste','−3%',0]].map(b=>`<div class="row"><img class="l-only" src="assets/brands-t/${b[0]}.png" alt=""><img class="d-only" src="assets/brands/${b[0]}-dark.png" alt=""><b>${b[1]}</b><em class="${b[3]?'up':'dn'}"><svg viewBox="0 0 24 24"><path d="${b[3]?'M7 14l5-5 5 5':'M7 10l5 5 5-5'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${b[2]}</em></div>`).join('')}</div>`,'brands']];
+const TAB=['Buy or wait', 'Your size', 'Discover', 'Ask Whizzle', 'Price alerts', 'Brands'];
+$('#ftabs').innerHTML=FE.map((f,i)=>`<button class="ftab${i?'':' on'}" role="tab" aria-selected="${!i}" data-i="${i}">${svg(f[0])}<span>${TAB[i]}</span><span class="pb"><i></i></span></button>`).join('');
+$('#ftexts').innerHTML=FE.map((f,i)=>`<div class="fp${i?'':' on'}" role="tabpanel" data-i="${i}"><div class="fh"><span class="ic">${svg(f[0])}</span><span class="nm">${String(i+1).padStart(2,'0')} <i>/ 0${FE.length}</i></span></div><h3>${f[1]}</h3><p>${f[2]}</p><ul class="fb">${f[3].map(x=>`<li>${svg('ck')}${x}</li>`).join('')}</ul>${f[4]}</div>`).join('');
+$('#fscr').innerHTML=FE.map((f,i)=>`<img class="${i?'':'on'}" data-i="${i}" src="shots/${f[5]}-${root.dataset.theme}.webp" alt="Whizzle screen: ${f[1]}" loading="${i?'lazy':'eager'}">`).join('');
+let fi=0;const fst=$('#fstage');
+function fgo(n){n=(n+FE.length)%FE.length;if(n===fi)return;const prev=fi;fi=n;
+  $$('.ftab').forEach((b,j)=>{b.classList.toggle('on',j===n);b.setAttribute('aria-selected',j===n);const bar=b.querySelector('.pb i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''});
+  const tb=$$('.ftab')[n];tb.parentElement.scrollTo({left:tb.offsetLeft-20,behavior:'smooth'});
+  $$('.fp').forEach((x,j)=>{x.classList.toggle('on',j===n);x.classList.toggle('out',j===prev)});
+  $$('#fscr img').forEach((x,j)=>{x.classList.toggle('on',j===n);x.classList.toggle('out',j===prev)});
+  clearTimeout(fgo.t);fgo.t=setTimeout(()=>{$$('.fp.out,#fscr img.out').forEach(x=>x.classList.remove('out'))},500)}
+$$('.ftab').forEach(b=>{b.onclick=()=>fgo(+b.dataset.i);b.querySelector('.pb i').addEventListener('animationend',()=>{if(b.classList.contains('on'))fgo(fi+1)})});
+$('#fprev').onclick=()=>fgo(fi-1);$('#fnext').onclick=()=>fgo(fi+1);
+if(RM)fst.classList.add('paused');
+new IntersectionObserver(es=>fst.classList.toggle('paused',RM||!es[0].isIntersecting),{threshold:.35}).observe(fst);
+$('.fpanel').addEventListener('pointerenter',()=>fst.classList.add('paused'));$('.fpanel').addEventListener('pointerleave',()=>{if(!RM)fst.classList.remove('paused')});
+let sx=null;$('.fpanel').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('.fpanel').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)fgo(fi+(d<0?1:-1));sx=null});
+
+/* gallery */
+const GA=[['adidas-1-life','adidas-originals','Samba OG','€59,99',40],['lacoste-0-life','lacoste','Piqué polo','€54,95',35],['nike-2-life','nike','Tech fleece hoodie','€71,99',40],['generic-4-life','mango','Wool-blend coat','€89,99',50],['puma-0-life','puma','Suede Classic','€44,95',50],['uniqlo-0-life','uniqlo','Ultra Light Down','€54,00',32],['lacoste-5-life','lacoste','Leather tote','€146,30',30],['nike-1-life','nike','Pegasus running','€83,99',30],['generic-2-life','zalando','Relaxed jeans','€39,99',45],['uniqlo-6-life','uniqlo','Hooded down parka','€99,90',33]];
+const gh=GA.map(g=>`<figure class="gi" style="margin:0"><img src="assets/p/${g[0]}.jpg" alt="" loading="lazy"><figcaption class="tag glass"><img class="l-only" src="assets/brands-t/${g[1]}.png" alt=""><img class="d-only" src="assets/brands/${g[1]}-dark.png" alt=""><span><b>${g[2]}</b><small>Now ${g[3]}</small></span><em>−${g[4]}%</em></figcaption></figure>`).join('');
+$('#gal').innerHTML=gh+gh;
+
+/* avatars orbit */
+const AV=['beanie','jess','sam','mia','emily'];
+$('#ring').innerHTML=AV.map((a,i)=>{const t=(i/AV.length)*Math.PI*2-Math.PI/2;return`<span class="av" style="animation-delay:${-i*1.3}s;left:${50+42*Math.cos(t)}%;top:${50+42*Math.sin(t)}%"><img src="assets/av-${a}.jpg" alt="" loading="lazy"></span>`}).join('');
+
+/* faq */
+const FQ=[['Which brands can I follow?','26 fashion brands for now, from adidas, Nike and Puma to Uniqlo, Lacoste and Mango. Missing one? Suggest it in the app and we add the most requested every month.'],
+['How do you know a deal is real?','We track the price of every product for 60 days. If the "was" price never actually existed, or the price was lower last week, you will see it in the verdict.'],
+['Do I buy through Whizzle?','No. Whizzle shows you the deal and sends you to the brand\'s own store to buy it. When you come back, we ask if you bought it so your feed stays clean.'],
+['What happens when my size sells out?','The deal disappears from your feed. Turn on a back-in-stock alert and we tell you when your size returns, at the same price or lower.'],
+['Can I cancel PRO?','Anytime, from your profile. You keep PRO until the end of the period you paid for, and your brands are never deleted.']];
+$('#faql').innerHTML=FQ.map((q,i)=>`<details class="rv" ${i?'':'open'}><summary>${q[0]}<i>${svg('plus')}</i></summary><div class="a"><p>${q[1]}</p></div></details>`).join('');
+
+/* pricing toggle */
+const cyc=(y,quiet)=>{$('#by').setAttribute('aria-pressed',y);$('#bm').setAttribute('aria-pressed',!y);const b=y?$('#by'):$('#bm');$('#knob').style.left=b.offsetLeft+'px';$('#knob').style.width=b.offsetWidth+'px';
+  const n=$('#pnum');n.textContent=y?'€3,99':'€4,99';if(!quiet){n.classList.remove('tick');void n.offsetWidth;n.classList.add('tick')}const pb=$('#pbl');pb.textContent=y?'Billed €47,88 yearly':'Billed monthly, cancel anytime';EN.set(pb.firstChild,pb.textContent);pb.firstChild.nodeValue=tr(pb.textContent)};
+$('#by').onclick=()=>cyc(true);$('#bm').onclick=()=>cyc(false);
+requestAnimationFrame(()=>cyc(true));addEventListener('resize',()=>cyc($('#by').getAttribute('aria-pressed')==='true'));
+
+/* reveal */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(x=>rio.observe(x));
+
+/* nav active */
+const NA=$$('#nl a'),MA=$$('#mmenu a'),ind=$('#ind'),secs=NA.map(a=>$(a.getAttribute('href')));let curA=-1;
+const mark=i=>{curA=i;NA.forEach((x,j)=>x.classList.toggle('on',j===i));MA.forEach((x,j)=>x.classList.toggle('on',j===i));const a=NA[i];if(a){ind.style.left=a.parentElement.offsetLeft+'px';ind.style.width=a.parentElement.offsetWidth+'px';ind.style.opacity=1}else ind.style.opacity=0};
+const spy=()=>{const y=innerHeight*.4;let k=-1;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)k=i});if(k!==curA)mark(k)};
+let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;spy();onS()})}},{passive:true});addEventListener('resize',()=>mark(curA));
+/* nav + mobile menu */
+const nav=$('#nav');const onS=()=>nav.classList.toggle('stuck',scrollY>20);onS();spy();
+const bg=$('#burger');bg.onclick=()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+MA.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');bg.setAttribute('aria-expanded',false)}));
+addEventListener('keydown',e=>{if(e.key==='Escape')nav.classList.remove('open')});
+
+/* faq animation */
+$$('.faq details').forEach(d=>{const sm=d.querySelector('summary'),a=d.querySelector('.a');let an=null;
+  sm.addEventListener('click',e=>{e.preventDefault();if(RM){d.open=!d.open;return}an&&an.cancel();
+    if(!d.open||d.classList.contains('closing')){d.classList.remove('closing');d.open=true;const h=a.scrollHeight;an=a.animate([{height:a.offsetHeight&&d.classList.contains('closing')?a.offsetHeight+'px':'0px',opacity:0,transform:'translateY(-6px)'},{height:h+'px',opacity:1,transform:'none'}],{duration:460,easing:'cubic-bezier(.23,1,.32,1)'});an.onfinish=()=>an=null}
+    else{d.classList.add('closing');an=a.animate([{height:a.offsetHeight+'px',opacity:1},{height:'0px',opacity:0}],{duration:340,easing:'cubic-bezier(.4,0,.2,1)'});an.onfinish=()=>{d.open=false;d.classList.remove('closing');an=null}}})});
+
+/* language */
+const tr=s=>{if(lang==='en')return s;const k=s.replace(/\s+/g,' ').trim();if(DNL[k]!=null)return s.replace(k,DNL[k]);const m=k.match(/^Now (€[\d,]+)$/);return m?s.replace(k,'Nu '+m[1]):s};
+function translate(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style'))continue;if(!EN.has(n))EN.set(n,n.nodeValue);n.nodeValue=tr(EN.get(n))}
+  $$('[aria-label]').forEach(el=>{if(!AT.has(el))AT.set(el,el.getAttribute('aria-label'));el.setAttribute('aria-label',tr(AT.get(el)))});
+  root.lang=lang;mark(curA);cyc($('#by').getAttribute('aria-pressed')==='true',true)}
+$$('#lang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===lang)return;lang=b.dataset.l;$('#lang').dataset.l=lang;$$('#lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(document.startViewTransition&&!RM){root.classList.add('vt-lang');const vt=document.startViewTransition(translate);vt.finished.finally(()=>root.classList.remove('vt-lang'))}else translate()});
+
+/* app iframe */
+const fr=$('#appf');let ready=false,ack=null;
+addEventListener('message',e=>{if(e.source!==fr.contentWindow)return;const d=e.data||{};if(d.wz==='ready'){ready=true;send({wz:'theme',v:root.dataset.theme});schedulePush()}if(d.wz==='themed'&&ack){ack();ack=null}});
+const send=m=>{try{fr.contentWindow.postMessage(m,'*')}catch(_){}};
+let pushed=false;function schedulePush(){if(pushed)return;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!pushed){pushed=true;io.disconnect();setTimeout(()=>send({wz:'push',n:'Ultraboost Light'}),3500)}},{threshold:.6});io.observe(fr)}
+
+/* recording tour: ?tour (add &dark or &nl) */
+const TQ=new URLSearchParams(location.search);
+if(TQ.has('tour')){const sl=ms=>new Promise(r=>setTimeout(r,ms));
+  const glideTo=(y,d=1400)=>new Promise(r=>{const s=scrollY,t0=performance.now(),e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;const f=n=>{const k=Math.min(1,(n-t0)/d);root.style.scrollBehavior='auto';scrollTo(0,s+(y-s)*e(k));k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+  const at=(sel,off=90)=>{const el=$(sel);return el.getBoundingClientRect().top+scrollY-off};
+  (async()=>{if(TQ.has('nl'))$('#lang [data-l=nl]').click();if(TQ.has('dark'))apply('dark');await sl(7500);
+    await glideTo(at('.brands',120));await sl(2600);await glideTo(at('#filter'));await sl(3200);await glideTo(at('#how'));await sl(3200);
+    await glideTo(at('#features',20));await sl(2200);for(const i of [1,2,3]){$$('.ftab')[i].click();await sl(2600)}
+    await glideTo(at('.gal',260));await sl(3400);await glideTo(at('#yours'));await sl(3200);
+    await glideTo(at('#pricing'));await sl(1600);$('#bm').click();await sl(1400);$('#by').click();await sl(1600);
+    await glideTo(at('#faq'));await sl(1200);$$('.faq summary')[1].click();await sl(2400);
+    await glideTo(at('.cta',40));await sl(3000);await glideTo(document.body.scrollHeight-innerHeight,1800);await sl(2000);
+    await glideTo(0,2400);await sl(1500);$('#tt').click();await sl(2500);window.__tourDone=1})()}
+/* theme */
+function apply(th){root.dataset.theme=th;$('#tt').setAttribute('aria-label',th==='dark'?'Switch to light mode':'Switch to dark mode');
+  $$('#fscr img').forEach(im=>{im.src=im.src.replace(/-(light|dark)\.webp/,`-${th}.webp`)});
+  if(ready)return new Promise(r=>{ack=r;send({wz:'theme',v:th});setTimeout(r,180)})}
+$('#tt').onclick=e=>{const th=root.dataset.theme==='dark'?'light':'dark';
+  if(document.startViewTransition&&!RM){const x=e.clientX||innerWidth-60,y=e.clientY||40,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    const vt=document.startViewTransition(()=>apply(th));vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}
+  else apply(th)};
+})();
+</script>
+</body>
+</html>

@@ -735,10 +735,11 @@ footer.site-footer a:hover{ color: var(--volt); }
 
 /* ================= PER-CASE COLOUR THEMES (project pages) ================= */
 .theme-whizzle{
-  --paper:#5B49F6; --paper-alt:#6857F8; --card:rgba(255,255,255,.10);
-  --line:rgba(255,255,255,.30); --line-soft:rgba(255,255,255,.18);
-  --ink:#FFFFFF; --ink-70:rgba(255,255,255,.92); --muted:rgba(255,255,255,.88);
-  --volt:#FFFFFF; --volt-10:rgba(255,255,255,.12); --volt-20:rgba(255,255,255,.20); --on-volt:#5B49F6;
+  --paper:#F6F5FF; --paper-alt:#EDEBFF; --card:#FFFFFF;
+  --line:#DEDAF5; --line-soft:#E9E6FA;
+  --ink:#283069; --ink-70:#3E4578; --muted:#5D6088;
+  --volt:#5B49F6; --volt-10:rgba(91,73,246,.10); --volt-20:rgba(91,73,246,.18); --on-volt:#FFFFFF;
+  --wz-violet:#5B49F6; --wz-orange:#FF6B35;
 }
 .theme-ayucell{ --paper:#F4F4F2; --paper-alt:#EAEAE6; --card:#FFFFFF; --line:#D9D9D4; --line-soft:#E4E4E0; --muted:#62647A; }
 .theme-siroko{
@@ -788,7 +789,7 @@ footer.site-footer a:hover{ color: var(--volt); }
 .sister svg{ width:11px; height:11px; }
 .site-footer .foot-links{ display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; box-shadow:none; border-radius:2px; }
-.theme-whizzle a:focus-visible, .theme-siroko a:focus-visible{ outline-color:#fff; }
+.theme-siroko a:focus-visible{ outline-color:#fff; }
 .notfound{ min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 var(--edge); gap:20px; max-width:var(--maxw); margin:0 auto; }
 .notfound h1{ font-size:clamp(3rem,10vw,8rem); font-weight:800; letter-spacing:-.04em; line-height:.95; }
 .notfound p{ max-width:46ch; color:var(--ink-70); }
@@ -797,14 +798,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* fix: hero stats bled 4px past the viewport on phones (negative margin larger than the page gutter) */
 @media (max-width: 760px){ .hero-stats{ margin-left: calc(var(--edge) * -1); margin-right: calc(var(--edge) * -1); } }
 .flag-text h2{ font-size: clamp(1.6rem,2.8vw,2.4rem); letter-spacing:-.02em; }
-.theme-whizzle .result-card{ background:#4A39E0; }   /* white text on the lighter overlay was 2.8:1; now ≥ 7:1 */
+   /* white text on the lighter overlay was 2.8:1; now ≥ 7:1 */
 /* case pages: always-visible contact button in the sticky bar */
 .case-nav .nav-cta{ background:var(--volt); color:#fff !important; padding:9px 16px; letter-spacing:.05em; }
 .case-nav .nav-cta:hover{ background:var(--ink-fill); color:var(--on-ink) !important; }
 .case-nav-right{ flex-direction:row-reverse; }
 @media (max-width:560px){ .case-nav .brand{ display:none; } .case-nav .back{ font-size:11.5px; } .case-nav-right{ gap:10px; } .case-nav{ padding:12px var(--edge); } }
-.theme-whizzle .case-nav .nav-cta, .theme-siroko .case-nav .nav-cta{ background:#fff; color:#1F2236 !important; }
-.theme-whizzle .case-nav .nav-cta:hover, .theme-siroko .case-nav .nav-cta:hover{ background:#1F2236; color:#fff !important; }
+.theme-siroko .case-nav .nav-cta{ background:#fff; color:#1F2236 !important; }
+.theme-siroko .case-nav .nav-cta:hover{ background:#1F2236; color:#fff !important; }
 
 /* testimonials */
 .proof-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:24px; margin-top:clamp(28px,4vw,48px); align-items:start; }
@@ -1760,7 +1761,7 @@ html[data-theme="dark"] body:not([class*="theme-"]) .vr.on .go{ background:var(-
 .case-section{ padding-top:clamp(64px,9vw,120px); padding-bottom:clamp(64px,9vw,120px); }
 .flag-text h2{ font-size:clamp(2rem,4vw,3.4rem); line-height:1.02; max-width:14ch; }
 .flag-text .eyebrow, .case-section .eyebrow, .case-hero .eyebrow{ color:var(--volt); }
-.theme-whizzle .eyebrow{ color:#fff; }
+.theme-whizzle .eyebrow{ color:var(--volt); }
 .case-hero h1{ font-size:clamp(3.4rem,10vw,8.6rem); line-height:.92; letter-spacing:-.04em; }
 .case-hero .lede{ font-size:clamp(1.15rem,1.7vw,1.5rem); max-width:44ch; }
 /* meta row and results read like the home stat strip */
