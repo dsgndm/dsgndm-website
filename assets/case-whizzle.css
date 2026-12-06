@@ -206,7 +206,7 @@
 @media (max-width:640px){.w4-demos{grid-template-columns:1fr}}
 .w4-back .w4-demos{margin-top:32px}
 
-.w4-dock{position:fixed;left:50%;bottom:clamp(14px,2vw,24px);z-index:60;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 1px rgba(40,48,105,.08),0 20px 40px -18px rgba(40,48,105,.45);transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;pointer-events:none}
+.w4-dock{position:fixed;left:50%;bottom:clamp(14px,2vw,24px);z-index:60;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 1px rgba(40,48,105,.08),0 20px 40px -18px rgba(40,48,105,.45);transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;pointer-events:none}
 .w4-dock.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .w4-dock a{display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap}
 .w4-dock a svg{width:18px;height:18px}
@@ -259,3 +259,17 @@
 @media (max-width:900px){.w4-jr ol,.w4-decs ol{grid-template-columns:1fr}}
 @media (min-width:901px) and (max-width:1200px){.w4-jr ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.w4-dock{left:12px;transform:translate(0,140%)}.w4-dock.show{transform:none}.w4-dock a{padding:9px 12px 9px 10px;font-size:13px}}
+/* UX on brand violet */
+.w4-ux{background:radial-gradient(55% 50% at 100% 0%,#8C7CFF,transparent 65%),radial-gradient(45% 40% at 0% 100%,rgba(255,107,53,.22),transparent 70%),linear-gradient(165deg,#6A58FF,#5B49F6 45%,#4A39E0)}
+.w4-ux .w4-h em{color:#fff;background:linear-gradient(transparent 82%,#FF6B35 82%,#FF6B35 94%,transparent 94%)}
+.w4-ux .body-text{color:rgba(255,255,255,.88)}
+.w4-ux .wz-cap,.w4-ux .k{color:rgba(255,255,255,.72)}
+.w4-ux .wz-list li::before{background:#FFB38F}
+.w4-jr li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.w4-jr li:hover{background:rgba(255,255,255,.16)}
+.w4-jr li .n,.w4-decs li span{color:#FFC2A6}
+.w4-jr li .no{background:rgba(30,20,120,.25);color:rgba(255,255,255,.75)}
+.w4-jr li .no i{color:rgba(255,255,255,.55)}
+.w4-decs li{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border-color:rgba(255,255,255,.22)}
+.w4-pcard .ban{background:radial-gradient(80% 120% at 20% 0%,#FF9B73,transparent 60%),linear-gradient(120deg,#283069,#3A2DB8)}
+.w4-ux .wz-svg{box-shadow:0 30px 60px -30px rgba(20,10,90,.55)}
