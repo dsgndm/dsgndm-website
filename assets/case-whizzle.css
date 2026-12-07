@@ -515,3 +515,9 @@
  .w4-map .pt{font-size:11px;gap:5px}.w4-map .pt::before{width:9px;height:9px}
  .w4-map .wz{padding-right:26px}
 }
+/* photos: square tiles, no cropping at any width */
+.w4-photos{grid-template-rows:none;grid-auto-rows:auto}
+.w4-photos figure{aspect-ratio:1}
+.w4-photos figure:first-child{aspect-ratio:auto}
+.w4-photos img{object-position:center 30%}
+@media (max-width:700px){.w4-photos figure:first-child{aspect-ratio:1}}
