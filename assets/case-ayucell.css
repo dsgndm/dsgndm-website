@@ -328,3 +328,11 @@
 .ay-themes.run [role=tab][aria-selected=true] u::after{animation:ayprog 6s linear forwards}
 @keyframes ayprog{to{transform:scaleX(1)}}
 
+@media (max-width:900px){
+ .ay-hero{padding-top:0}
+ .ay-hero .bg{position:relative;inset:auto;height:min(70svh,620px);margin:0 calc(var(--pad)*-1);z-index:0}
+ .ay-hero .bg img{object-position:63% 30%}
+ .ay-hero .bg::after{background:linear-gradient(180deg,rgba(245,244,242,0) 55%,#F5F4F2 100%)}
+ .ay-hero .in{padding-top:0;margin-top:-56px;position:relative;z-index:1}
+ .ay-hero{grid-template-rows:auto auto auto}
+}
