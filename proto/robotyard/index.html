@@ -10,7 +10,7 @@
 <style>
 @font-face{font-family:"Cute";src:url(fonts/cute.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"RY Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--g:#48C88C;--g-d:#2FA772;--g-10:rgba(72,200,140,.12);--ink:#151619;--navy:#182D41;--pink:#C8447A;--alice:#EDF2FF;--bg:#F4F5F7;--card:#FFFFFF;--line:#E4E7EC;--mut:#6B7280;--r:14px;--pad:clamp(16px,4vw,56px);--max:1360px}
+:root{--g:#48C88C;--g-d:#2FA772;--g-10:rgba(72,200,140,.12);--ink:#151619;--navy:#182D41;--pink:#C8447A;--alice:#EDF2FF;--bg:#F4F5F7;--card:#FFFFFF;--line:#E4E7EC;--mut:#6B7280;--r:14px;--pad:clamp(16px,3.4vw,56px);--max:1600px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "RY Inter",Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
@@ -283,6 +283,89 @@ main{min-height:70vh}
 .toast{opacity:0;position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;display:flex;gap:10px;align-items:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .toast i{width:8px;height:8px;border-radius:50%;background:var(--g)}
+
+/* v2: wider, bigger imagery, motion */
+.btn.big{padding:15px 22px;font-size:15.5px;border-radius:10px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.pc{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pc.in{opacity:1;transform:none}
+.pc.in:hover{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.rv,.pc{opacity:1;transform:none;transition:none}}
+.hero .w{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,72px);padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(32px,4vw,64px);min-height:min(calc(100svh - 72px),860px)}
+.hero h1{font-size:clamp(2.4rem,4.3vw,4.8rem);margin-top:14px}
+.hero h1 .hl{white-space:nowrap}
+.hero .hb{display:flex;flex-wrap:wrap;gap:10px}
+.hero .stats{justify-content:flex-start;gap:clamp(18px,3vw,44px);margin-top:clamp(28px,3vw,44px);padding-top:22px;border-top:1px solid var(--line)}
+.hero .stats div{flex-direction:column;align-items:flex-start;gap:4px;font-weight:500;font-size:13.5px;color:var(--mut)}
+.hero .stats b{background:none;padding:0;color:var(--ink);font-size:clamp(1.8rem,2.6vw,2.6rem);font-weight:800;letter-spacing:-.03em}
+.stage{position:relative;aspect-ratio:5/4;border-radius:28px;background:radial-gradient(70% 70% at 60% 40%,#fff,#E7F7EF 60%,#D5F1E3);overflow:hidden}
+.stage .blob{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(72,200,140,.35),transparent 65%);right:-10%;bottom:-20%;animation:fl 9s ease-in-out infinite}
+.stage .sl{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 1.4s cubic-bezier(.2,.8,.2,1);z-index:1}
+.stage .sl.on{opacity:1;transform:none}
+.stage .sl.cut{display:grid;place-items:center;padding:8%}
+.stage .sl.cut img{width:100%;height:auto;filter:drop-shadow(0 30px 30px rgba(21,22,25,.18))}
+.stage .sl.ph img{width:100%;height:100%;object-fit:cover}
+.stage figcaption{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:14px;padding:12px 16px;display:grid;gap:2px;box-shadow:0 16px 30px -16px rgba(0,0,0,.3)}
+.stage figcaption b{font-size:14px}
+.stage figcaption span{font-size:13px;color:var(--g-d);font-weight:700}
+.stage .bot{position:absolute;right:22px;top:20px;width:64px;z-index:2;--lg:var(--g);animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.stage .blob,.stage .bot{animation:none}}
+@media (max-width:900px){.hero .w{grid-template-columns:1fr;min-height:0}.stage{order:-1;aspect-ratio:4/3}}
+.brands{padding:clamp(18px,2vw,30px) 0;overflow:hidden;border-block:1px solid var(--line)}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .tr{display:flex;gap:clamp(40px,6vw,96px);width:max-content;animation:mq 40s linear infinite;align-items:center}
+.mq span{font-size:clamp(20px,2.2vw,30px);font-weight:800;color:#9AA0A8;white-space:nowrap}
+.mq span:nth-child(2n){font-weight:400;letter-spacing:.14em}
+.mq span:nth-child(5n){font-style:italic;font-family:Georgia,serif;font-weight:400}
+.brands:hover .tr{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq .tr{animation:none}}
+.rail{grid-auto-columns:calc((100% - 2*20px)/3.3)}
+@media (max-width:1000px){.rail{grid-auto-columns:calc((100% - 20px)/2.2)}}
+@media (max-width:560px){.rail{grid-auto-columns:78%}}
+.pc .im{padding:8%}
+.pc .tx{padding:18px 18px 64px}
+.pc .nm{font-size:17px}
+.pc .pr{font-size:17px}
+.qa{position:absolute;left:16px;right:16px;bottom:14px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:11px;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s,background .2s}
+.pc:hover .qa,.pc:focus-within .qa{opacity:1;transform:none}
+.qa:hover{background:var(--g-d)}
+@media (hover:none){.qa{opacity:1;transform:none;position:static;margin:0 16px 16px;width:auto}.pc .tx{padding-bottom:12px}}
+.band .bx{position:relative;border-radius:28px;overflow:hidden;min-height:clamp(420px,42vw,640px);display:flex;align-items:flex-end;background:#0F1012}
+.band .bx>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transform:scale(1.06);transition:transform 2s cubic-bezier(.2,.8,.2,1)}
+.band.in .bx>img{transform:none}
+.band .bx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,16,18,.82) 0%,rgba(15,16,18,.45) 45%,transparent 75%)}
+.band .bt{position:relative;z-index:1;padding:clamp(24px,4vw,64px);max-width:640px;color:#fff;display:grid;gap:18px}
+.band .k{color:var(--g)}
+.band h2{margin:0;font-size:clamp(1.8rem,3.4vw,3.2rem);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+.band ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap}
+.band li{display:grid;font-size:13.5px;color:#C9CED6}
+.band li b{font-size:clamp(1.8rem,2.6vw,2.6rem);color:#fff;letter-spacing:-.03em}
+.band .btn{justify-self:start}
+.parts{padding:clamp(32px,4vw,56px) 0 0}
+.parts img{max-width:1300px}
+.cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat{aspect-ratio:3/4.2}
+.cat img{filter:grayscale(1) contrast(.95)}
+.cat:hover img{filter:grayscale(0)}
+.cat::before{background:rgba(244,245,247,.6)}
+.cat:hover::before{background:linear-gradient(180deg,rgba(72,200,140,.15),rgba(72,200,140,.78))}
+.sellband{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(120deg,#48C88C,#6ED6A6);padding:clamp(28px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;color:#0E2A1E}
+.sellband h2{margin:8px 0 6px;font-size:clamp(1.7rem,3.2vw,3rem);letter-spacing:-.035em;line-height:1.05;font-weight:800;max-width:18ch}
+.sellband p{margin:0;font-size:15.5px;opacity:.85}
+.sellband .btn{position:relative;z-index:1}
+.sellband .sb{position:absolute;right:-30px;bottom:-40px;width:clamp(180px,20vw,300px);opacity:.22;--lg:#0E2A1E;transform:rotate(-8deg);pointer-events:none}
+.news-l .tw{max-width:520px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.shop{grid-template-columns:260px minmax(0,1fr);gap:40px}
+.gal .main{aspect-ratio:5/4;border-radius:24px}
+.gal .th button{width:96px}
+
+html,body{overflow-x:clip}
+@media (max-width:900px){.cats{grid-template-columns:1fr 1fr}.cat{aspect-ratio:4/5}.hero h1 .hl{white-space:normal}.band .bx::after{background:linear-gradient(0deg,rgba(15,16,18,.88) 0%,rgba(15,16,18,.55) 55%,rgba(15,16,18,.1))}.news-l .tw{max-width:300px}}
+@media (max-width:560px){.nl .ico{display:none}.hero h1{font-size:clamp(2.2rem,10vw,3rem)}.cat span{font-size:1.6rem}}
 </style>
 </head>
 <body>
@@ -487,7 +570,7 @@ function img(x){return 'img/'+x+'.webp'}
 function byId(i){return P.filter(function(p){return p.id===i})[0]}
 var HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke-linejoin="round"/></svg>';
 var ARR='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 2l5 5-5 5"/></svg>';
-function card(p){var f=S.fav.indexOf(p.id)>-1;return '<a class="pc" href="#/p/'+p.id+'"><button type="button" class="fav'+(f?' on':'')+'" data-fav="'+p.id+'" aria-label="Save '+p.n+'">'+HEART+'</button>'+(p.nw?'<span class="new">NEW</span>':'')+'<div class="im'+(p.ph?' ph':'')+'"><img src="'+img(p.im[0])+'" alt="'+p.n+'" loading="lazy"></div><div class="tx"><span class="ct">'+(p.c==='cameras'?'Cameras':CATS[p.c].split(' ')[0])+' / '+p.b+'</span><span class="nm">'+p.n+'</span><span class="pr">'+eur(p.p)+'</span></div></a>'}
+function card(p){var f=S.fav.indexOf(p.id)>-1;return '<a class="pc" href="#/p/'+p.id+'"><button type="button" class="fav'+(f?' on':'')+'" data-fav="'+p.id+'" aria-label="Save '+p.n+'">'+HEART+'</button>'+(p.nw?'<span class="new">NEW</span>':'')+'<div class="im'+(p.ph?' ph':'')+'"><img src="'+img(p.im[0])+'" alt="'+p.n+'" loading="lazy"></div><div class="tx"><span class="ct">'+(p.c==='cameras'?'Cameras':CATS[p.c].split(' ')[0])+' / '+p.b+'</span><span class="nm">'+p.n+'</span><span class="pr">'+eur(p.p)+'</span></div><button type="button" class="qa" data-add="'+p.id+'">Add to cart</button></a>'}
 function toast(t){var e=$('#toast');$('span',e).textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2200)}
 function badges(){var c=S.cart.reduce(function(a,i){return a+i.q},0),f=S.fav.length;[['#cb',c],['#fb',f]].forEach(function(x){var e=$(x[0]);if(+e.textContent!==x[1]){e.textContent=x[1];e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}e.classList.toggle('on',x[1]>0)})}
 function addCart(id){var it=S.cart.filter(function(i){return i.id===id})[0];if(it)it.q++;else S.cart.push({id:id,q:1});save();badges();toast(byId(id).n+' added to your cart')}
@@ -498,13 +581,16 @@ document.addEventListener('click',function(e){var f=e.target.closest('[data-fav]
 var V={};
 V.home=function(){
   var feat=['ebner','rolleiflex','reflekta','leica-r3','leica-m6','yashica','ps1','reel'].map(byId);
-  return '<section class="hero"><div class="w"><div><h1>Best <span class="rot"><span class="hl on">classic cameras</span><span class="hl">retro consoles</span><span class="hl">old computers</span></span><br><span class="rot r2"><span class="on">to take photos</span><span>to play again</span><span>to boot again</span></span></h1><p>Welcome to our online marketplace for buying and selling retro and vintage hardware! With a wide selection of classic cameras, gaming consoles, computers and more from the past, you\'re sure to find something special.</p><a class="btn" href="#/shop">Explore collection '+ARR+'</a></div><div class="pic"><img id="hpic" src="'+img('hero-camera')+'" alt="Vintage rangefinder camera"><div class="stats"><div><b>210</b> Stock cameras</div><div><b>3x</b> Users</div></div></div></div></section>'
-  +'<section class="brands"><div class="w"><span>Rollei</span><span>YASHICA</span><span>OLYMPUS</span><span>PENTAX</span><span>Canon</span><span>ZENIT</span><span>Leica</span></div></section>'
+  var HS=[['hero-camera','cut','Leica-style rangefinder','From 120 €'],['ps1','ph','PlayStation, tested','129 €'],['terminal','ph','Home computer with monitor','310 €']];
+  return '<section class="hero"><div class="w"><div class="hx"><span class="k rv">Old technology at best prices</span><h1 class="rv">Best <span class="rot"><span class="hl on">classic cameras</span><span class="hl">retro consoles</span><span class="hl">old computers</span></span><br><span class="rot r2"><span class="on">to take photos</span><span>to play again</span><span>to boot again</span></span></h1><p class="rv">Welcome to our online marketplace for buying and selling retro and vintage hardware! With a wide selection of classic cameras, gaming consoles, computers and more from the past, you\'re sure to find something special.</p><div class="hb rv"><a class="btn big" href="#/shop">Explore collection '+ARR+'</a><a class="btn ghost big" href="#/sell">Sell your old tech</a></div><div class="stats rv"><div><b data-n="210">0</b><span>Stock cameras</span></div><div><b data-n="3" data-s="x">0</b><span>Users</span></div><div><b data-n="48" data-s="h">0</b><span>To get paid</span></div></div></div><div class="stage" id="stage">'+HS.map(function(h,i){return '<figure class="sl '+h[1]+(i?'':' on')+'"><img src="'+img(h[0])+'" alt="'+h[2]+'"'+(i?' loading="lazy"':'')+'><figcaption><b>'+h[2]+'</b><span>'+h[3]+'</span></figcaption></figure>'}).join('')+'<span class="blob" aria-hidden="true"></span>'+ICON.replace('class="ico"','class="ico bot"')+'</div></div></section>'
+  +'<section class="brands" aria-label="Brands we stock"><div class="mq">'+(function(){var b='<span>Rollei</span><span>YASHICA</span><span>OLYMPUS</span><span>PENTAX</span><span>Canon</span><span>ZENIT</span><span>Leica</span><span>Mamiya</span><span>Kodak</span><span>SONY</span>';return '<div class="tr">'+b+b+'</div>'})()+'</div></section>'
   +'<section class="sec"><div class="w"><div class="sh"><h2>Fresh in the yard</h2><a href="#/shop">See all '+ARR+'</a></div><div class="rail" id="rail">'+feat.map(card).join('')+'</div><div class="dots" id="dots"></div></div></section>'
-  +'<section class="parts"><div class="w"><img src="'+img('parts')+'" alt="" loading="lazy"></div></section>'
+  +'<section class="band rv"><div class="w"><div class="bx"><img src="'+img('leica-m6')+'" alt="Leica M6 on a studio table" loading="lazy"><div class="bt"><span class="k">How the yard works</span><h2>Every item is tested, graded and photographed by hand.</h2><ul><li><b data-n="40" data-s="+">0</b> checks per camera</li><li><b data-n="14">0</b> days to return</li><li><b data-n="100" data-s="%">0</b> insured shipping</li></ul><a class="btn" href="#/shop">Shop tested gear '+ARR+'</a></div></div></div></section>'
+  +'<section class="parts"><div class="w"><img class="rv" src="'+img('parts')+'" alt="" loading="lazy"></div></section>'
   +'<section class="sec"><div class="w"><div class="catintro"><h2>Whether you\'re looking for a specific accessory or just browsing for the fun of it, we\'ve got something for everyone.</h2><a class="btn" href="#/shop">Discover accessories '+ARR+'</a></div><div class="cats">'
-  +[['cameras','Classic Cameras','mamiya'],['music','Old Music & Cassettes','cassettes'],['consoles','Videogames & Consoles','ps1'],['computers','Old Computers & Micro&shy;computers','terminal']].map(function(c){var n=P.filter(function(p){return p.c===c[0]}).length;return '<a class="cat" href="#/shop/'+c[0]+'"><img src="'+img(c[2])+'" alt="" loading="lazy"><span>'+c[1]+'</span><small>'+n+' items</small></a>'}).join('')+'</div></div></section>'
-  +'<section class="sec"><div class="w news-l"><img src="'+img('typewriter')+'" alt="Green vintage typewriter" loading="lazy"><div class="nl" id="nl">'+ICON+'<h3>ROBOTYARD NEWSLETTER</h3><p>One email a week with the best new arrivals, before anyone else. No noise, just old technology at its best price.</p><form id="nlf"><input type="email" required placeholder="Write your email" aria-label="Email"><button class="btn" type="submit">Subscribe '+ARR+'</button></form><label><input type="checkbox" required> I accept the terms for commercial emails</label><p class="ok">You\'re in. First issue lands on Friday.</p></div></div></section>';
+  +[['cameras','Classic Cameras','leica-side'],['music','Old Music & Cassettes','cassettes'],['consoles','Videogames & Consoles','ps1'],['computers','Old Computers & Micro&shy;computers','terminal']].map(function(c){var n=P.filter(function(p){return p.c===c[0]}).length;return '<a class="cat rv" href="#/shop/'+c[0]+'"><img src="'+img(c[2])+'" alt="" loading="lazy"><span>'+c[1]+'</span><small>'+n+' items</small></a>'}).join('')+'</div></div></section>'
+  +'<section class="sec" style="padding-top:0"><div class="w"><div class="sellband rv"><div><span class="k" style="color:#0E2A1E">Want to sell?</span><h2>Turn that drawer of old tech into money.</h2><p>Estimate in a minute, free label, paid in 48 hours.</p></div><a class="btn dark big" href="#/sell">Get an estimate '+ARR+'</a>'+ICON.replace('class="ico"','class="ico sb"')+'</div></div></section>'
+  +'<section class="sec"><div class="w news-l"><img class="rv tw" src="'+img('typewriter')+'" alt="Green vintage typewriter" loading="lazy"><div class="nl rv" id="nl">'+ICON+'<h3>ROBOTYARD NEWSLETTER</h3><p>One email a week with the best new arrivals, before anyone else. No noise, just old technology at its best price.</p><form id="nlf"><input type="email" required placeholder="Write your email" aria-label="Email"><button class="btn" type="submit">Subscribe '+ARR+'</button></form><label><input type="checkbox" required> I accept the terms for commercial emails</label><p class="ok">You\'re in. First issue lands on Friday.</p></div></div></section>';
 };
 V.shop=function(cat){
   return '<section class="ph1"><div class="w"><div class="crumb"><a href="#/">Home</a> / Buy old things'+(cat?' / '+CATS[cat]:'')+'</div><h1>'+(cat?CATS[cat]:'Buy old things')+'</h1><p>Every item is checked, graded and photographed by us before it goes online.</p></div></section>'
@@ -526,16 +612,18 @@ V.contact=function(){return '<section class="ph1"><div class="w"><h1>Contact</h1
 var rotT=null,railT=null;
 function bindHome(){
   var r=$$('.hero .rot:not(.r2) span'),r2=$$('.hero .r2 span'),i=0;
-  clearInterval(rotT);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)rotT=setInterval(function(){i=(i+1)%r.length;r.forEach(function(s,j){s.classList.toggle('on',j===i)});r2.forEach(function(s,j){s.classList.toggle('on',j===i)})},2800);
+  clearInterval(rotT);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)rotT=setInterval(function(){i=(i+1)%r.length;r.forEach(function(s,j){s.classList.toggle('on',j===i)});r2.forEach(function(s,j){s.classList.toggle('on',j===i)});$$('#stage .sl').forEach(function(s,j){s.classList.toggle('on',j===i)})},3600);
   var rail=$('#rail'),dots=$('#dots');if(rail){var pages=Math.ceil(rail.children.length/4);dots.innerHTML=Array(pages+1).join('<i></i>');var di=$$('i',dots);function upd(){var p=Math.round(rail.scrollLeft/rail.clientWidth);di.forEach(function(d,j){d.classList.toggle('on',j===Math.min(p,pages-1))})}rail.addEventListener('scroll',upd,{passive:true});di.forEach(function(d,j){d.addEventListener('click',function(){rail.scrollTo({left:j*rail.clientWidth,behavior:'smooth'})})});upd()}
   var nf=$('#nlf');if(nf)nf.addEventListener('submit',function(e){e.preventDefault();$('#nl').classList.add('done')});
 }
+function reveal(){var els=$$('.view .rv, .view .pc, .view .post');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);$$('[data-n]',e.target).concat(e.target.matches('[data-n]')?[e.target]:[]).forEach(count)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e,i){e.style.transitionDelay=(e.classList.contains('pc')?(i%4)*70:0)+'ms';io.observe(e)})}
+function count(b){if(b._c)return;b._c=1;var n=+b.dataset.n,s=b.dataset.s||'',t0=performance.now(),D=1200;if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.textContent=(s==='+'?'':'')+n+s;return}(function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e)+s;if(k<1)requestAnimationFrame(f)})(t0)}
 function bindShop(cat){
   var st={c:cat||'',b:'',max:2500,g:[1,2,3,4],sort:'new'};
   function brands(){var l=P.filter(function(p){return !st.c||p.c===st.c}).map(function(p){return p.b}).filter(function(v,i,a){return a.indexOf(v)===i}).sort();$('#fbr').innerHTML='<button class="chip'+(st.b?'':' on')+'" data-b="">All</button>'+l.map(function(b){return '<button class="chip'+(st.b===b?' on':'')+'" data-b="'+b+'">'+b+'</button>'}).join('')}
   function render(){var l=P.filter(function(p){return (!st.c||p.c===st.c)&&(!st.b||p.b===st.b)&&p.p<=st.max&&st.g.indexOf(p.g)>-1});
     l.sort(function(a,b){return st.sort==='lo'?a.p-b.p:st.sort==='hi'?b.p-a.p:st.sort==='old'?a.y-b.y:(b.nw||0)-(a.nw||0)});
-    $('#fn').textContent=l.length+' item'+(l.length===1?'':'s');$('#g').innerHTML=l.length?l.map(card).join(''):'<div class="empty">Nothing matches yet. Try widening the filters.</div>'}
+    $('#fn').textContent=l.length+' item'+(l.length===1?'':'s');$('#g').innerHTML=l.length?l.map(card).join(''):'<div class="empty">Nothing matches yet. Try widening the filters.</div>';reveal()}
   $('#fc').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;st.c=b.dataset.c;st.b='';$$('#fc .chip').forEach(function(x){x.classList.toggle('on',x===b)});history.replaceState(null,'','#/shop'+(st.c?'/'+st.c:''));$('.ph1 h1').textContent=st.c?CATS[st.c]:'Buy old things';brands();render()});
   $('#fbr').addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b)return;st.b=b.dataset.b;$$('#fbr .chip').forEach(function(x){x.classList.toggle('on',x===b)});render()});
   $('#fp').addEventListener('input',function(e){st.max=+e.target.value;$('#fpv').textContent='Up to '+st.max.toLocaleString('en-GB')+' €';render()});
@@ -573,7 +661,7 @@ function route(){var h=location.hash.replace(/^#\/?/,'').split('/'),v=h[0]||'hom
   var app=$('#app');app.innerHTML='<div class="view">'+html+'</div>';
   $$('.hd nav a').forEach(function(x){x.classList.toggle('on',x.dataset.r===(v==='p'?'shop':v))});
   if(v==='home'||!V[v]&&v!=='p')bindHome();if(v==='shop')bindShop(a&&CATS[a]?a:'');if(v==='p')bindP();if(v==='sell')bindSell();if(v==='contact')bindContact();
-  window.scrollTo(0,0);document.title=(v==='p'&&byId(a)?byId(a).n+' · ':'')+'RobotYard';
+  reveal();window.scrollTo(0,0);document.title=(v==='p'&&byId(a)?byId(a).n+' · ':'')+'RobotYard';
 }
 addEventListener('hashchange',route);
 
