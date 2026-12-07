@@ -264,7 +264,7 @@
 @media (max-width:900px){.ay-coast .head{grid-template-columns:1fr}.strip figure{width:84vw;aspect-ratio:4/5}}
 
 .ay-back .ay-cta{margin-top:28px}
-.per .pp img{height:auto;aspect-ratio:1;max-height:220px}
+.per .pp img{height:auto;aspect-ratio:1;max-height:220px;object-position:40% 35%}
 .ay-fgrid{align-items:stretch}
 .cmp .side.new svg{width:80%}
 .inact figure{background:#F5F4F2}
