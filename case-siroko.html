@@ -5,17 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Siroko: Redesigning Checkout to Cut Cart Abandonment | Diego Moreno</title>
-<meta name="description" content="Case study: a redesign of Siroko's purchase journey, from the home page to the product and cart pages, with less noise between the product and checkout.">
+<title>Siroko: Purchase Flow Redesign | Diego Moreno</title>
+<meta name="description" content="Case study: a redesign of Siroko&#x27;s purchase journey, from the home page to the product and cart pages, with a working prototype of the whole flow.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Siroko: Redesigning Checkout to Cut Cart Abandonment">
-<meta property="og:description" content="Case study: a redesign of Siroko's purchase journey, from the home page to the product and cart pages, with less noise between the product and checkout.">
+<meta property="og:title" content="Siroko: Purchase Flow Redesign">
+<meta property="og:description" content="Case study: a redesign of Siroko&#x27;s purchase journey, from the home page to the product and cart pages, with a working prototype of the whole flow.">
 <link rel="icon" href="assets/img/logo-small.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=5896d064">
 <link rel="stylesheet" href="assets/chrome.css?v=65541aa8">
 <link rel="stylesheet" href="assets/case.css?v=eabe2640">
+<link rel="stylesheet" href="assets/case-siroko.css?v=8a24fd9a">
 <link rel="canonical" href="https://www.dsgndm.com/case-siroko.html">
 <link rel="alternate" hreflang="en" href="https://www.dsgndm.com/case-siroko.html">
 <link rel="alternate" hreflang="es" href="https://www.dsgndm.com/es/case-siroko.html">
@@ -41,92 +42,80 @@
 <button class="menu-b" aria-expanded="false">Menu</button></header>
 <div class="mm"><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a><a href="what-i-do.html">What I do</a><a class="mm-sub" href="ux-ui-design.html">UX/UI</a><a class="mm-sub" href="branding-design.html">Branding</a><a class="mm-sub" href="design-systems.html">Design systems</a><a href="about.html">About</a><a href="lab.html">Lab</a><a href="contact.html">Contact</a><div class="mm-tools"><span class="lang" role="group" aria-label="Language"><a href="case-siroko.html" lang="en" hreflang="en" aria-current="true">EN</a><a href="es/case-siroko.html" lang="es" hreflang="es" >ES</a></span><button class="thm" aria-label="Toggle light / dark theme"></button></div></div>
 
-<main id="main">
-  <header class="case-hero">
-    <div class="case-hero-inner">
-      <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="work.html">Work</a><span aria-hidden="true">/</span><span aria-current="page">Siroko</span></nav><p class="eyebrow reveal">UX/UI · E-commerce</p>
-      <h1 style="margin-top:18px;">Siroko</h1>
-      <p class="lede reveal" style="margin-top:20px;">A redesign of the purchase journey for Siroko, the cycling and sports apparel brand: from the home page to checkout, with less noise between the product and the payment.</p>
-      <div class="case-meta-row reveal">
-        <div><span>Brand</span><b>Siroko</b></div>
-        <div><span>Role</span><b>UX/UI Designer</b></div>
-        <div><span>Scope</span><b>Home, product, cart</b></div>
-        <div><span>Tools</span><b>Figma, Miro, Lottie</b></div>
+<main id="main" class="sk">
+  <header class="sk-hero">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="work.html">Work</a><span aria-hidden="true">/</span><span aria-current="page">Siroko</span></nav>
+    <div class="row">
+      <div class="txt">
+        <p class="eyebrow">Purchase flow redesign</p>
+        <h1>Less noise between the jersey and the checkout.</h1>
+        <p class="lede">A redesign of Siroko's purchase journey, from the home page to the product page and the cart, on mobile and desktop. Every screen has one job, and the path to checkout is always the obvious one.</p>
+        <div class="sk-cta"><a class="sk-btn pri" href="#decisions">See the decisions</a><a class="sk-btn" href="#proto">Try the prototype</a></div>
       </div>
+      <figure class="hv"><img src="assets/img/cases/siroko/siroko-04-1600.webp" srcset="assets/img/cases/siroko/siroko-04-1600.webp 1600w, assets/img/cases/siroko/siroko-04-2400.webp 2400w, assets/img/cases/siroko/siroko-04-3200.webp 3200w" sizes="(max-width:900px) 100vw, 92vw" alt="Siroko home page on two phones, next to a cyclist" width="3200" height="1800" decoding="async"></figure>
     </div>
+    <dl class="sk-meta">
+      <div><dt>Brand</dt><dd>Siroko</dd></div>
+      <div><dt>Role</dt><dd>UX/UI Designer</dd></div>
+      <div><dt>Scope</dt><dd>Home, product page, cart</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Miro, Lottie, Claude</dd></div>
+    </dl>
   </header>
 
-  <div class="case-hero-inner" style="padding:0 var(--edge) 0;">
-    <figure class="case-cover reveal">
-      <img decoding="async" width="3200" height="1800" src="assets/img/cases/siroko/siroko-00-960.webp" srcset="assets/img/cases/siroko/siroko-00-480.webp 480w, assets/img/cases/siroko/siroko-00-960.webp 960w, assets/img/cases/siroko/siroko-00-1600.webp 1600w, assets/img/cases/siroko/siroko-00-2400.webp 2400w, assets/img/cases/siroko/siroko-00-3200.webp 3200w" sizes="96vw" alt="Siroko logo over a black-and-white road bike handlebar" fetchpriority="high">
+  <section class="sk-sec"><div class="sk-two"><div class="reveal"><p class="eyebrow">Starting point</p><h2 class="sk-h">Where online stores lose the sale.</h2></div><div class="reveal"><p class="body-text">Cart abandonment is the biggest leak in any e-commerce, and most of it happens in the few screens between choosing a product and paying.</p><p class="body-text">I walked through Siroko's purchase flow as a customer would, screen by screen, and noted everything that competed with the next step: offers, banners, links and choices that pulled attention away from the size, the price and the button.</p></div></div></section>
+
+  <section class="sk-sec sk-rules" id="decisions"><div class="sk-two"><div class="reveal"><p class="eyebrow">Principles</p><h2 class="sk-h">Five rules for every screen.</h2></div><div class="reveal"><ul class="traits"><li><b>One main action</b><span>Each screen has one clear next step, and it is always the most visible thing on it.</span></li><li><b>Size first</b><span>On the product page, choosing a size comes before anything else, because nothing can be bought without it.</span></li><li><b>No surprises</b><span>Delivery dates, free returns and shipping costs are visible before the cart, not discovered at checkout.</span></li><li><b>Cross-sell in the cart</b><span>Accessories are offered once the main product is in the cart, with the size already selectable, never before.</span></li><li><b>Same journey, any screen</b><span>Mobile and desktop share the same structure and order, so the habit carries over.</span></li></ul></div></div></section>
+
+  <section class="sk-sec sk-scr">
+    <div class="sk-two"><div class="reveal"><p class="eyebrow">Home</p><h2 class="sk-h">Straight to the category.</h2></div><div class="reveal"><p class="body-text">The home page drops the clutter and asks one question: what are you shopping for. Two big doors for cycling and snow wear, then the categories as large photo cards.</p><p class="body-text">Free size exchanges and free shipping over 60 € live in a thin strip under the header, on every page, so the reassurance travels with the customer.</p></div></div>
+    <figure class="shot reveal"><img src="assets/img/cases/siroko/siroko-01-1600.webp" srcset="assets/img/cases/siroko/siroko-01-1600.webp 1600w, assets/img/cases/siroko/siroko-01-2400.webp 2400w, assets/img/cases/siroko/siroko-01-3200.webp 3200w" sizes="(max-width:900px) 100vw, 92vw" alt="Home page on tablet: brand, two main doors and the categories." width="3200" height="1800" decoding="async" loading="lazy"><figcaption>Home page on tablet: brand, two main doors and the categories.</figcaption></figure>
+  </section>
+
+  <section class="sk-sec sk-scr">
+    <div class="sk-two"><div class="reveal"><p class="eyebrow">Product page</p><h2 class="sk-h">Size, price and one button.</h2></div><div class="reveal"><ul class="dec"><li>The name and the price, with the discount, share the first line.</li><li>The size selector sits right under them, with a link to the size chart.</li><li>A single red bar shows the active offer, instead of badges all over the page.</li><li>Add to cart keeps you shopping; Take it now goes straight to the cart.</li><li>Delivery dates, free exchanges, the saving and the reviews answer the usual doubts in one short list.</li><li>The long description and care details fold away until someone asks for them.</li></ul></div></div>
+    <figure class="shot reveal"><img src="assets/img/cases/siroko/siroko-02-1600.webp" srcset="assets/img/cases/siroko/siroko-02-1600.webp 1600w, assets/img/cases/siroko/siroko-02-2400.webp 2400w, assets/img/cases/siroko/siroko-02-3200.webp 3200w" sizes="(max-width:900px) 100vw, 92vw" alt="Product page on desktop and mobile." width="3200" height="1800" decoding="async" loading="lazy"><figcaption>Product page on desktop and mobile.</figcaption></figure>
+  </section>
+
+  <section class="sk-sec sk-scr">
+    <div class="sk-two"><div class="reveal"><p class="eyebrow">Cart</p><h2 class="sk-h">A cart that helps you finish.</h2></div><div class="reveal"><ul class="dec"><li>A stock hold timer tells you your sizes are reserved for a few minutes, a gentle reason to finish now.</li><li>Accessories that go with your purchase appear as deals, each with its own size and button.</li><li>A green note repeats that size exchanges are free, right where doubts appear.</li><li>The discount code field is there, but small, so it does not send people away to hunt for codes.</li><li>The summary shows shipping before checkout, and Checkout is the strongest button on the screen.</li></ul></div></div>
+    <figure class="shot reveal"><img src="assets/img/cases/siroko/siroko-03-1600.webp" srcset="assets/img/cases/siroko/siroko-03-1600.webp 1600w, assets/img/cases/siroko/siroko-03-2400.webp 2400w, assets/img/cases/siroko/siroko-03-3200.webp 3200w" sizes="(max-width:900px) 100vw, 92vw" alt="Cart on mobile and desktop." width="3200" height="1800" decoding="async" loading="lazy"><figcaption>Cart on mobile and desktop.</figcaption></figure>
+  </section>
+
+  <section class="sk-sec sk-sys">
+    <div class="sk-two"><div class="reveal"><p class="eyebrow">Details</p><h2 class="sk-h">Buttons that answer back.</h2></div><div class="reveal"><p class="body-text">I also proposed a cleaner type hierarchy and an 8 px grid, so spacing and sizes stay consistent as the store grows.</p><p class="body-text">And small animations on the purchase buttons, designed in Lottie: the button confirms the action, the cart counter reacts, and you know it worked without looking away. Try it here.</p></div></div>
+    <figure class="demo reveal">
+      <div class="stage">
+        <span class="cartc" id="skc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><b id="skn">0</b></span>
+        <button type="button" class="buy" id="skb"><span class="lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>Add to cart</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Added</span></button>
+      </div>
+      <figcaption>The purchase button, rebuilt in code from the Lottie idea.</figcaption>
     </figure>
-  </div>
+  </section>
 
-  <section class="case-section">
-    <div class="case-section-inner case-2col">
-      <div class="sticky-label reveal"><p class="eyebrow">Overview</p><h2 class="case-h">Where online stores lose the sale.</h2></div>
-      <div class="reveal">
-        <p class="body-text">Siroko sells cycling and outdoor apparel through its own online store. Cart abandonment is the biggest leak in any e-commerce, and the moment between adding a product and paying is where most of it happens.</p>
-        <p class="body-text">Walking through Siroko's purchase flow as a customer, the product and cart pages had too much competing for attention with the one thing that mattered: getting to checkout.</p>
+  <section class="sk-sec sk-web" id="proto">
+    <div class="sk-two"><div class="reveal"><p class="eyebrow">Prototype</p><h2 class="sk-h">The whole flow, working.</h2></div><div class="reveal"><p class="body-text">I rebuilt the design as a working prototype: from the home page to a category, the product page, the cart and the door of the checkout. Sizes, quantities, deals, the discount code and the stock timer all work. It stops before payment.</p><p class="k">Things to try</p><ul class="try"><li>Pick a size and add the jersey</li><li>Use Take it now</li><li>Add a deal from the cart</li><li>Try the code RIDE10</li><li>Watch the stock timer</li></ul></div></div>
+    <div class="browser reveal">
+      <div class="tb"><i></i><i></i><i></i><span>siroko · prototype</span><a href="/proto/siroko/" target="_blank" rel="noopener">Open in a new tab <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
+      <div class="view" id="skview">
+        <img src="assets/img/cases/siroko/v2/site-home.webp" alt="" width="1600" height="1000" loading="lazy">
+        <iframe title="Siroko purchase flow prototype" data-src="/proto/siroko/" tabindex="-1"></iframe>
+        <button type="button" class="cover"><b>Explore the prototype</b></button>
       </div>
     </div>
+    <div class="phones"><div class="ph reveal"><img src="assets/img/cases/siroko/v2/m-home.webp" alt="" width="780" height="1688" loading="lazy"></div><div class="ph reveal"><img src="assets/img/cases/siroko/v2/m-pdp.webp" alt="" width="780" height="1688" loading="lazy"></div><div class="ph reveal"><img src="assets/img/cases/siroko/v2/m-cart.webp" alt="" width="780" height="1688" loading="lazy"></div></div>
+    <p class="note reveal">A design proposal by Diego Moreno, not affiliated with Siroko. Product photos and brand from Siroko, used to present the work.</p>
   </section>
 
-  <section class="case-section">
-    <div class="case-section-inner case-2col">
-      <div class="sticky-label reveal"><p class="eyebrow">Challenge</p><h2 class="case-h">A busy path to a simple purchase.</h2></div>
-      <div class="reveal">
-        <ul class="case-list">
-          <li>Keep the path from product to checkout short and obvious, with one main action on each screen.</li>
-          <li>Calm down the product and cart pages, which were visually busy and gave no clear sense of what to do next.</li>
-          <li>Design for mobile and desktop at the same time, since people browse and buy differently on each.</li>
-          <li>Keep room for cross-selling accessories without getting in the way of the purchase.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section">
-    <div class="case-section-inner case-2col">
-      <div class="sticky-label reveal"><p class="eyebrow">Process</p><h2 class="case-h">A review first, then the whole journey.</h2></div>
-      <div class="reveal">
-        <p class="body-text">I started by reviewing the existing flow screen by screen and noting what got in the way at each step. I then redesigned the journey from first click to checkout: a category-led home, a product page with a clear size selector and one main purchase action, and a cart that keeps stock on hold, suggests complementary items and makes shipping and discount codes easy to find.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="imgs-wrap" aria-label="Project images">
-    <div class="imgs-full"><figure class="imgs-item reveal"><img decoding="async" width="3200" height="1800" src="assets/img/cases/siroko/siroko-01-960.webp" srcset="assets/img/cases/siroko/siroko-01-480.webp 480w, assets/img/cases/siroko/siroko-01-960.webp 960w, assets/img/cases/siroko/siroko-01-1600.webp 1600w, assets/img/cases/siroko/siroko-01-2400.webp 2400w, assets/img/cases/siroko/siroko-01-3200.webp 3200w" sizes="96vw" alt="Siroko homepage on tablet with category selection" loading="lazy"></figure></div>
-  </section>
-
-  <section class="case-section">
-    <div class="case-section-inner case-2col">
-      <div class="sticky-label reveal"><p class="eyebrow">Solution</p><h2 class="case-h">A clearer checkout, mobile and desktop.</h2></div>
-      <div class="reveal">
-        <p class="body-text">Redesigned product and cart pages (mobile and desktop) with a streamlined checkout path, a revamped typography and 8px grid system, and Lottie animations on the purchase buttons that confirm each action clearly.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section" style="border-bottom:none;">
-    <div class="case-section-inner case-2col">
-      <div class="sticky-label reveal"><p class="eyebrow">Next step</p><h2 class="case-h">How I would validate it.</h2></div>
-      <div class="reveal">
-        <p class="body-text">The design was not implemented, so there are no results to show. The next step would be to measure it: an A/B test of the new product and cart pages against the current ones, tracking cart abandonment and checkout completion, and a separate test of the animated purchase buttons.</p>
-      </div>
-    </div>
-  </section>
+  <section class="sk-sec"><div class="sk-two"><div class="reveal"><p class="eyebrow">Next step</p><h2 class="sk-h">How I would validate it.</h2></div><div class="reveal"><p class="body-text">The design was not implemented, so there are no results to show. The next step would be to measure it: an A/B test of the new product and cart pages against the current ones, tracking cart abandonment and checkout completion, and a separate test of the animated purchase buttons.</p></div></div></section>
 
   <div class="case-service"><span class="eyebrow">Related area</span><a href="ux-ui-design.html">UX/UI and product design <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
-  <div class="case-next" style="border-top:1px solid var(--line);">
+  <div class="case-next">
     <span class="eyebrow">Next case</span>
     <a href="case-iseazy.html">
       <span class="next-title">iSEAZY@Work</span>
-      <span class="next-arrow"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="#1F2236" stroke-width="1.4"/></svg></span>
+      <span class="next-arrow"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="#111214" stroke-width="1.4"/></svg></span>
     </a>
   </div>
-
-  
 </main>
 <section id="contact" class="cblue"><div class="wrap"><div class="big-talk" aria-hidden="true"><span class="bt-t">Let's talk</span><div class="bt-cur"><svg viewBox="0 0 18 22"><path d="M1 1v17l4.6-4.2 3.4 7.2 3-1.4-3.4-7H15z"/></svg><b>Empathy</b></div></div>
 <div class="cgrid"><div class="clinks"><p class="mono clabel">Contact</p>
@@ -151,5 +140,14 @@
 <script src="assets/chrome.js?v=8e108aa0"></script>
 <script src="assets/fx.js?v=8b099d6b"></script>
 <script src="assets/glass.js?v=2cd88d9b"></script>
+<script id="skjs">
+(function(){
+  var b=document.getElementById('skb'),n=document.getElementById('skn'),c=document.getElementById('skc'),k=0,t;
+  if(b)b.addEventListener('click',function(){if(b.classList.contains('done'))return;b.classList.add('done');k++;setTimeout(function(){n.textContent=k;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')},250);clearTimeout(t);t=setTimeout(function(){b.classList.remove('done')},1600)});
+  var v=document.getElementById('skview');
+  if(v){var f=v.querySelector('iframe'),cv=v.querySelector('.cover');
+    cv.addEventListener('click',function(){if(!f.src)f.src=f.dataset.src;f.tabIndex=0;v.classList.add('on');setTimeout(function(){try{f.focus()}catch(e){}},300)})}
+})();
+</script>
 </body>
 </html>
