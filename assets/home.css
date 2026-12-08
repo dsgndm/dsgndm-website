@@ -914,3 +914,7 @@ a,button,summary,label,[role=button],input,textarea{-webkit-tap-highlight-color:
  .svc-card:active,.lp-f:active,.card:active,.next-case:active{transform:scale(.985);transition-duration:.12s}
  .mm a:active{background:color-mix(in srgb,currentColor 12%,transparent);border-radius:999px}
 }
+
+/* home: wide "all projects" tile when the last row has room */
+.count.w2{grid-column:span 2;aspect-ratio:3/1;align-self:start}
+@media (max-width:900px){.count.w2{grid-column:1/-1;aspect-ratio:16/10}}
