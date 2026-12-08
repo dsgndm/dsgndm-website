@@ -2,7 +2,7 @@
 @font-face{font-family:"RY Cute";src:url(fonts/cute-font.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"RY Slab";src:url(fonts/roboto-slab-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
-.theme-robotyard{--paper:#EDF2FF;--paper-alt:#DFE6F6;--card:#FFFFFF;--line:#D0D9EE;--line-soft:#DFE6F6;--muted:#4E5D70;--ink:#151619}
+.theme-robotyard{--paper:#EDF2FF;--paper-alt:#DFE6F6;--card:#FFFFFF;--line:#D0D9EE;--line-soft:#DFE6F6;--muted:#4E5D70;--ink:#182D41}
 .ry{--pad:var(--edge);--sec:clamp(80px,10vw,160px);--g:#48C88C;--g2:#182D41;--deep:#182D41;--pink:#C8447A;--phos:#48C88C;--tile:#DFE6F6;--ease:cubic-bezier(.2,.8,.2,1);color:var(--ink)}
 .ry .eyebrow{margin:0;color:var(--pink);letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
 .ry .k{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -104,6 +104,10 @@
 @keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.86}98%{opacity:1}99%{opacity:.92}}
 @media (max-width:800px){.ry-anat .pair{grid-template-columns:1fr}}
 
+/* green tile */
+.ry .gt{margin:0;display:flex;flex-direction:column}.ry .gt .tile{flex:1}
+.ry .tile.g{background:var(--g)}.ry .tile.g .pt{fill:#fff}
+.ry .tile.g .ry-ic{width:min(100%,420px)}
 /* icon */
 .ry-icon .cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,22px)}
 .ry .cmp figure,.ry-mock figure,.ry-web figure{margin:0}
