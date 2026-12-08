@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Siroko: Rediseño del checkout contra el abandono | Diego Moreno</title>
-<meta name="description" content="Caso de estudio: rediseño de las páginas de producto y carrito de Siroko guiado por investigación UX, para reducir el abandono y mejorar la venta cruzada.">
+<meta name="description" content="Caso de estudio: un rediseño del recorrido de compra de Siroko, de la home a las páginas de producto y carrito, con menos ruido entre el producto y el checkout.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Siroko: Rediseño del checkout para reducir el abandono de carrito">
-<meta property="og:description" content="Caso de estudio: rediseño de las páginas de producto y carrito de Siroko guiado por investigación UX, para reducir el abandono y mejorar la venta cruzada.">
+<meta property="og:description" content="Caso de estudio: un rediseño del recorrido de compra de Siroko, de la home a las páginas de producto y carrito, con menos ruido entre el producto y el checkout.">
 <link rel="icon" href="../assets/img/logo-small.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=5896d064">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="Siroko: Rediseño del checkout para reducir el abandono de carrito">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.dsgndm.com/assets/og/siroko.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Siroko: Rediseño del checkout para reducir el abandono de carrito","description":"Caso de estudio: rediseño de las páginas de producto y carrito de Siroko guiado por investigación UX, para reducir el abandono y mejorar la venta cruzada.","url":"https://www.dsgndm.com/es/case-siroko.html","image":"https://www.dsgndm.com/assets/og/siroko.jpg","inLanguage":"es","author":{"@id":"https://www.dsgndm.com/#diego"},"isPartOf":{"@id":"https://www.dsgndm.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.dsgndm.com/es/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://www.dsgndm.com/es/work.html"},{"@type":"ListItem","position":3,"name":"Siroko: Rediseño del checkout para reducir el abandono de carrito","item":"https://www.dsgndm.com/es/case-siroko.html"}]},{"@type":"Person","@id":"https://www.dsgndm.com/#diego","name":"Diego Moreno","jobTitle":"Senior Product Designer & Design Lead","description":"Senior Product Designer & Design Lead","url":"https://www.dsgndm.com/es/","image":"https://www.dsgndm.com/assets/img/diego-bw-1230.webp","address":{"@type":"PostalAddress","addressLocality":"Santander","addressRegion":"Cantabria","addressCountry":"ES"},"worksFor":{"@type":"Organization","name":"Kaavan"},"knowsLanguage":["es","en"],"sameAs":["https://www.behance.net/dsgndm","https://www.linkedin.com/in/diegomoreno-productdesigner","https://archvizdm.com"],"knowsAbout":["UX Design","UI Design","Product Design","Design Systems","Branding","Figma","Prototyping"]},{"@type":"WebSite","@id":"https://www.dsgndm.com/#website","url":"https://www.dsgndm.com/","name":"dsgn·dm"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Siroko: Rediseño del checkout para reducir el abandono de carrito","description":"Caso de estudio: un rediseño del recorrido de compra de Siroko, de la home a las páginas de producto y carrito, con menos ruido entre el producto y el checkout.","url":"https://www.dsgndm.com/es/case-siroko.html","image":"https://www.dsgndm.com/assets/og/siroko.jpg","inLanguage":"es","author":{"@id":"https://www.dsgndm.com/#diego"},"isPartOf":{"@id":"https://www.dsgndm.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.dsgndm.com/es/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://www.dsgndm.com/es/work.html"},{"@type":"ListItem","position":3,"name":"Siroko: Rediseño del checkout para reducir el abandono de carrito","item":"https://www.dsgndm.com/es/case-siroko.html"}]},{"@type":"Person","@id":"https://www.dsgndm.com/#diego","name":"Diego Moreno","jobTitle":"Senior Product Designer & Design Lead","description":"Senior Product Designer & Design Lead","url":"https://www.dsgndm.com/es/","image":"https://www.dsgndm.com/assets/img/diego-bw-1230.webp","address":{"@type":"PostalAddress","addressLocality":"Santander","addressRegion":"Cantabria","addressCountry":"ES"},"worksFor":{"@type":"Organization","name":"Kaavan"},"knowsLanguage":["es","en"],"sameAs":["https://www.behance.net/dsgndm","https://www.linkedin.com/in/diegomoreno-productdesigner","https://archvizdm.com"],"knowsAbout":["UX Design","UI Design","Product Design","Design Systems","Branding","Figma","Prototyping"]},{"@type":"WebSite","@id":"https://www.dsgndm.com/#website","url":"https://www.dsgndm.com/","name":"dsgn·dm"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="theme-siroko">
@@ -46,11 +46,11 @@
     <div class="case-hero-inner">
       <nav class="crumbs mono" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><a href="work.html">Proyectos</a><span aria-hidden="true">/</span><span aria-current="page">Siroko</span></nav><p class="eyebrow reveal">UX/UI · E-commerce</p>
       <h1 style="margin-top:18px;">Siroko</h1>
-      <p class="lede reveal" style="margin-top:20px;">Siroko, una conocida marca de ropa de ciclismo y deporte, perdía ventas por una alta tasa de abandono de carrito. El problema era el propio flujo de compra: distraía, estaba saturado y era fácil abandonarlo.</p>
+      <p class="lede reveal" style="margin-top:20px;">Un rediseño del recorrido de compra de Siroko, la marca de ropa de ciclismo y deporte: de la home al checkout, con menos ruido entre el producto y el pago.</p>
       <div class="case-meta-row reveal">
-        <div><span>Cliente</span><b>Siroko</b></div>
+        <div><span>Marca</span><b>Siroko</b></div>
         <div><span>Rol</span><b>UX/UI Designer</b></div>
-        <div><span>Periodo</span><b>Proyecto freelance</b></div>
+        <div><span>Alcance</span><b>Home, producto, carrito</b></div>
         <div><span>Herramientas</span><b>Figma, Miro, Lottie</b></div>
       </div>
     </div>
@@ -64,10 +64,10 @@
 
   <section class="case-section">
     <div class="case-section-inner case-2col">
-      <div class="sticky-label reveal"><p class="eyebrow">Resumen</p><h2 class="case-h">Mucho tráfico y carritos abandonados.</h2></div>
+      <div class="sticky-label reveal"><p class="eyebrow">Resumen</p><h2 class="case-h">Donde las tiendas online pierden la venta.</h2></div>
       <div class="reveal">
-        <p class="body-text">Siroko vende ropa de ciclismo y outdoor a través de su propia tienda online. La marca había logrado mucho tráfico e interés, pero una alta tasa de abandono tras añadir productos al carrito le estaba costando ventas en silencio.</p>
-        <p class="body-text">El culpable era el flujo de compra: demasiado ruido visual compitiendo con lo único que importaba, llevar al usuario al checkout.</p>
+        <p class="body-text">Siroko vende ropa de ciclismo y outdoor en su propia tienda online. El abandono del carrito es la mayor fuga de cualquier e-commerce, y el momento entre añadir un producto y pagar es donde más se pierde.</p>
+        <p class="body-text">Al recorrer el proceso de compra de Siroko como cliente, las páginas de producto y carrito tenían demasiadas cosas compitiendo con lo único importante: llegar al checkout.</p>
       </div>
     </div>
   </section>
@@ -77,10 +77,10 @@
       <div class="sticky-label reveal"><p class="eyebrow">Reto</p><h2 class="case-h">Un camino saturado para una compra sencilla.</h2></div>
       <div class="reveal">
         <ul class="case-list">
-          <li>Los usuarios añadían productos al carrito y luego abandonaban antes de completar el checkout, a un ritmo que la marca no podía ignorar.</li>
-          <li>Las páginas de producto y carrito existentes estaban visualmente recargadas, sin un camino claro que guiara al usuario.</li>
-          <li>Había que abordar tanto móvil como escritorio, ya que ambos mostraban comportamientos muy distintos.</li>
-          <li>Cualquier solución debía proteger (y a ser posible mejorar) las oportunidades de venta cruzada de accesorios, no solo agilizar el embudo.</li>
+          <li>Que el camino del producto al checkout fuera corto y evidente, con una acción principal en cada pantalla.</li>
+          <li>Calmar las páginas de producto y carrito, que estaban recargadas y no dejaban claro qué hacer después.</li>
+          <li>Diseñar a la vez para móvil y escritorio, porque se navega y se compra de forma distinta en cada uno.</li>
+          <li>Dejar sitio a la venta cruzada de accesorios sin que estorbara a la compra.</li>
         </ul>
       </div>
     </div>
@@ -88,9 +88,9 @@
 
   <section class="case-section">
     <div class="case-section-inner case-2col">
-      <div class="sticky-label reveal"><p class="eyebrow">Proceso</p><h2 class="case-h">Primero la investigación, luego todo el recorrido.</h2></div>
+      <div class="sticky-label reveal"><p class="eyebrow">Proceso</p><h2 class="case-h">Primero una revisión, luego todo el recorrido.</h2></div>
       <div class="reveal">
-        <p class="body-text">La solución empezó con investigación, no con suposiciones sobre lo que parecía recargado. Después rediseñé el recorrido desde el primer clic hasta el checkout: una home guiada por categorías, una página de producto con un selector de talla claro y una única acción principal de compra, y un carrito que reserva el stock, sugiere artículos complementarios y facilita encontrar los gastos de envío y los códigos de descuento.</p>
+        <p class="body-text">Empecé revisando el proceso existente pantalla a pantalla y apuntando qué estorbaba en cada paso. Después rediseñé el recorrido desde el primer clic hasta el checkout: una home guiada por categorías, una página de producto con un selector de talla claro y una única acción principal de compra, y un carrito que reserva el stock, sugiere artículos complementarios y facilita encontrar los gastos de envío y los códigos de descuento.</p>
       </div>
     </div>
   </section>
@@ -103,19 +103,16 @@
     <div class="case-section-inner case-2col">
       <div class="sticky-label reveal"><p class="eyebrow">Solución</p><h2 class="case-h">Un checkout más claro, en móvil y escritorio.</h2></div>
       <div class="reveal">
-        <p class="body-text">Páginas de producto y carrito rediseñadas (móvil y escritorio) con un camino de checkout simplificado, una tipografía renovada y un sistema de retícula de 8 px, y animaciones Lottie en los botones de compra probadas con A/B testing.</p>
+        <p class="body-text">Páginas de producto y carrito rediseñadas (móvil y escritorio) con un camino de checkout simplificado, una tipografía renovada y un sistema de retícula de 8 px, y animaciones Lottie en los botones de compra que confirman cada acción con claridad.</p>
       </div>
     </div>
   </section>
 
   <section class="case-section" style="border-bottom:none;">
-    <div class="case-section-inner">
-      <p class="eyebrow reveal">Impacto</p>
-      <h2 class="case-h reveal" style="margin-top:14px;max-width:18ch;">Lo que se rediseñó.</h2>
-      <div class="results-grid reveal">
-        <div class="result-card"><b><span data-count="2" data-suffix="">0</span></b><span>Páginas clave rediseñadas: producto y carrito</span></div>
-        <div class="result-card"><b>8px</b><span>Sistema de retícula para mantener la coherencia a escala</span></div>
-        <div class="result-card"><b>A/B</b><span>Animaciones Lottie de botones de compra probadas con A/B</span></div>
+    <div class="case-section-inner case-2col">
+      <div class="sticky-label reveal"><p class="eyebrow">Siguiente paso</p><h2 class="case-h">Cómo lo validaría.</h2></div>
+      <div class="reveal">
+        <p class="body-text">El diseño no llegó a implementarse, así que no hay resultados que enseñar. El siguiente paso sería medirlo: un test A/B de las nuevas páginas de producto y carrito frente a las actuales, midiendo el abandono del carrito y los checkouts completados, y otro test aparte para los botones de compra animados.</p>
       </div>
     </div>
   </section>
