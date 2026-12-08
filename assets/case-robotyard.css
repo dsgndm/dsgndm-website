@@ -39,9 +39,9 @@
 .s-parts .ry-wm .lt{opacity:.45}
 
 /* hero */
-.ry-hero{position:relative;padding:clamp(110px,10vw,160px) var(--pad) clamp(40px,4vw,64px);overflow:hidden}
+.ry-hero{position:relative;padding:clamp(120px,10vw,170px) var(--pad) clamp(40px,4vw,64px);overflow:hidden}
 .ry-hero .logo{width:min(100%,1240px);margin:clamp(24px,3vw,48px) 0 clamp(36px,4vw,64px)}
-.ry-hero .row{margin-top:clamp(20px,3vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,80px);align-items:center}
+.ry-hero .row{margin-top:clamp(20px,3vw,48px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,80px);align-items:center}
 .ry-hero h1{margin:16px 0 0;font-family:var(--font-display);font-weight:260;font-size:clamp(2rem,3.8vw,4rem);line-height:1.04;letter-spacing:-.035em;max-width:16ch}
 .ry-hero .lede{margin:clamp(18px,2vw,28px) 0 0;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.55;color:#4A4F58;max-width:46ch}
 .ry-hero .cam{margin:-6% -4% -6% 0}
@@ -51,6 +51,12 @@
 .ry-meta dd{margin:6px 0 0;font-size:14.5px;color:var(--ink)}
 @media (max-width:900px){.ry-hero{padding-top:96px}.ry-hero .row{grid-template-columns:1fr}.ry-hero .cam{margin:0 auto;max-width:520px}.ry-meta{grid-template-columns:1fr 1fr}}
 
+.ry-hero .grp{position:relative;margin:0;aspect-ratio:1.13;width:min(100%,calc((100svh - 230px)*1.13),1240px);justify-self:end}
+.ry-hero .grp img{position:absolute;height:auto}
+.ry-hero .g-mac{left:13.7%;width:102%;top:-16.7%;max-width:none}
+.ry-hero .g-tlr{left:3.9%;width:52.9%;top:41.3%;z-index:2}
+.ry-hero .g-ya{left:42.2%;width:56.9%;top:39.6%;z-index:3}
+@media (max-width:900px){.ry-hero .grp{max-width:620px;margin:20px auto 0}}
 /* scrollytelling */
 .ry-build{padding:var(--sec) var(--pad) 0;background:#fff}
 .ry-build .in{margin-bottom:clamp(20px,3vw,40px)}
