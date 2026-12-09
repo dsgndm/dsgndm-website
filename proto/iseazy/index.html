@@ -274,8 +274,9 @@ header.sc{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1
 .q p{font-style:italic;font-size:14px;color:var(--mut);margin:18px 0 20px}
 @media (max-width:820px){.quotes{grid-template-columns:1fr}}
 .trust{background:var(--soft)}
-.trust .logos{margin:40px auto 0;width:100%;max-width:640px;height:auto;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1);opacity:.75;transition:filter .5s,opacity .5s}
-.trust .logos:hover{filter:none;opacity:1}
+.trust .logos{list-style:none;padding:0;margin:44px auto 0;max-width:860px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 46px}
+.trust .logos li{font-size:clamp(18px,2vw,24px);color:#9A9CA6;transition:color .3s,transform .4s var(--spring);cursor:default}
+.trust .logos li:hover{color:var(--pink);transform:translateY(-2px)}
 footer{padding:60px 0 30px}
 footer .cols{display:grid;grid-template-columns:1.1fr 1.4fr 1fr 1.2fr 1.3fr;gap:24px}
 footer h5{margin:0 0 14px;color:var(--pink);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
@@ -434,7 +435,7 @@ footer .demo-n a{color:var(--pink);text-decoration:underline}
 
 <section class="sec trust"><div class="w">
   <h2 class="h2 rv">The <span class="mk">best companies</span> already trust us</h2>
-  <img class="logos rv" src="img/clients.webp" alt="Vodafone, BBVA, Mapfre, Orange, Bayer, Loewe, ING, Ted Baker and Moody's" width="848" height="184" loading="lazy">
+  <ul class="logos rv" aria-label="Companies that trust iseazy"><li style="font-weight:700;">vodafone</li><li style="font-weight:800;letter-spacing:.06em">BBVA</li><li style="font-weight:800;letter-spacing:.04em">MAPFRE</li><li style="font-weight:600;">orange</li><li style="font-weight:800;letter-spacing:.12em">BAYER</li><li style="font-weight:400;letter-spacing:.2em;font-family:Georgia,serif">LOEWE</li><li style="font-weight:800;letter-spacing:.06em">ING</li><li style="font-weight:400;letter-spacing:.32em">TED BAKER</li><li style="font-weight:500;font-family:Georgia,serif">Moody's</li></ul>
 </div></section>
 </main>
 <footer><div class="w">
