@@ -934,3 +934,4 @@ a,button,summary,label,[role=button],input,textarea{-webkit-tap-highlight-color:
 @media (max-width:900px){.count.w2{aspect-ratio:auto;min-height:320px;gap:24px}}
 @media (prefers-reduced-motion:reduce){.count.w2,.count.w2::before,.count.w2 b,.count.w2 .cgo i{transition:none}}
 @media (min-width:901px){.count.w2 .cbody{grid-template-columns:auto minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,64px)}.count.w2 .csub{max-width:32ch;justify-self:end}}
+.card:hover .tg span{box-shadow:none}
