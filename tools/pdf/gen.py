@@ -13,6 +13,9 @@ BASE = Path(__file__).resolve().parent
 OUT.mkdir(exist_ok=True)
 
 from PIL import Image
+import os
+MAXPX = 2800 if os.environ.get('HIRES') else 1400
+JPGDIR = 'jpg2800' if os.environ.get('HIRES') else 'jpg'
 def trim(im):
     from PIL import ImageStat
     g = im.convert('L'); w, h = g.size; box = [0, 0, w, h]
@@ -29,10 +32,10 @@ def trim(im):
         if k: [box.__setitem__(1, k), box.__setitem__(3, h - k), box.__setitem__(0, k), box.__setitem__(2, w - k)][side]
     return im.crop(tuple(box)) if box != [0, 0, w, h] else im
 def u(p):
-    dst = OUT / 'jpg' / (p.replace('/', '_').rsplit('.', 1)[0] + '.jpg')
+    dst = OUT / JPGDIR / (p.replace('/', '_').rsplit('.', 1)[0] + '.jpg')
     if not dst.exists():
         dst.parent.mkdir(exist_ok=True)
-        im = Image.open(IMG / p).convert('RGB'); im = trim(im); im.thumbnail((1400, 1400), Image.LANCZOS)
+        im = Image.open(IMG / p).convert('RGB'); im = trim(im); im.thumbnail((MAXPX, MAXPX), Image.LANCZOS)
         im.save(dst, quality=84, optimize=True, progressive=True)
     return dst.as_uri()
 
@@ -192,7 +195,8 @@ async def build(lang):
         o = ov.pages[j + 1]; o.scale_by(4 / 3)
         pg2 = old.pages[i]; pg2.merge_page(o); w.add_page(pg2)
     w.add_metadata({'/Title': 'Diego Moreno · Portfolio', '/Author': 'Diego Moreno'})
-    with open(SITE / f'assets/portfolio-diego-moreno-{lang}.pdf', 'wb') as f: w.write(f)
+    if not os.environ.get('HIRES'):
+        with open(SITE / f'assets/portfolio-diego-moreno-{lang}.pdf', 'wb') as f: w.write(f)
     print(lang, len(new.pages) + 5, 'pages')
 
 for lang in ('en', 'es'):
