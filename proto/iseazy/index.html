@@ -121,6 +121,26 @@ header.sc{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1
 .store:hover{background:var(--pink);color:#fff}
 .phone3d{perspective:1200px}
 .phone3d{max-width:560px;justify-self:center;width:100%}
+
+.band{padding:0 0 clamp(70px,9vw,120px)}
+.ed{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:1800/1018;box-shadow:0 60px 100px -60px rgba(42,42,46,.6)}
+.ed img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.8s var(--ease)}
+.band.in .ed img{transform:scale(1)}
+.ed figcaption{position:absolute;left:clamp(20px,5vw,72px);top:50%;translate:0 -50%;max-width:min(42%,440px)}
+.ed h2{margin:12px 0 0;font-size:clamp(1.7rem,3.4vw,3rem);line-height:1.05;letter-spacing:-.035em;font-weight:300}
+.ed p{margin:16px 0 0;font-size:15px;color:var(--mut)}
+.hello{display:inline-grid;height:34px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:0 12px 24px -14px rgba(42,42,46,.45);overflow:hidden;align-items:center;font-weight:700;color:var(--pink)}
+.hello b{grid-area:1/1;transition:transform .6s var(--ease),opacity .6s;transform:translateY(120%);opacity:0;text-align:center}
+.hello b.on{transform:none;opacity:1}
+.hello b.out{transform:translateY(-120%);opacity:0}
+@media (max-width:820px){.ed{aspect-ratio:4/5}.ed img{object-position:70% 50%}.ed::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.92) 62%)}.ed figcaption{z-index:2;top:auto;bottom:24px;translate:none;max-width:none;right:20px}}
+.chips{list-style:none;padding:0;margin:40px auto 0;max-width:920px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chips li{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;box-shadow:0 10px 24px -16px rgba(42,42,46,.45),inset 0 0 0 1px var(--line);opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s var(--ease),transform .6s var(--spring),background .3s,color .3s;transition-delay:calc(var(--i)*40ms);cursor:default}
+.chips.in li{opacity:1;transform:none}
+.chips li b{font-weight:600;font-size:15px}
+.chips li span{font-size:12px;color:var(--mut);transition:color .3s}
+.chips li:hover{background:var(--pink);color:#fff;transform:translateY(-3px)}
+.chips li:hover span{color:rgba(255,255,255,.8)}
 .photo{margin:0 0 22px;border-radius:20px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 50px -30px rgba(42,42,46,.45)}
 .photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .photo:hover img{transform:scale(1.04)}
@@ -324,6 +344,17 @@ footer .demo-n a{color:var(--pink);text-decoration:underline}
   </div>
 </div></section>
 
+<section class="band rv"><div class="w"><figure class="ed">
+  <img src="img/book.webp" alt="A woman smiling with an open book" width="1800" height="1018" loading="lazy">
+  <figcaption><span class="hello" id="hello" aria-hidden="true"><b class="on">Hello</b><b>Bonjour</b><b>Hallo</b><b>Ciao</b><b>Olá</b><b>Hej</b></span><h2>Learning that fits between meetings.</h2><p>Short lessons, real conversations and progress you can see. Your team learns a language without losing a working hour.</p></figcaption>
+</figure></div></section>
+
+<section class="sec langs"><div class="w">
+  <h2 class="h2 rv">More than <span class="mk">30 languages</span></h2>
+  <p class="lead rv">From the language of your biggest client to the one your team wants to learn next.</p>
+  <ul class="chips" id="chips"><li><b>Hello</b><span>English</span></li><li><b>Hola</b><span>Español</span></li><li><b>Bonjour</b><span>Français</span></li><li><b>Hallo</b><span>Deutsch</span></li><li><b>Ciao</b><span>Italiano</span></li><li><b>Olá</b><span>Português</span></li><li><b>Hej</b><span>Svenska</span></li><li><b>Hallo</b><span>Nederlands</span></li><li><b>Cześć</b><span>Polski</span></li><li><b>Merhaba</b><span>Türkçe</span></li><li><b>Γεια σου</b><span>Ελληνικά</span></li><li><b>Привет</b><span>Русский</span></li><li><b>مرحبا</b><span>العربية</span></li><li><b>नमस्ते</b><span>हिन्दी</span></li><li><b>你好</b><span>中文</span></li><li><b>こんにちは</b><span>日本語</span></li><li><b>안녕하세요</b><span>한국어</span></li><li><b>Xin chào</b><span>Tiếng Việt</span></li></ul>
+</div></section>
+
 <section class="sec teach" style="padding-top:0"><div class="w row">
   <figure class="tph rv"><img src="img/teacher.webp" alt="An employee in a live language class with headphones" width="1800" height="1200" loading="lazy"><span class="msg m1">How was your weekend?</span><span class="msg m2">¡Muy bien, gracias!</span><span class="live"><i></i>Live class</span></figure>
   <div class="blk rv" style="--d:.1s"><div class="kick"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18v-5a8 8 0 0 1 16 0v5"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>Native teachers</div><h3>Real conversations with professional native teachers.</h3><p>Practice speaking with <b>professional native teachers</b>, at the time that fits your team's day, from the same app.</p></div>
@@ -429,6 +460,10 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px')})});
 /* rotating word */
 var rs=document.querySelectorAll('#rot span'),ri=0;if(!reduce)setInterval(function(){var a=rs[ri];ri=(ri+1)%rs.length;var b=rs[ri];a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(function(){a.classList.remove('out')},650)},2600);
+
+/* greetings and language chips */
+var hb=document.querySelectorAll('#hello b'),hi=0;if(!reduce)setInterval(function(){var a=hb[hi];hi=(hi+1)%hb.length;var b=hb[hi];a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(function(){a.classList.remove('out')},650)},1800);
+var ch=document.getElementById('chips');ch.querySelectorAll('li').forEach(function(l,i){l.style.setProperty('--i',i)});new IntersectionObserver(function(es,o){if(es[0].isIntersecting){ch.classList.add('in');o.disconnect()}},{threshold:.2}).observe(ch);
 /* app tilt */
 var ph=document.getElementById('ph3');ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;var p3=ph.querySelector('.ph3');p3.style.setProperty('--ry',(x*16)+'deg');p3.style.setProperty('--rx',(-y*12)+'deg')});ph.addEventListener('pointerleave',function(){var p3=ph.querySelector('.ph3');p3.style.removeProperty('--ry');p3.style.removeProperty('--rx')});
 /* 15 minute timer: one second stands for one minute */
