@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Galapatours · Feed</title>
+<style>
+@font-face{font-family:O;src:url(fonts/outfit-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:O;src:url(fonts/outfit-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:O;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:O;src:url(fonts/outfit-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--or:#F37021;--ink:#1D1D1F;--mut:#6B6E75;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 O,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+.app{max-width:440px;margin:0 auto;min-height:100vh;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-weight:600;font-size:19px}
+.top svg{width:24px;height:24px}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:6px 16px}
+.av{width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(#F37021,#FFB347,#F37021);display:grid;place-items:center}
+.av span{width:100%;height:100%;border-radius:50%;background:#fff;display:grid;place-items:center;border:3px solid #fff}
+.av svg{width:58%;height:58%}
+.nums{display:flex;justify-content:space-around;text-align:center;font-size:13px;color:var(--mut)}
+.nums b{display:block;color:var(--ink);font-size:16px}
+.bio{padding:10px 16px 0;font-size:14px}
+.bio b{font-weight:600}
+.bio p{margin:2px 0 0}
+.cta{display:block;margin:12px 16px 0;padding:10px;border-radius:8px;background:var(--or);color:#fff;text-align:center;font-weight:500;text-decoration:none;transition:transform .2s var(--ease)}
+.cta:active{transform:scale(.98)}
+.hl{display:flex;gap:16px;padding:16px;overflow-x:auto;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.hl div{flex:none;text-align:center;font-size:12px;width:66px}
+.hl img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1.5px #D8D8DC;margin-bottom:5px}
+.tabs{display:flex;border-top:1px solid #EEE}
+.tabs span{flex:1;display:grid;place-items:center;height:44px;color:#B0B2B8}
+.tabs span.on{color:var(--ink);box-shadow:inset 0 -1.5px 0 var(--ink)}
+.tabs svg{width:22px;height:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid button{position:relative;border:0;padding:0;aspect-ratio:4/5;overflow:hidden;cursor:pointer;background:#EEE}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .3s}
+.grid button:hover img{transform:scale(1.06);filter:brightness(.85)}
+.grid button span{position:absolute;inset:0;display:flex;gap:12px;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;opacity:0;transition:opacity .3s}
+.grid button:hover span{opacity:1}
+.post{position:fixed;inset:0;z-index:10;background:#fff;display:flex;flex-direction:column;max-width:440px;margin:0 auto;transform:translateY(100%);transition:transform .5s var(--ease)}
+.post.on{transform:none}
+.post header{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:600}
+.post header .av{width:34px;height:34px;padding:2px}
+.post header button{margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer;line-height:1}
+.pi{position:relative;aspect-ratio:4/5;background:#000;overflow:hidden}
+.pi img{width:100%;height:100%;object-fit:cover}
+.pi .heart{position:absolute;left:50%;top:50%;width:96px;height:96px;translate:-50% -50%;color:#fff;opacity:0;transform:scale(.3);filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));pointer-events:none}
+.pi .heart.go{animation:hrt .9s var(--spring)}
+@keyframes hrt{0%{opacity:0;transform:scale(.3)}20%{opacity:1;transform:scale(1.1)}40%{transform:scale(.95)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}
+.acts{display:flex;gap:16px;padding:10px 14px 4px}
+.acts button{border:0;background:none;padding:0;cursor:pointer;color:var(--ink)}
+.acts svg{width:26px;height:26px;transition:transform .35s var(--spring)}
+.acts .lk.on svg{fill:#ED4956;color:#ED4956;transform:scale(1.15)}
+.post .meta{padding:2px 14px 20px;font-size:14px}
+.post .meta b{font-weight:600}
+.post .meta small{display:block;color:var(--mut);margin-top:6px}
+.note{padding:16px;text-align:center;font-size:12px;color:var(--mut)}
+.note a{color:var(--or)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><span>galapatours</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+  <div class="prof">
+    <div class="av"><span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#F37021"/><path d="M33 19a10 10 0 1 0 1 9h-9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></span></div>
+    <div class="nums"><div><b>6</b>Beiträge</div><div><b>Galápagos</b>Reisen</div><div><b>Ecuador</b>Festland</div></div>
+  </div>
+  <div class="bio"><b>Galapatours</b><p>So sollte Ihr Feed aussehen. Inseln, Meer und Abenteuer, in kleinen Gruppen.</p></div>
+  <a class="cta" href="#top">Besuchen Sie unsere Website</a>
+  <div class="hl"><div><img src="img/f-dive.webp" alt="">Tauchen</div><div><img src="img/f-coast.webp" alt="">Küste</div><div><img src="img/f-boat.webp" alt="">Kreuzfahrt</div><div><img src="img/f-fall.webp" alt="">Natur</div><div><img src="img/f-hat.webp" alt="">Reisende</div></div>
+  <div class="tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Feed design by Diego Moreno for Galapatours. Captions are examples. <a href="/case-chinatours.html" target="_top">See the case</a></p>
+</div>
+<div class="post" id="post" role="dialog" aria-modal="true" aria-label="Beitrag">
+  <header><span class="av"><span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#F37021"/><path d="M33 19a10 10 0 1 0 1 9h-9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></span></span>galapatours<button type="button" id="cl" aria-label="Schließen">✕</button></header>
+  <div class="pi" id="pi"><img alt="" id="pimg"><svg class="heart" id="ht" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></div>
+  <div class="acts"><button type="button" class="lk" id="lk" aria-label="Gefällt mir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></button><button type="button" aria-label="Kommentieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button><button type="button" aria-label="Teilen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button></div>
+  <div class="meta" id="meta"></div>
+</div>
+<script>
+(function(){
+var P=[['f-hat','Sonne, Meer und Lavafelsen. So beginnt ein Tag auf den Galápagos.','1.4k','92'],['f-coast','Steilküste, Wind und dieser Blick. Wer kommt mit?','1k','135'],['f-dive','Abtauchen zwischen Seelöwen und Schildkröten.','850','58'],['f-fall','Versteckte Wasserfälle im Hochland.','1.2k','79'],['f-boat','Inselhopping in kleinen Gruppen.','768','46'],['f-sun','Ein Lächeln, das bleibt. Unsere Reisenden erzählen.','980','64']];
+var g=document.getElementById('grid'),post=document.getElementById('post'),pimg=document.getElementById('pimg'),meta=document.getElementById('meta'),lk=document.getElementById('lk'),ht=document.getElementById('ht'),cur;
+P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Beitrag '+(i+1));b.innerHTML='<img src="img/'+p[0]+'.webp" alt="" loading="lazy"><span>♥ '+p[2]+' &nbsp; 💬 '+p[3]+'</span>';b.addEventListener('click',function(){open(i)});g.appendChild(b)});
+function open(i){cur=P[i];pimg.src='img/'+cur[0]+'.webp';lk.classList.remove('on');meta.innerHTML='<b>Gefällt '+cur[2]+' Mal</b><br><b>galapatours</b> '+cur[1]+'<small>Alle '+cur[3]+' Kommentare ansehen</small>';post.classList.add('on')}
+document.getElementById('cl').addEventListener('click',function(){post.classList.remove('on')});
+function like(){lk.classList.add('on');ht.classList.remove('go');void ht.offsetWidth;ht.classList.add('go')}
+lk.addEventListener('click',function(){if(lk.classList.contains('on'))lk.classList.remove('on');else like()});
+document.getElementById('pi').addEventListener('dblclick',like);
+addEventListener('keydown',function(e){if(e.key==='Escape')post.classList.remove('on')});
+})();
+</script>
+</body>
+</html>
