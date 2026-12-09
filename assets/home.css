@@ -916,5 +916,7 @@ a,button,summary,label,[role=button],input,textarea{-webkit-tap-highlight-color:
 }
 
 /* home: wide "all projects" tile when the last row has room */
-.count.w2{grid-column:span 2;aspect-ratio:3/1;align-self:start}
+.count.w2{grid-column:span 2;aspect-ratio:3.6/1;align-self:start}
+.count.w2 b{font-size:clamp(34px,4vw,68px);line-height:1.02}
 @media (max-width:900px){.count.w2{grid-column:1/-1;aspect-ratio:16/10}}
+@media (max-width:600px){.count.w2{aspect-ratio:4/3}}
