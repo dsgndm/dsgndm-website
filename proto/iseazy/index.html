@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>iseazy@work · Learn languages at your workplace</title>
 <meta name="theme-color" content="#FF1F7A">
+<link rel="icon" href="img/work-icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/work-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -52,7 +53,7 @@ button,input{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:50;transition:background .35s,box-shadow .35s}
 header.sc{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px -22px rgba(42,42,46,.5)}
 .nav{display:flex;align-items:center;gap:28px;height:74px}
-.wm{font-size:28px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.wm img{height:26px;width:auto}
 .wm b{font-weight:700}.wm span{font-weight:300}
 .nav nav{display:flex;gap:26px;font-weight:600;font-size:14.5px}
 .nav nav a{position:relative;padding:4px 0}
@@ -60,7 +61,7 @@ header.sc{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1
 .nav nav a:hover::after,.nav nav a.on::after{transform:scaleX(1);transform-origin:left}
 .nav .btn{margin-left:auto;height:38px;font-size:13px}
 .burger{display:none;margin-left:auto;width:42px;height:42px;border:0;border-radius:10px;background:var(--soft);cursor:pointer;place-items:center}
-@media (max-width:820px){.nav nav,.nav .btn{display:none}.burger{display:grid}.top i{display:none}.wm{font-size:24px}}
+@media (max-width:820px){.nav nav,.nav .btn{display:none}.burger{display:grid}.top i{display:none}.wm img{height:21px}}
 .mnav{position:fixed;inset:0;z-index:70;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:var(--pad);clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .6s var(--ease)}
 .mnav.on{clip-path:circle(150% at calc(100% - 40px) 40px)}
 .mnav a{font-size:34px;font-weight:700;letter-spacing:-.02em}
@@ -79,17 +80,18 @@ header.sc{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1
 .rot span.on{transform:none;opacity:1}
 .rot span.out{transform:translateY(-105%);opacity:0}
 .art{position:relative;width:min(100%,520px);aspect-ratio:1;justify-self:center;container-type:inline-size}
-.art .ring{position:absolute;left:1.4%;top:3%;width:95.2%;aspect-ratio:1;border-radius:50%;border:2.2cqw solid var(--violet);border-left-color:transparent;transform:rotate(-30deg);animation:spin 18s linear infinite}
+.art .ring{position:absolute;left:3.3%;top:7.5%;width:93.4%;aspect-ratio:1;border-radius:50%;border:2.2cqw solid var(--violet);border-left-color:transparent;transform:rotate(-30deg);animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(330deg)}}
-.art .disk{position:absolute;left:6.5%;top:8.2%;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF4D97,var(--pink) 55%,var(--pink2));animation:pop .9s .1s var(--spring) both}
+.art .disk{position:absolute;left:6.67%;top:10.83%;width:86.67%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF4D97,var(--pink) 55%,var(--pink2));animation:pop .9s .1s var(--spring) both}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
-.art .man{position:absolute;inset:0;width:100%;height:auto;-webkit-mask:radial-gradient(circle 42.6cqw at 49% 50.7%,#000 99%,transparent 100%),linear-gradient(#000,#000) top/100% 50.7% no-repeat;mask:radial-gradient(circle 42.6cqw at 49% 50.7%,#000 99%,transparent 100%),linear-gradient(#000,#000) top/100% 50.7% no-repeat;animation:rise 1s .35s var(--ease) both}
+.art .man.mo{display:none}@media (max-width:820px){.art .man.dk{display:none}.art .man.mo{display:block}}
+.art .man{position:absolute;inset:0;width:100%;height:auto;-webkit-mask:radial-gradient(circle 43.33cqw at 50% 54.17%,#000 99%,transparent 100%),linear-gradient(#000,#000) top/100% 54.17% no-repeat;mask:radial-gradient(circle 43.33cqw at 50% 54.17%,#000 99%,transparent 100%),linear-gradient(#000,#000) top/100% 54.17% no-repeat;animation:rise 1s .35s var(--ease) both}
 @keyframes rise{from{transform:translateY(12%);opacity:0}}
 .bub{position:absolute;width:11cqw;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(74,31,168,.35);animation:bob 4s ease-in-out infinite,pop .7s var(--spring) both}
 .bub svg{width:52%;height:52%}
-.bub.b1{left:3%;top:9%;color:var(--pink);animation-delay:0s,.6s}
-.bub.b2{right:0;top:52%;color:var(--violet);animation-delay:1.2s,.75s}
-.bub.b3{left:3%;top:67%;color:#1E88E5;animation-delay:2.1s,.9s}
+.bub.b1{left:4%;top:16%;color:var(--pink);animation-delay:0s,.6s}
+.bub.b2{right:0;top:50%;color:var(--violet);animation-delay:1.2s,.75s}
+.bub.b3{left:4%;top:72%;color:#1E88E5;animation-delay:2.1s,.9s}
 @keyframes bob{50%{transform:translateY(-10px)}}
 @media (max-width:820px){.hero .w{grid-template-columns:1fr}.art{order:-1;width:min(86%,400px)}.hero{text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero .cta{justify-content:center}}
 
@@ -118,7 +120,55 @@ header.sc{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1
 .store svg{width:20px;height:20px}
 .store:hover{background:var(--pink);color:#fff}
 .phone3d{perspective:1200px}
-.phone3d img{width:100%;height:auto;border-radius:18px;transform:rotateY(var(--ry,-8deg)) rotateX(var(--rx,4deg));transition:transform .4s var(--ease);box-shadow:0 50px 80px -40px rgba(74,31,168,.45)}
+.phone3d{max-width:560px;justify-self:center;width:100%}
+.photo{margin:0 0 22px;border-radius:20px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 50px -30px rgba(42,42,46,.45)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.photo:hover img{transform:scale(1.04)}
+.teach .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.tph{position:relative;margin:0;border-radius:24px;overflow:visible}
+.tph img{width:100%;height:auto;border-radius:24px;box-shadow:0 40px 70px -40px rgba(42,42,46,.5)}
+.msg{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;font-size:13.5px;font-weight:600;box-shadow:0 18px 36px -16px rgba(42,42,46,.45);opacity:0;transform:translateY(12px) scale(.9);transition:opacity .5s var(--ease),transform .6s var(--spring)}
+.msg.m1{left:-14px;top:12%;border-bottom-left-radius:4px}
+.msg.m2{right:-14px;top:30%;background:var(--pink);color:#fff;border-bottom-right-radius:4px;transition-delay:.9s}
+.tph.in .msg{opacity:1;transform:none}
+.tph .live{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+.tph .live i{width:8px;height:8px;border-radius:50%;background:#E5262E;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+@media (max-width:820px){.teach .row{grid-template-columns:1fr}.msg.m1{left:8px}.msg.m2{right:8px}}
+.ph3{position:relative;display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;gap:0;transform:rotateY(var(--ry,-8deg)) rotateX(var(--rx,4deg));transition:transform .4s var(--ease);transform-style:preserve-3d}
+.scr{position:relative;aspect-ratio:9/18;background:#F7F7F9;border-radius:22px;box-shadow:0 30px 50px -26px rgba(74,31,168,.45);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 12px 12px;font-size:10px;text-align:center}
+.scr.s1{transform:translateX(14%) scale(.9);z-index:1}
+.scr.s3{transform:translateX(-14%) scale(.9);z-index:1}
+.scr.s2{z-index:2;background:#fff;justify-content:center;gap:10px;box-shadow:0 40px 60px -26px rgba(74,31,168,.55)}
+.s1 .av{width:44%;aspect-ratio:1;border-radius:50%;padding:3px;background:conic-gradient(var(--pink),var(--violet),var(--pink));margin-top:6px}
+.s1 .av img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:50%;background:#fff;transform:scale(1.6);transform-origin:50% 22%}
+.s1 .av{overflow:hidden}
+.s1 b{margin-top:8px;font-size:11px}
+.s1 small{color:var(--mut);font-size:8.5px}
+.streak{display:flex;gap:4px;margin:10px 0}
+.streak i{width:16px;height:6px;border-radius:4px;background:var(--pink)}
+.streak i.off{background:#E3E3EA}
+.s1 .card{width:100%;background:var(--pink);border-radius:12px;color:#fff;padding:10px;text-align:left;font-weight:700}
+.s1 .card ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.s1 .card li{height:4px;border-radius:4px;background:rgba(255,255,255,.75)}
+.scr nav{margin-top:auto;display:flex;gap:12px}
+.scr nav i{width:8px;height:8px;border-radius:2px;background:#CFCFD8}
+.scr nav i.on{background:var(--pink)}
+.s2 img{width:42%;height:auto}
+.s2 img.w2{width:70%}
+.s2 small{color:var(--pink);font-weight:700;font-size:8.5px;line-height:1.3}
+.s3{padding-top:0}
+.s3 .hd{width:calc(100% + 24px);height:22%;background:var(--pink);display:flex;gap:6px;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.s3 .hd i{width:34%;height:8px;border-radius:6px;background:rgba(255,255,255,.6)}
+.ringp{position:relative;width:76%;margin-top:14px}
+.ringp svg{width:100%;height:auto}
+.ringp .pg{stroke-dasharray:302;stroke-dashoffset:302;transition:stroke-dashoffset 1.6s .3s var(--ease)}
+.phone3d.in .ringp .pg{stroke-dashoffset:90}
+.ringp span{position:absolute;inset:0;display:grid;place-content:center;font-weight:600;font-size:9px}
+.ringp b{font-size:20px;line-height:1}
+.s3 .row2{display:flex;gap:6px;width:100%;margin-top:10px}
+.s3 .row2 i{flex:1;height:44px;border-radius:8px;background:#fff;box-shadow:0 4px 10px -6px rgba(0,0,0,.2)}
+
 .alt .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
 .clock{display:inline-flex;align-items:center;gap:12px;margin:2px 0 22px;padding:10px 16px;border-radius:12px;background:var(--soft);font-weight:600;font-size:14px}
 .clock .bar{width:150px;height:8px;border-radius:8px;background:#E4E4EA;overflow:hidden}
@@ -229,7 +279,7 @@ footer .demo-n a{color:var(--pink);text-decoration:underline}
 <div class="prog" id="prog"></div>
 <div class="top"><div class="w"><img src="img/logo.png" alt="iseazy" width="1325" height="273"><i>e-learning made <b>easy</b></i><span class="r"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>EN</span></div></div>
 <header id="hd"><div class="w nav">
-  <a class="wm" href="#top" aria-label="iseazy@work home"><b>iseazy</b><span>@work</span></a>
+  <a class="wm" href="#top" aria-label="iseazy@work home"><img src="img/work-02.svg" alt="iseazy@work" width="597" height="84"></a>
   <nav aria-label="Main"><a href="#features">Features</a><a href="#about">About us</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
   <a class="btn pk" href="#contact">Request a DEMO</a>
   <button class="burger" id="mb" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -246,7 +296,7 @@ footer .demo-n a{color:var(--pink);text-decoration:underline}
   </div>
   <div class="art" aria-hidden="true">
     <span class="ring"></span><span class="disk"></span>
-    <img class="man" src="img/man.png" alt="" width="588" height="588">
+    <img class="man dk" src="img/p-man.webp" alt="" width="1200" height="1200"><img class="man mo" src="img/p-tablet.webp" alt="" width="1200" height="1200">
     <span class="bub b1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2"/></svg></span>
     <span class="bub b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 1.5M5 4L3 6M19 4l2 2"/></svg></span>
     <span class="bub b3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
@@ -265,13 +315,18 @@ footer .demo-n a{color:var(--pink);text-decoration:underline}
       <div class="tile rv" style="--d:.2s"><svg viewBox="0 0 48 48" fill="none" stroke="#1E88E5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 42V20l16-10 16 10v22z"/><path d="M8 42h32M20 42v-9h8v9M24 10V4l6 3-6 3"/><circle cx="24" cy="23" r="3"/></svg>Professional native teachers</div>
       <div class="tile rv" style="--d:.25s"><svg viewBox="0 0 48 48" fill="none" stroke="#FF7A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="34" height="32" rx="4"/><path d="M7 17h34M14 25h14M14 32h20"/></svg>Advanced Analytics</div>
     </div>
-    <div class="blk rv" style="--d:.1s" id="about">
+    <div class="blk rv" style="--d:.1s" id="about"><figure class="photo"><img src="img/team.webp" alt="Three colleagues looking at a language lesson on a phone" width="1800" height="1200" loading="lazy"></figure>
       <div class="kick"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg></span>iseazy@work</div>
       <h3>Language training for your employees with the best app.</h3>
       <p><b>Enhance your workforce through comprehensive language</b> training with our new state-of-the-art application, which offers an unparalleled learning experience that supports communication and international global competence.</p>
       <a class="btn pk" href="#pricing">More info <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
+</div></section>
+
+<section class="sec teach" style="padding-top:0"><div class="w row">
+  <figure class="tph rv"><img src="img/teacher.webp" alt="An employee in a live language class with headphones" width="1800" height="1200" loading="lazy"><span class="msg m1">How was your weekend?</span><span class="msg m2">¡Muy bien, gracias!</span><span class="live"><i></i>Live class</span></figure>
+  <div class="blk rv" style="--d:.1s"><div class="kick"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18v-5a8 8 0 0 1 16 0v5"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>Native teachers</div><h3>Real conversations with professional native teachers.</h3><p>Practice speaking with <b>professional native teachers</b>, at the time that fits your team's day, from the same app.</p></div>
 </div></section>
 
 <section class="sec app" style="padding-top:0"><div class="w row">
@@ -281,13 +336,17 @@ footer .demo-n a{color:var(--pink);text-decoration:underline}
     <p>The most complete app to pick up new languages straight from your awesome co-workers, making learning feel like a breeze and maybe even a bit of fun on the side! <b>It's like having a language wizard right in your pocket.</b></p>
     <div class="stores"><a class="store" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.8v18.4c0 .6.6.9 1.1.6l15.4-8.7c.5-.3.5-1 0-1.3L5.1 2.2C4.6 1.9 4 2.2 4 2.8z"/></svg><span>Get it on<b>Google Play</b></span></a><a class="store" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.3 5.6 8.2 4.8 9.6c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4 1.2-.1 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.9zM14.3 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span>Download on the<b>App Store</b></span></a></div>
   </div>
-  <div class="phone3d rv" style="--d:.1s" id="ph3"><img src="img/app.webp" alt="The iseazy@work app: profile, splash screen and lessons" width="652" height="612" loading="lazy"></div>
+  <div class="phone3d rv" style="--d:.1s" id="ph3" role="img" aria-label="The iseazy@work app: profile, splash screen and lessons"><div class="ph3">
+  <div class="scr s1"><div class="av"><img src="img/p-man.webp" alt=""></div><b>Alex Martín</b><small>Sales team · B2 English</small><div class="streak"><i></i><i></i><i></i><i></i><i class="off"></i></div><div class="card"><span>Pricing</span><ul><li></li><li></li><li></li><li></li></ul></div><nav><i></i><i></i><i class="on"></i><i></i></nav></div>
+  <div class="scr s2"><img src="img/work-icon.svg" alt=""><img class="w2" src="img/work-03.svg" alt=""><small>Learn languages directly<br>at the workplace.</small></div>
+  <div class="scr s3"><div class="hd"><i></i><i></i></div><div class="ringp"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#EEE" stroke-width="10"/><circle class="pg" cx="60" cy="60" r="48" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#FF1F7A"/><stop offset="1" stop-color="#4A1FA8"/></linearGradient></defs></svg><span><b>12</b>Lessons</span></div><div class="row2"><i></i><i></i></div><nav><i></i><i class="on"></i><i></i><i></i></nav></div>
+</div></div>
 </div></section>
 
 <section class="sec alt" style="padding-top:0"><div class="w row">
   <div class="art rv" aria-hidden="true" style="width:min(100%,440px)">
     <span class="ring"></span><span class="disk"></span>
-    <img class="man" src="img/man.png" alt="" width="588" height="588" loading="lazy">
+    <img class="man" src="img/p-watch.webp" alt="" width="1200" height="1200" loading="lazy">
     <span class="bub b1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2"/></svg></span>
     <span class="bub b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 1.5M5 4L3 6M19 4l2 2"/></svg></span>
     <span class="bub b3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
@@ -371,7 +430,7 @@ document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointe
 /* rotating word */
 var rs=document.querySelectorAll('#rot span'),ri=0;if(!reduce)setInterval(function(){var a=rs[ri];ri=(ri+1)%rs.length;var b=rs[ri];a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(function(){a.classList.remove('out')},650)},2600);
 /* app tilt */
-var ph=document.getElementById('ph3');ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.setProperty('--ry',(x*16)+'deg');ph.style.setProperty('--rx',(-y*12)+'deg')});ph.addEventListener('pointerleave',function(){ph.style.removeProperty('--ry');ph.style.removeProperty('--rx')});
+var ph=document.getElementById('ph3');ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;var p3=ph.querySelector('.ph3');p3.style.setProperty('--ry',(x*16)+'deg');p3.style.setProperty('--rx',(-y*12)+'deg')});ph.addEventListener('pointerleave',function(){var p3=ph.querySelector('.ph3');p3.style.removeProperty('--ry');p3.style.removeProperty('--rx')});
 /* 15 minute timer: one second stands for one minute */
 var st=document.getElementById('start15'),bar=document.getElementById('cbar'),out=document.getElementById('cout'),run=null;
 st.addEventListener('click',function(){if(run)return;var t0=performance.now();st.textContent='Learning…';(function f(n){var k=Math.min(1,(n-t0)/15000),m=Math.floor(k*15),s=Math.floor((k*15-m)*60);bar.style.width=(k*100)+'%';out.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;if(k<1)run=requestAnimationFrame(f);else{run=null;st.textContent='Done! See you tomorrow'}})(t0)});

@@ -86,3 +86,6 @@
 .sk .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,22px);margin-top:clamp(12px,1.4vw,22px)}
 @media (max-width:800px){.sk .duo{grid-template-columns:1fr}}
 .sk .shot+.duo,.sk .shot{margin-top:0}
+.sk .shot.stack{background:#fff;border-radius:clamp(14px,1.6vw,24px);padding:clamp(16px,2vw,30px) 0;display:grid;gap:clamp(10px,1.4vw,20px)}
+.sk .shot.stack img{border-radius:0}
+.sk .shot.stack figcaption{padding:0 clamp(16px,2vw,30px)}
