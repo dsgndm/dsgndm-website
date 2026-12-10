@@ -476,3 +476,9 @@
 .ct-hero{padding-bottom:clamp(72px,8vw,120px)}
 @media (hover:none){
  .mm a:active{background:color-mix(in srgb,currentColor 12%,transparent);border-radius:999px}}
+
+/* Contact: one row with both downloads */
+.cdl:hover{padding-left:0}
+.cdl-l{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.cdl-l a{color:inherit;border-bottom:1px solid currentColor;padding-bottom:1px;transition:opacity .3s}
+.cdl-l a:hover{opacity:.7}
