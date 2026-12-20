@@ -65,8 +65,12 @@
 .sp-tb a{margin-left:auto;font-size:13px;color:var(--ink);text-decoration:none;display:flex;gap:6px;align-items:center;font-weight:500;white-space:nowrap}
 .sp-tb a svg{width:12px;height:12px}
 .sp-tb a:hover{color:var(--sp-ort)}
+.sp-slides{position:relative;aspect-ratio:1440/900;background:var(--paper)}
+.sp-win .sp-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.sp-win .sp-slides img.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.sp-slides img{transition:none}}
 .sp-win video,.sp-win img{display:block;width:100%;height:auto;aspect-ratio:1440/900;object-fit:cover;background:var(--paper)}
-.sp-chip{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 40px -16px rgba(17,21,42,.45);font-size:13px;color:var(--muted);z-index:2;animation:spf 6s ease-in-out infinite}
+.sp-chip{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 40px -16px rgba(17,21,42,.45);font-size:13px;color:var(--muted);z-index:2;}
 .sp-chip b{display:block;font-weight:600;font-size:15px;color:var(--ink);letter-spacing:-.005em}
 .sp-chip .i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--sp-or);color:var(--sp-ink)}
 .sp-chip .i svg{width:20px;height:20px}

@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../assets/style.css?v=5896d064">
 <link rel="stylesheet" href="../assets/chrome.css?v=e5c4c0c0">
 <link rel="stylesheet" href="../assets/case.css?v=eabe2640">
-<link rel="stylesheet" href="../assets/case-spira.css?v=6cbd070f">
+<link rel="stylesheet" href="../assets/case-spira.css?v=bfe0b2ab">
 <link rel="canonical" href="https://www.dsgndm.com/es/case-spira.html">
 <link rel="alternate" hreflang="en" href="https://www.dsgndm.com/case-spira.html">
 <link rel="alternate" hreflang="es" href="https://www.dsgndm.com/es/case-spira.html">
@@ -59,12 +59,12 @@
     <div class="sp-stage">
       <div class="sp-win" id="sphero">
         <div class="sp-tb"><i></i><i></i><i></i><span>spiradm.vercel.app</span><a href="/proto/spira/" target="_blank" rel="noopener">Abrir en una pestaña nueva <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-        <video autoplay muted loop playsinline preload="auto" poster="../assets/video/spira/spira-walkthrough.jpg" aria-label="Recorrido completo en Residencial Alba, de la portada a la solicitud."><source src="../assets/video/spira/spira-walkthrough.mp4" type="video/mp4"></video>
+        <div class="sp-slides" role="img" aria-label="Residencial Alba, de la portada a la solicitud."><img class="on" src="../assets/img/cases/spira/hero1-1800.webp" srcset="../assets/img/cases/spira/hero1-1200.webp 1200w, ../assets/img/cases/spira/hero1-1800.webp 1800w, ../assets/img/cases/spira/hero1-2560.webp 2560w" sizes="(max-width:900px) 92vw, 52vw" width="2560" height="1600" alt="" decoding="async"><img class="" src="../assets/img/cases/spira/hero2-1800.webp" srcset="../assets/img/cases/spira/hero2-1200.webp 1200w, ../assets/img/cases/spira/hero2-1800.webp 1800w, ../assets/img/cases/spira/hero2-2560.webp 2560w" sizes="(max-width:900px) 92vw, 52vw" width="2560" height="1600" alt="" loading="lazy" decoding="async"><img class="" src="../assets/img/cases/spira/hero3-1800.webp" srcset="../assets/img/cases/spira/hero3-1200.webp 1200w, ../assets/img/cases/spira/hero3-1800.webp 1800w, ../assets/img/cases/spira/hero3-2560.webp 2560w" sizes="(max-width:900px) 92vw, 52vw" width="2560" height="1600" alt="" loading="lazy" decoding="async"><img class="" src="../assets/img/cases/spira/hero4-1800.webp" srcset="../assets/img/cases/spira/hero4-1200.webp 1200w, ../assets/img/cases/spira/hero4-1800.webp 1800w, ../assets/img/cases/spira/hero4-2560.webp 2560w" sizes="(max-width:900px) 92vw, 52vw" width="2560" height="1600" alt="" loading="lazy" decoding="async"><img class="" src="../assets/img/cases/spira/hero5-1800.webp" srcset="../assets/img/cases/spira/hero5-1200.webp 1200w, ../assets/img/cases/spira/hero5-1800.webp 1800w, ../assets/img/cases/spira/hero5-2560.webp 2560w" sizes="(max-width:900px) 92vw, 52vw" width="2560" height="1600" alt="" loading="lazy" decoding="async"></div>
       </div>
       <div class="sp-chip c1" aria-hidden="true"><span class="i"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Vivienda P-05</b>Chalet individual · 585.000 €</span></div>
       <div class="sp-chip c2" aria-hidden="true"><span class="i g"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Disponible</b>Precio siempre a la vista</span></div>
       <div class="sp-chip c3" aria-hidden="true"><span class="i"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5M5 10h9M5 14h9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span><b>594.800 €</b>Con tus acabados</span></div>
-      <p class="sp-hint"><i></i>Recorrido completo en Residencial Alba, de la portada a la solicitud.</p>
+      <p class="sp-hint"><i></i><span id="sphint" data-steps="Portada de la promoción|Elige tu casa|Tu casa|Acabados|Solicitud">Portada de la promoción</span></p>
     </div>
   </header>
 
@@ -223,15 +223,18 @@
 <script id="spjs">
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hv=document.querySelector('#sphero video');
-  if(hv){if(reduce){hv.removeAttribute('autoplay');hv.pause();hv.controls=true}else{var p=hv.play();if(p&&p.catch)p.catch(function(){})}}
+  var sl=[].slice.call(document.querySelectorAll('.sp-slides img')),hint=document.getElementById('sphint'),st=hint?hint.dataset.steps.split('|'):[],k=0,tm=null;
+  function go(n){sl[k].classList.remove('on');k=n%sl.length;sl[k].classList.add('on');if(hint)hint.textContent=st[k]||''}
+  function run(){if(reduce||tm)return;tm=setInterval(function(){go(k+1)},3800)}
+  function stop(){clearInterval(tm);tm=null}
+  var hw=document.getElementById('sphero');
+  if(hw&&'IntersectionObserver' in window&&sl.length){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?run():stop()})},{threshold:.2}).observe(hw)}
   var vids=[].slice.call(document.querySelectorAll('video[data-src]'));
   function load(v){if(!v.src){v.src=v.dataset.src;v.load()}}
   if('IntersectionObserver' in window){
     var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);near.unobserve(e.target)}})},{rootMargin:'500px'});
     var see=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(reduce)return;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.3});
     vids.forEach(function(v){if(reduce)v.controls=true;near.observe(v);see.observe(v)});
-    if(hv&&!reduce){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()})},{threshold:.15}).observe(hv)}
   }else vids.forEach(function(v){load(v);v.controls=true});
   var dk=document.querySelector('.sp-dock'),hero=document.querySelector('.sp-hero'),close=document.getElementById('try');
   if(dk){var tick=function(){var vh=innerHeight;function inv(n){if(!n)return false;var r=n.getBoundingClientRect();return r.top<vh*.85&&r.bottom>vh*.15}dk.classList.toggle('show',!(inv(hero)||inv(close)))};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick()}
