@@ -1,0 +1,25 @@
+{
+  "_nota": "Promotoras y sus promociones. Es el índice global: la web de Spira enseña todas en «Promociones» y cada promotora tiene su página (configurador.html?promotora=<id>). colorDestacado es el único color de marca en sus webs (el resto, neutros); una promoción puede cambiarlo con su propio colorDestacado. Promotoras y webs inventadas [S].",
+  "promotoras": [
+    {
+      "id": "brezo",
+      "nombre": "Brezo Promociones",
+      "logo": "assets/promotoras/brezo.svg",
+      "web": "https://brezopromociones.example",
+      "webNombre": "brezopromociones.es",
+      "colorDestacado": "#6A3FA0",
+      "descripcion": "Promotora de Cantabria. Urbanizaciones de chalets y edificios de pisos en Santander y su entorno.",
+      "promociones": ["alba", "brisa"]
+    },
+    {
+      "id": "arenal",
+      "nombre": "Arenal Residencial",
+      "logo": "assets/promotoras/arenal.svg",
+      "web": "https://arenalresidencial.example",
+      "webNombre": "arenalresidencial.es",
+      "colorDestacado": "#B5532A",
+      "descripcion": "Promotora de la costa occidental de Cantabria. Residenciales con zonas comunes junto al mar.",
+      "promociones": ["riaverde"]
+    }
+  ]
+}

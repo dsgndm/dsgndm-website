@@ -1,0 +1,25 @@
+id;planta;puerta;tipologia;dormitorios;banos;m2_construidos;m2_utiles;m2_terraza;orientacion;precio;estado
+BA;PB;A;BA;2;2;94.35;69.27;;Sureste;250000;disponible
+BB;PB;B;B;2;1;86.69;65.39;;Sur;230000;disponible
+BC;PB;C;C;2;2;95.67;70.31;;Suroeste;254000;disponible
+BD;PB;D;D;2;2;90.96;66.65;;Noroeste;241000;vendida
+1A;P1;A;A;3;2;109.74;82.65;;Sureste;296000;vendida
+1B;P1;B;B;2;1;89.21;66.15;;Sur;240000;disponible
+1C;P1;C;C;2;2;97.53;72.89;;Suroeste;263000;disponible
+1D;P1;D;D;2;2;90.73;65.95;;Noroeste;245000;disponible
+2A;P2;A;A;3;2;111.9;85.98;;Sureste;307000;reservada
+2B;P2;B;B;2;1;89.21;66.15;;Sur;244000;disponible
+2C;P2;C;C;2;2;97.44;72.72;;Suroeste;267000;vendida
+2D;P2;D;D;2;2;90.64;65.95;;Noroeste;248000;disponible
+3A;P3;A;A;3;2;111.9;85.98;;Sureste;312000;disponible
+3B;P3;B;B;2;1;89.21;66.15;;Sur;248000;vendida
+3C;P3;C;C;2;2;97.44;72.72;;Suroeste;271000;disponible
+3D;P3;D;D;2;2;90.64;65.95;;Noroeste;252000;disponible
+4A;P4;A;A;3;2;111.69;85.98;;Sureste;316000;vendida
+4B;P4;B;B;2;1;69.9;51.7;;Sur;198000;disponible
+4C;P4;C;C;2;2;117.25;87.98;;Suroeste;332000;disponible
+4D;P4;D;D;2;2;90.64;65.95;;Noroeste;257000;disponible
+5A;P5;A;AT5A;2;1;77.0;54.52;98.6;Sur y este;310000;disponible
+5B;P5;B;AT5B;2;2;95.28;68.15;113.5;Sur y oeste;376000;reservada
+6A;P6;A;AT6A;2;2;82.29;59.56;;Sur y este;240000;disponible
+6B;P6;B;AT6B;3;3;150.05;125.71;;Sur y oeste;438000;disponible

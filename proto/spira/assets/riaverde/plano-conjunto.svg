@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" font-family="Outfit, system-ui, sans-serif">
+<rect width="100%" height="100%" fill="#E3EADF"/>
+<path d="M0 0 H2400 V150 C1900 210 1500 120 1200 170 C850 225 400 140 0 190 Z" fill="#BFD9E6"/>
+<path d="M0 190 C400 140 850 225 1200 170 C1500 120 1900 210 2400 150 V200 C1900 255 1500 170 1200 220 C850 270 400 190 0 240 Z" fill="#EFE6D2"/>
+<rect x="0" y="1220" width="2400" height="130" fill="#D6DAE1"/><text x="1200" y="1300" text-anchor="middle" font-size="34" fill="#5A6580">Calle de la Ría</text>
+<rect x="240" y="580" width="1920" height="300" rx="40" fill="#CFE0C9"/>
+<rect x="1000" y="640" width="400" height="170" rx="85" fill="#9CCBE0" stroke="#fff" stroke-width="10"/><text x="1200" y="738" text-anchor="middle" font-size="30" fill="#2F5D72">Piscina</text>
+<rect x="420" y="640" width="300" height="180" rx="20" fill="#F3E3C3"/><text x="570" y="740" text-anchor="middle" font-size="28" fill="#7A5418">Zona infantil</text>
+<rect x="1680" y="640" width="300" height="180" rx="20" fill="#DCE5DF" stroke="#fff" stroke-width="6"/><text x="1830" y="740" text-anchor="middle" font-size="28" fill="#256B4A">Huerto y jardín</text>
+<rect x="300" y="300" width="760" height="230" rx="6" fill="#FFFFFF" stroke="#C3CAD6" stroke-width="4"/>
+<line x1="680.0" y1="300" x2="680.0" y2="530" stroke="#C3CAD6" stroke-width="4" stroke-dasharray="14 10"/>
+<text x="324" y="352" font-size="38" font-weight="600" fill="#11152A">Bloque A</text>
+<rect x="1340" y="300" width="760" height="230" rx="6" fill="#FFFFFF" stroke="#C3CAD6" stroke-width="4"/>
+<line x1="1720.0" y1="300" x2="1720.0" y2="530" stroke="#C3CAD6" stroke-width="4" stroke-dasharray="14 10"/>
+<text x="1364" y="352" font-size="38" font-weight="600" fill="#11152A">Bloque B</text>
+<rect x="640" y="930" width="1120" height="230" rx="6" fill="#FFFFFF" stroke="#C3CAD6" stroke-width="4"/>
+<line x1="1200.0" y1="930" x2="1200.0" y2="1160" stroke="#C3CAD6" stroke-width="4" stroke-dasharray="14 10"/>
+<text x="664" y="982" font-size="38" font-weight="600" fill="#11152A">Bloque C</text>
+<text x="1200" y="110" text-anchor="middle" font-size="34" fill="#2F5D72">Ría de San Martín</text></svg>

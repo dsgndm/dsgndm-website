@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1500" font-family="Outfit, Helvetica, Arial, sans-serif" fill="none" stroke="#1A1D24" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#FFFFFF" stroke="none"/>
+<path d="M0 160 C420 110 860 195 1200 140 C1540 90 1920 180 2400 120" stroke-width="5"/>
+<path d="M60 130 C420 80 860 165 1200 110 C1540 60 1920 150 2340 90" stroke-width="1.6" opacity=".45"/>
+<path d="M150 100 C420 50 860 135 1200 80 C1540 30 1920 120 2250 60" stroke-width="1.6" opacity=".45"/>
+<path d="M240 70 C420 20 860 105 1200 50 C1540 0 1920 90 2160 30" stroke-width="1.6" opacity=".45"/>
+<text x="1200" y="52" font-size="40" text-anchor="middle" font-weight="400" fill="#1A1D24" stroke="#FFFFFF" stroke-width="12" paint-order="stroke" font-style="italic">Ría de San Martín</text>
+<path d="M0 212 C420 162 860 247 1200 192 C1540 142 1920 232 2400 172" stroke-width="2.4"/>
+<text x="330" y="200" font-size="28" text-anchor="start" font-weight="400" fill="#1A1D24" stroke="#FFFFFF" stroke-width="8" paint-order="stroke">Paseo de la ría</text>
+<line x1="0" y1="1350" x2="2400" y2="1350" stroke-width="3.4"/><line x1="0" y1="1370" x2="2400" y2="1370" stroke-width="1.6"/><line x1="0" y1="1470" x2="2400" y2="1470" stroke-width="1.6"/>
+<text x="1200" y="1434" font-size="36" text-anchor="middle" font-weight="400" fill="#1A1D24" stroke="#FFFFFF" stroke-width="11" paint-order="stroke">Calle de la Ría</text>
+<rect x="160" y="250" width="2080" height="1070" stroke-width="6"/>
+<path d="M480 1320 v30 M560 1320 v30" stroke-width="4"/>
+<path d="M498 1320 V938 M542 1320 V982" stroke-width="1.4"/>
+<text x="520" y="1296" font-size="24" text-anchor="middle" font-weight="400" fill="#1A1D24" stroke="#FFFFFF" stroke-width="7" paint-order="stroke">Acceso</text>
+<rect x="250" y="330" width="420" height="184.8" fill="#FFFFFF" stroke-width="6"/>
+<rect x="271" y="351" width="378" height="142.8" stroke-width="1.2"/>
+<rect x="405.4" y="330" width="67.2" height="126" stroke-width="2"/>
+<path d="M405.4 330 L472.6 456 M472.6 330 L405.4 456" stroke-width="1"/>
+<rect x="250" y="514.8" width="155.4" height="92.4" stroke-width="1.2"/>
+<rect x="472.6" y="514.8" width="197.4" height="92.4" stroke-width="1.2"/>
+<line x1="670" y1="330" x2="670" y2="514.8" stroke-width="3"/>
+<rect x="670" y="330" width="420" height="184.8" fill="#FFFFFF" stroke-width="6"/>
+<rect x="691" y="351" width="378" height="142.8" stroke-width="1.2"/>
+<rect x="825.4" y="330" width="67.2" height="126" stroke-width="2"/>
+<path d="M825.4 330 L892.6 456 M892.6 330 L825.4 456" stroke-width="1"/>
+<rect x="670" y="514.8" width="155.4" height="92.4" stroke-width="1.2"/>
+<rect x="892.6" y="514.8" width="197.4" height="92.4" stroke-width="1.2"/>
+<text x="670" y="308" font-size="32" text-anchor="middle" font-weight="600" fill="#1A1D24" stroke="#FFFFFF" stroke-width="10" paint-order="stroke">Bloque A</text>
+<rect x="1310" y="330" width="420" height="184.8" fill="#FFFFFF" stroke-width="6"/>
+<rect x="1331" y="351" width="378" height="142.8" stroke-width="1.2"/>
+<rect x="1465.4" y="330" width="67.2" height="126" stroke-width="2"/>
+<path d="M1465.4 330 L1532.6 456 M1532.6 330 L1465.4 456" stroke-width="1"/>
+<rect x="1310" y="514.8" width="155.4" height="92.4" stroke-width="1.2"/>
+<rect x="1532.6" y="514.8" width="197.4" height="92.4" stroke-width="1.2"/>
+<line x1="1730" y1="330" x2="1730" y2="514.8" stroke-width="3"/>
+<rect x="1730" y="330" width="420" height="184.8" fill="#FFFFFF" stroke-width="6"/>
+<rect x="1751" y="351" width="378" height="142.8" stroke-width="1.2"/>
+<rect x="1885.4" y="330" width="67.2" height="126" stroke-width="2"/>
+<path d="M1885.4 330 L1952.6 456 M1952.6 330 L1885.4 456" stroke-width="1"/>
+<rect x="1730" y="514.8" width="155.4" height="92.4" stroke-width="1.2"/>
+<rect x="1952.6" y="514.8" width="197.4" height="92.4" stroke-width="1.2"/>
+<text x="1730" y="308" font-size="32" text-anchor="middle" font-weight="600" fill="#1A1D24" stroke="#FFFFFF" stroke-width="10" paint-order="stroke">Bloque B</text>
+<rect x="780" y="1065.2" width="420" height="184.8" fill="#FFFFFF" stroke-width="6"/>
+<rect x="801" y="1086.2" width="378" height="142.8" stroke-width="1.2"/>
+<rect x="935.4" y="1124" width="67.2" height="126" stroke-width="2"/>
+<path d="M935.4 1124 L1002.6 1250 M1002.6 1124 L935.4 1250" stroke-width="1"/>
+<rect x="780" y="972.8" width="155.4" height="92.4" stroke-width="1.2"/>
+<rect x="1002.6" y="972.8" width="197.4" height="92.4" stroke-width="1.2"/>
+<line x1="1200" y1="1065.2" x2="1200" y2="1250" stroke-width="3"/>
+<rect x="1200" y="1065.2" width="420" height="184.8" fill="#FFFFFF" stroke-width="6"/>
+<rect x="1221" y="1086.2" width="378" height="142.8" stroke-width="1.2"/>
+<rect x="1355.4" y="1124" width="67.2" height="126" stroke-width="2"/>
+<path d="M1355.4 1124 L1422.6 1250 M1422.6 1124 L1355.4 1250" stroke-width="1"/>
+<rect x="1200" y="972.8" width="155.4" height="92.4" stroke-width="1.2"/>
+<rect x="1422.6" y="972.8" width="197.4" height="92.4" stroke-width="1.2"/>
+<text x="1200" y="1294" font-size="32" text-anchor="middle" font-weight="600" fill="#1A1D24" stroke="#FFFFFF" stroke-width="10" paint-order="stroke">Bloque C</text>
+<path d="M498 1057.1999999999998 V677.1999999999999 H1980 M542 1101.1999999999998 V721.1999999999999 H1980" stroke-width="1.4"/>
+<path d="M780.0 902.8000000000001 H1620.0 M780.0 858.8000000000001 H1620.0" stroke-width="1.4"/>
+<ellipse cx="1200" cy="790" rx="250" ry="66" stroke-width="4"/><ellipse cx="1200" cy="790" rx="234" ry="54" stroke-width="1.4"/>
+<ellipse cx="1200" cy="790" rx="310" ry="82" stroke-width="1.2"/>
+<text x="1200" y="800" font-size="30" text-anchor="middle" font-weight="400" fill="#1A1D24" stroke="#FFFFFF" stroke-width="9" paint-order="stroke">Piscina</text>
+<rect x="1640" y="738" width="300" height="104" stroke-width="2.2"/>
+<line x1="1656" y1="754" x2="1924" y2="754" stroke-width="1.2" opacity=".55"/>
+<line x1="1656" y1="778" x2="1924" y2="778" stroke-width="1.2" opacity=".55"/>
+<line x1="1656" y1="802" x2="1924" y2="802" stroke-width="1.2" opacity=".55"/>
+<line x1="1656" y1="826" x2="1924" y2="826" stroke-width="1.2" opacity=".55"/>
+<text x="1790" y="876" font-size="26" text-anchor="middle" font-weight="400" fill="#1A1D24" stroke="#FFFFFF" stroke-width="8" paint-order="stroke">Huerto</text>
+<rect x="620" y="738" width="300" height="104" stroke-width="2.2"/>
+<circle cx="680" cy="790" r="22" stroke-width="1.4"/>
+<circle cx="770" cy="790" r="22" stroke-width="1.4"/>
+<circle cx="860" cy="790" r="22" stroke-width="1.4"/>
+<text x="770" y="876" font-size="26" text-anchor="middle" font-weight="400" fill="#1A1D24" stroke="#FFFFFF" stroke-width="8" paint-order="stroke">Zona infantil</text>
+<circle cx="205" cy="470" r="34" stroke-width="1.8"/><path d="M195 470h20M205 460v20" stroke-width="1.2"/>
+<circle cx="205" cy="800" r="34" stroke-width="1.8"/><path d="M195 800h20M205 790v20" stroke-width="1.2"/>
+<circle cx="2195" cy="470" r="34" stroke-width="1.8"/><path d="M2185 470h20M2195 460v20" stroke-width="1.2"/>
+<circle cx="2195" cy="800" r="34" stroke-width="1.8"/><path d="M2185 800h20M2195 790v20" stroke-width="1.2"/>
+<circle cx="1200" cy="450" r="34" stroke-width="1.8"/><path d="M1190 450h20M1200 440v20" stroke-width="1.2"/>
+<circle cx="330" cy="1260" r="34" stroke-width="1.8"/><path d="M320 1260h20M330 1250v20" stroke-width="1.2"/>
+<circle cx="650" cy="1260" r="34" stroke-width="1.8"/><path d="M640 1260h20M650 1250v20" stroke-width="1.2"/>
+<circle cx="1780" cy="1170" r="34" stroke-width="1.8"/><path d="M1770 1170h20M1780 1160v20" stroke-width="1.2"/>
+<g transform="translate(2190,1170)"><circle r="30" stroke-width="2"/><path d="M0 -26 L10 12 L0 5 L-10 12 Z" fill="#1A1D24" stroke="none"/><text y="-40" text-anchor="middle" font-size="30" fill="#1A1D24" stroke="none" font-weight="500">N</text></g>
+<g transform="translate(1720,1270)"><rect x="0" y="0" width="420" height="8" stroke-width="1.6"/><rect x="0" y="0" width="105" height="8" fill="#1A1D24"/><rect x="210" y="0" width="105" height="8" fill="#1A1D24"/><text x="0" y="-12" font-size="24" fill="#1A1D24" stroke="none">0</text><text x="210" y="-12" font-size="24" text-anchor="middle" fill="#1A1D24" stroke="none">10</text><text x="420" y="-12" font-size="24" text-anchor="middle" fill="#1A1D24" stroke="none">20 m</text></g>
+</svg>

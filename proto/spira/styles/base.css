@@ -1,0 +1,62 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--font-sans); font-size: var(--text-m); line-height: var(--leading-body);
+  color: var(--color-text); background: var(--color-bg);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+}
+::selection { background: var(--color-selection); color: var(--color-text); }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+h1, h2, h3, p, dl, dd, figure, ul, ol { margin: 0; }
+h1, h2, h3, .title-xl, .title-l, .title-m, .title-s { text-wrap: balance; }
+p, dd, li { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-s); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.app { min-height: 100dvh; display: flex; flex-direction: column; }
+.main { flex: 1; width: 100%; max-width: var(--content-max); margin: 0 auto; padding: 0 var(--space-6) var(--space-8); }
+.main:focus { outline: none; }
+
+/* Type */
+.title-xl { font-family: var(--font-display); font-size: clamp(var(--text-xl), 5vw, var(--text-xxl)); line-height: 1.05; font-weight: var(--weight-display); letter-spacing: var(--tracking-tight); }
+.title-l { font-family: var(--font-display); font-size: clamp(var(--text-l), 3.2vw, var(--text-xl)); line-height: var(--leading-tight); font-weight: var(--weight-display); letter-spacing: var(--tracking-tight); }
+.title-m { font-family: var(--font-display); font-size: var(--text-l); line-height: var(--leading-tight); font-weight: var(--weight-display); letter-spacing: var(--tracking-snug); }
+.title-s { font-family: var(--font-display); font-size: var(--text-m); line-height: var(--leading-tight); font-weight: var(--weight-bold); }
+.lead { font-size: var(--text-l); line-height: var(--leading-snug); max-width: var(--measure-lead); }
+.eyebrow, .label { font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: var(--tracking-label); }
+.eyebrow { text-transform: uppercase; letter-spacing: var(--tracking-caps); font-weight: var(--weight-medium); }
+.text-muted { color: var(--color-text-muted); }
+.text-s { font-size: var(--text-s); }
+.mono { font-family: var(--font-mono); }
+.price, .num, .facts dd, .key-facts dd { font-variant-numeric: tabular-nums; }
+.price { font-variant-numeric: tabular-nums; font-weight: var(--weight-bold); white-space: nowrap; }
+.price--l { font-size: var(--text-l); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: var(--space-4); top: -100px; background: var(--color-bg); padding: var(--space-4); z-index: 100; }
+.skip-link:focus { top: var(--space-4); }
+.loading { padding: var(--space-8) 0; color: var(--color-text-muted); }
+
+/* Layout */
+.row { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
+.row--between { justify-content: space-between; }
+.stack { display: flex; flex-direction: column; gap: var(--space-5); }
+.section { padding-top: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+.section > p:not([class*="title"]) { max-width: var(--measure); }
+
+.layout-split { display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); gap: var(--space-7); align-items: start; }
+.layout-split--wide { grid-template-columns: minmax(0, 1fr) calc(var(--panel-w) + 34px); }
+.layout-split__main { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.layout-split__panel {
+  display: flex; flex-direction: column; gap: var(--space-6);
+  position: sticky; top: calc(var(--space-5)); max-height: calc(100dvh - var(--space-6)); overflow: auto;
+  padding: var(--space-1);
+}
+@media (max-width: 960px) {
+  .main { padding: 0 var(--space-5) var(--space-8); }
+  .layout-split, .layout-split--wide { grid-template-columns: 1fr; gap: var(--space-6); }
+  .layout-split__panel { position: static; max-height: none; overflow: visible; }
+}
+[hidden] { display: none !important; }

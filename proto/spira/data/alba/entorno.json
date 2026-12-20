@@ -1,0 +1,334 @@
+{
+  "generadoEn": "2026-12-14T11:26:05.856Z",
+  "origen": {
+    "lat": 43.452,
+    "lon": -3.933
+  },
+  "fuente": "© colaboradores de OpenStreetMap (ODbL) vía Geoapify. Tiempos: OSRM.",
+  "nota": "Tiempos calculados por rutas desde la promoción. Revisados por la promotora.",
+  "categorias": [
+    {
+      "id": "naturaleza",
+      "nombre": "Playa y naturaleza",
+      "items": [
+        {
+          "id": "osm/n705276160",
+          "nombre": "Monte Tolio",
+          "tipo": "Monte",
+          "icono": "montana",
+          "lat": 43.4473,
+          "lon": -3.941987,
+          "distanciaM": 894,
+          "minCoche": 16,
+          "distanciaRutaM": 2931,
+          "minPie": 15
+        },
+        {
+          "id": "osm/r16235587",
+          "nombre": "Parque Natural Dunas de Liencres y Costa Quebrada",
+          "tipo": "Espacio natural",
+          "icono": "verde",
+          "lat": 43.450845,
+          "lon": -3.947065,
+          "distanciaM": 1143,
+          "minCoche": 6,
+          "distanciaRutaM": 2883,
+          "minPie": 36,
+          "destacado": true
+        },
+        {
+          "id": "osm/n705194286",
+          "nombre": "Monte Picota",
+          "tipo": "Monte",
+          "icono": "montana",
+          "lat": 43.439894,
+          "lon": -3.9445,
+          "distanciaM": 1635,
+          "minCoche": 15,
+          "distanciaRutaM": 2989,
+          "minPie": 27
+        },
+        {
+          "id": "osm/w288877893",
+          "nombre": "Playa del Madero",
+          "tipo": "Playa",
+          "icono": "playa",
+          "lat": 43.463666,
+          "lon": -3.950021,
+          "distanciaM": 1889,
+          "minCoche": 15,
+          "distanciaRutaM": 3200,
+          "minPie": 51,
+          "destacado": true
+        }
+      ]
+    },
+    {
+      "id": "educacion",
+      "nombre": "Educación",
+      "items": [
+        {
+          "id": "osm/n6850658236",
+          "nombre": "Guardería Duendes",
+          "tipo": "Escuela infantil",
+          "icono": "colegio",
+          "lat": 43.459762,
+          "lon": -3.926691,
+          "distanciaM": 1002,
+          "minCoche": 2,
+          "distanciaRutaM": 1171,
+          "minPie": 24,
+          "destacado": false
+        },
+        {
+          "id": "osm/w299245223",
+          "nombre": "Centro de Educación Infantil y Primaria Las Dunas",
+          "tipo": "Colegio o instituto",
+          "icono": "colegio",
+          "lat": 43.463065,
+          "lon": -3.933877,
+          "distanciaM": 1232,
+          "minCoche": 3,
+          "distanciaRutaM": 1511,
+          "minPie": 28,
+          "destacado": true
+        },
+        {
+          "id": "osm/n5531561181",
+          "nombre": "Centro Profesional de Danza Alexmar",
+          "tipo": "Formación profesional",
+          "icono": "colegio",
+          "lat": 43.438871,
+          "lon": -3.904182,
+          "distanciaM": 2747,
+          "minCoche": 8,
+          "distanciaRutaM": 4713,
+          "minPie": 51
+        },
+        {
+          "id": "osm/n5531581718",
+          "nombre": "Guardería La Nube",
+          "tipo": "Escuela infantil",
+          "icono": "colegio",
+          "lat": 43.442507,
+          "lon": -3.901358,
+          "distanciaM": 2764,
+          "minCoche": 8,
+          "distanciaRutaM": 5106,
+          "minPie": 48,
+          "destacado": true
+        },
+        {
+          "id": "osm/w280076171",
+          "nombre": "Universidad Europea del Atlántico",
+          "tipo": "Universidad",
+          "icono": "colegio",
+          "lat": 43.451513,
+          "lon": -3.875753,
+          "distanciaM": 4621,
+          "minCoche": 13,
+          "distanciaRutaM": 8962,
+          "minPie": 87,
+          "destacado": true
+        }
+      ]
+    },
+    {
+      "id": "transporte",
+      "nombre": "Comunicaciones y transporte",
+      "items": [
+        {
+          "id": "osm/n3073688508",
+          "nombre": "Los Robles",
+          "tipo": "Parada de autobús",
+          "icono": "bus",
+          "lat": 43.445942,
+          "lon": -3.925512,
+          "distanciaM": 905,
+          "minCoche": 1,
+          "distanciaRutaM": 921,
+          "minPie": 21,
+          "destacado": false
+        },
+        {
+          "id": "osm/n3114566892",
+          "nombre": "Barrio Rodil",
+          "tipo": "Parada de autobús",
+          "icono": "bus",
+          "lat": 43.443762,
+          "lon": -3.929706,
+          "distanciaM": 954,
+          "minCoche": 2,
+          "distanciaRutaM": 1335,
+          "minPie": 26,
+          "destacado": false
+        },
+        {
+          "id": "osm/n4955025224",
+          "nombre": "Mompía-Mortera",
+          "tipo": "Estación de tren",
+          "icono": "tren",
+          "lat": 43.435222,
+          "lon": -3.918199,
+          "distanciaM": 2215,
+          "minCoche": 5,
+          "distanciaRutaM": 2394,
+          "minPie": 39,
+          "destacado": true
+        },
+        {
+          "id": "osm/n4969016461",
+          "nombre": "Boo de Piélagos",
+          "tipo": "Estación de tren",
+          "icono": "tren",
+          "lat": 43.431686,
+          "lon": -3.94632,
+          "distanciaM": 2502,
+          "minCoche": 6,
+          "distanciaRutaM": 4949,
+          "minPie": 53,
+          "destacado": true
+        },
+        {
+          "id": "osm/w167056577",
+          "nombre": "Aeropuerto de Santander-Seve Ballesteros",
+          "tipo": "Aeropuerto",
+          "icono": "avion",
+          "lat": 43.426929,
+          "lon": -3.824272,
+          "distanciaM": 9211,
+          "minCoche": 16,
+          "distanciaRutaM": 12723,
+          "minPie": 168
+        }
+      ]
+    },
+    {
+      "id": "compras",
+      "nombre": "Compras y servicios",
+      "items": [
+        {
+          "id": "osm/n1676805672",
+          "nombre": "Covirán",
+          "tipo": "Supermercado",
+          "icono": "super",
+          "lat": 43.459596,
+          "lon": -3.929113,
+          "distanciaM": 901,
+          "minCoche": 1,
+          "distanciaRutaM": 907,
+          "minPie": 20,
+          "destacado": true
+        },
+        {
+          "id": "osm/w532068012",
+          "nombre": "BM",
+          "tipo": "Supermercado",
+          "icono": "super",
+          "lat": 43.461079,
+          "lon": -3.929816,
+          "distanciaM": 1042,
+          "minCoche": 2,
+          "distanciaRutaM": 1326,
+          "minPie": 24,
+          "destacado": true
+        },
+        {
+          "id": "osm/n628949634",
+          "nombre": "Farmacia Cantón",
+          "tipo": "Farmacia",
+          "icono": "farmacia",
+          "lat": 43.461163,
+          "lon": -3.924472,
+          "distanciaM": 1230,
+          "minCoche": 2,
+          "distanciaRutaM": 1348,
+          "minPie": 26,
+          "destacado": true
+        },
+        {
+          "id": "osm/n14061074341",
+          "nombre": "Mercadillo de Bezana",
+          "tipo": "Mercado",
+          "icono": "super",
+          "lat": 43.439973,
+          "lon": -3.899583,
+          "distanciaM": 3011,
+          "minCoche": 8,
+          "distanciaRutaM": 5005,
+          "minPie": 55
+        },
+        {
+          "id": "osm/w677827012",
+          "nombre": "Johnson Control",
+          "tipo": "Centro comercial",
+          "icono": "centro",
+          "lat": 43.438388,
+          "lon": -3.893388,
+          "distanciaM": 3538,
+          "minCoche": 7,
+          "distanciaRutaM": 5102,
+          "minPie": 64
+        }
+      ]
+    },
+    {
+      "id": "salud",
+      "nombre": "Salud",
+      "items": [
+        {
+          "id": "osm/w299245224",
+          "nombre": "Consultorio médico de Liencres",
+          "tipo": "Centro de salud",
+          "icono": "hospital",
+          "lat": 43.460762,
+          "lon": -3.928419,
+          "distanciaM": 1042,
+          "minCoche": 2,
+          "distanciaRutaM": 1172,
+          "minPie": 22,
+          "destacado": true
+        },
+        {
+          "id": "osm/w813593415",
+          "nombre": "Hospital Santa Cruz de Liencres",
+          "tipo": "Hospital",
+          "icono": "hospital",
+          "lat": 43.463555,
+          "lon": -3.913794,
+          "distanciaM": 2013,
+          "minCoche": 4,
+          "distanciaRutaM": 2374,
+          "minPie": 40,
+          "destacado": true
+        },
+        {
+          "id": "osm/w65619394",
+          "nombre": "Hospital Mompía",
+          "tipo": "Hospital",
+          "icono": "hospital",
+          "lat": 43.43445,
+          "lon": -3.916676,
+          "distanciaM": 2355,
+          "minCoche": 5,
+          "distanciaRutaM": 2780,
+          "minPie": 43,
+          "destacado": true
+        },
+        {
+          "id": "osm/w505612688",
+          "nombre": "Centro de Consultas Médicas CCM",
+          "tipo": "Centro de salud",
+          "icono": "hospital",
+          "lat": 43.43498,
+          "lon": -3.915169,
+          "distanciaM": 2378,
+          "minCoche": 6,
+          "distanciaRutaM": 2932,
+          "minPie": 46,
+          "destacado": true
+        }
+      ]
+    }
+  ]
+}

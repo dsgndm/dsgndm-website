@@ -1,0 +1,811 @@
+{
+  "_nota": "Promoción ficticia de ejemplo para el caso de bloque. Superficies, planos y renders del dossier del proyecto real; precios, estados y anejos inventados [S].",
+  "id": "brisa",
+  "webSpira": true,
+  "nombre": "Edificio Brisa",
+  "tipo": "bloque",
+  "lema": "Descubre hoy tu nueva casa",
+  "descripcion": "24 viviendas en pleno centro de Santander, a cinco minutos del Ayuntamiento: bajos con jardín, pisos de 2 y 3 dormitorios y áticos con vistas a la bahía.",
+  "descripcionLarga": [
+    "Edificio Brisa es un bloque exento en el centro de Santander, a cinco minutos a pie del Ayuntamiento. Une la tranquilidad de un entorno residencial con todos los servicios, comercios y la vida cultural del centro, y las playas y la bahía a un paso.",
+    "Tiene planta baja, cuatro plantas tipo y dos plantas de áticos retranqueados con terraza. Hay bajos con jardín, pisos de 2 y 3 dormitorios y un dúplex con bajocubierta. Dos sótanos con 31 plazas de garaje y 17 trasteros, que se venden aparte de la vivienda."
+  ],
+  "calidades": [
+    {
+      "titulo": "Estructura y fachada",
+      "texto": "Cimentación con losas y muros de hormigón armado. Fachada con aislamiento térmico exterior (SATE) sobre ladrillo acústico."
+    },
+    {
+      "titulo": "Cubiertas",
+      "texto": "Cubierta inclinada de chapa de aluminio-zinc y azoteas con aislamiento térmico e impermeabilización."
+    },
+    {
+      "titulo": "Carpintería y vidrios",
+      "texto": "Ventanas de PVC gris antracita con doble vidrio bajo emisivo y de seguridad en paños inferiores. Puertas interiores lacadas en blanco con herrajes de acero mate."
+    },
+    {
+      "titulo": "Interiores",
+      "texto": "Tabiquería de placa de yeso con aislamiento de lana mineral. Suelo vinílico imitación madera y baños alicatados hasta el techo con porcelánico."
+    },
+    {
+      "titulo": "Climatización y agua caliente",
+      "texto": "Suelo radiante con caldera mixta de gas individual y aerotermia de apoyo para el agua caliente."
+    },
+    {
+      "titulo": "Varios",
+      "texto": "Ascensor con acceso desde el garaje, videoportero, trasteros individuales e iluminación exterior decorativa."
+    },
+    {
+      "titulo": "Azotea",
+      "texto": "Azotea transitable de uso privado con gres antideslizante, toma de agua y punto de luz.",
+      "tipologias": [
+        "AT5A",
+        "AT5B",
+        "AT6A",
+        "AT6B"
+      ]
+    },
+    {
+      "titulo": "Jardín",
+      "texto": "Zona exterior privada ajardinada en planta baja, con toma de agua y punto de luz.",
+      "tipologias": [
+        "BA"
+      ]
+    },
+    {
+      "titulo": "Bajocubierta",
+      "texto": "Planta bajocubierta con estudio, dormitorio, baño y trastero, unida a la planta 6ª por escalera interior.",
+      "tipologias": [
+        "AT6B"
+      ]
+    }
+  ],
+  "datosClave": [
+    {
+      "etiqueta": "Viviendas",
+      "valor": "24"
+    },
+    {
+      "etiqueta": "Superficie construida",
+      "valor": "70 a 150 m²"
+    },
+    {
+      "etiqueta": "Dormitorios",
+      "valor": "2 y 3"
+    },
+    {
+      "etiqueta": "Áticos con terraza",
+      "valor": "4"
+    },
+    {
+      "etiqueta": "Garajes y trasteros",
+      "valor": "31 plazas y 17 trasteros"
+    },
+    {
+      "etiqueta": "Entrega prevista",
+      "valor": "2027"
+    }
+  ],
+  "ubicacion": "Santander, Cantabria",
+  "entregaPrevista": "2027",
+  "promotora": "Brezo Promociones",
+  "promotoraId": "brezo",
+  "moneda": "EUR",
+  "notaPrecio": "Precios sin IVA. Superficies aproximadas. Información orientativa, sin valor contractual.",
+  "contacto": {
+    "telefono": "+34 942 000 000",
+    "email": "ventas@ejemplo.com",
+    "endpointSolicitud": null,
+    "plazoRespuesta": "Un comercial te llamará en 24–48 h laborables."
+  },
+  "fuentes": {
+    "viviendas": "viviendas.csv",
+    "plantas": "plantas.json",
+    "anejos": "anejos.csv",
+    "refrescoDisponibilidadSeg": 60
+  },
+  "galeria": [
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/exterior/fachada-principal.webp",
+      "miniatura": "assets/brisa/exterior/fachada-principal-960.webp",
+      "titulo": "Fachada principal"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/exterior/fachada-jardin.webp",
+      "miniatura": "assets/brisa/exterior/fachada-jardin-960.webp",
+      "titulo": "Fachada al jardín al atardecer"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/exterior/detalle-fachada.webp",
+      "miniatura": "assets/brisa/exterior/detalle-fachada-960.webp",
+      "titulo": "Jardineras y celosías de la fachada"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/exterior/portal.webp",
+      "miniatura": "assets/brisa/exterior/portal-960.webp",
+      "titulo": "Portal"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/exterior/bajo-jardin.webp",
+      "miniatura": "assets/brisa/exterior/bajo-jardin-960.webp",
+      "titulo": "Bajo con jardín"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/exterior/terraza-atico.webp",
+      "miniatura": "assets/brisa/exterior/terraza-atico-960.webp",
+      "titulo": "Terraza de ático con vistas a la bahía"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/interior/salon.webp",
+      "miniatura": "assets/brisa/interior/salon-960.webp",
+      "titulo": "Salón abierto al balcón"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+      "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+      "titulo": "Cocina con isla"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/interior/dormitorio.webp",
+      "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+      "titulo": "Dormitorio principal"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+      "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+      "titulo": "Baño"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/brisa/exterior/entorno-santander-v2.webp",
+      "miniatura": "assets/brisa/exterior/entorno-santander-v2-960.webp",
+      "titulo": "Santander: la bahía y el barrio"
+    }
+  ],
+  "planosPlanta": {
+    "PB": "assets/brisa/plantas/PB.jpg",
+    "P1": "assets/brisa/plantas/P1.jpg",
+    "P2": "assets/brisa/plantas/P2.jpg",
+    "P3": "assets/brisa/plantas/P3.jpg",
+    "P4": "assets/brisa/plantas/P4.jpg",
+    "P5": "assets/brisa/plantas/P5.jpg",
+    "P6": "assets/brisa/plantas/P6.jpg",
+    "BC": "assets/brisa/plantas/BC.jpg"
+  },
+  "equipamientos": [
+    {
+      "icono": "parking",
+      "nombre": "Garajes y trasteros",
+      "detalle": "Dos sótanos; se venden aparte"
+    },
+    {
+      "icono": "seguridad",
+      "nombre": "Portal con videoportero",
+      "detalle": "Acceso controlado"
+    },
+    {
+      "icono": "verde",
+      "nombre": "Bajos con jardín y áticos con terraza",
+      "detalle": "Azoteas transitables en planta 5ª"
+    },
+    {
+      "icono": "bici",
+      "nombre": "Ascensor desde el garaje",
+      "detalle": "Accesible en todas las plantas"
+    }
+  ],
+  "zonas": [],
+  "tipologias": [
+    {
+      "id": "A",
+      "nombre": "Tipo A",
+      "categoria": "piso",
+      "dormitorios": 3,
+      "banos": 2,
+      "m2Construidos": 111.9,
+      "m2Utiles": 85.98,
+      "plantas": [
+        {
+          "id": "P1",
+          "nombre": "Planta",
+          "plano": "assets/brisa/viviendas/1A-P1.webp"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/brisa/exterior/fachada-principal-960.webp",
+      "galeria": [
+        {
+          "src": "assets/brisa/exterior/fachada-principal.webp",
+          "miniatura": "assets/brisa/exterior/fachada-principal-960.webp",
+          "titulo": "Fachada principal"
+        },
+        {
+          "src": "assets/brisa/interior/salon.webp",
+          "miniatura": "assets/brisa/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+          "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/brisa/interior/dormitorio.webp",
+          "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Tipo B",
+      "categoria": "piso",
+      "dormitorios": 2,
+      "banos": 1,
+      "m2Construidos": 89.21,
+      "m2Utiles": 66.15,
+      "plantas": [
+        {
+          "id": "P1",
+          "nombre": "Planta",
+          "plano": "assets/brisa/viviendas/1B-P1.webp"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/brisa/exterior/fachada-principal-960.webp",
+      "galeria": [
+        {
+          "src": "assets/brisa/exterior/fachada-principal.webp",
+          "miniatura": "assets/brisa/exterior/fachada-principal-960.webp",
+          "titulo": "Fachada principal"
+        },
+        {
+          "src": "assets/brisa/interior/salon.webp",
+          "miniatura": "assets/brisa/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+          "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/brisa/interior/dormitorio.webp",
+          "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Tipo C",
+      "categoria": "piso",
+      "dormitorios": 2,
+      "banos": 2,
+      "m2Construidos": 97.44,
+      "m2Utiles": 72.72,
+      "plantas": [
+        {
+          "id": "P1",
+          "nombre": "Planta",
+          "plano": "assets/brisa/viviendas/1C-P1.webp"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/brisa/exterior/fachada-principal-960.webp",
+      "galeria": [
+        {
+          "src": "assets/brisa/exterior/fachada-principal.webp",
+          "miniatura": "assets/brisa/exterior/fachada-principal-960.webp",
+          "titulo": "Fachada principal"
+        },
+        {
+          "src": "assets/brisa/interior/salon.webp",
+          "miniatura": "assets/brisa/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+          "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/brisa/interior/dormitorio.webp",
+          "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "nombre": "Tipo D",
+      "categoria": "piso",
+      "dormitorios": 2,
+      "banos": 2,
+      "m2Construidos": 90.64,
+      "m2Utiles": 65.95,
+      "plantas": [
+        {
+          "id": "P1",
+          "nombre": "Planta",
+          "plano": "assets/brisa/viviendas/1D-P1.webp"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/brisa/exterior/fachada-principal-960.webp",
+      "galeria": [
+        {
+          "src": "assets/brisa/exterior/fachada-principal.webp",
+          "miniatura": "assets/brisa/exterior/fachada-principal-960.webp",
+          "titulo": "Fachada principal"
+        },
+        {
+          "src": "assets/brisa/interior/salon.webp",
+          "miniatura": "assets/brisa/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+          "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/brisa/interior/dormitorio.webp",
+          "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "BA",
+      "nombre": "Bajo A con jardín",
+      "categoria": "bajo",
+      "dormitorios": 2,
+      "banos": 2,
+      "m2Construidos": 94.35,
+      "m2Utiles": 69.27,
+      "plantas": [
+        {
+          "id": "PB",
+          "nombre": "Planta",
+          "plano": "assets/brisa/viviendas/BA-PB.webp"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/brisa/exterior/bajo-jardin-960.webp",
+      "galeria": [
+        {
+          "src": "assets/brisa/exterior/bajo-jardin.webp",
+          "miniatura": "assets/brisa/exterior/bajo-jardin-960.webp",
+          "titulo": "Bajo con jardín"
+        },
+        {
+          "src": "assets/brisa/interior/salon.webp",
+          "miniatura": "assets/brisa/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+          "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/brisa/interior/dormitorio.webp",
+          "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "AT5A",
+      "nombre": "Ático 5A",
+      "categoria": "atico",
+      "dormitorios": 2,
+      "banos": 1,
+      "m2Construidos": 77.0,
+      "m2Utiles": 54.52,
+      "plantas": [
+        {
+          "id": "P5",
+          "nombre": "Planta",
+          "plano": "assets/brisa/viviendas/5A-P5.webp"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/brisa/exterior/terraza-atico-960.webp",
+      "galeria": [
+        {
+          "src": "assets/brisa/exterior/terraza-atico.webp",
+          "miniatura": "assets/brisa/exterior/terraza-atico-960.webp",
+          "titulo": "Terraza del ático"
+        },
+        {
+          "src": "assets/brisa/interior/salon.webp",
+          "miniatura": "assets/brisa/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+          "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/brisa/interior/dormitorio.webp",
+          "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "AT5B",
+      "nombre": "Ático 5B",
+      "categoria": "atico",
+      "dormitorios": 2,
+      "banos": 2,
+      "m2Construidos": 95.28,
+      "m2Utiles": 68.15,
+      "plantas": [
+        {
+          "id": "P5",
+          "nombre": "Planta",
+          "plano": "assets/brisa/viviendas/5B-P5.webp"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/brisa/exterior/terraza-atico-960.webp",
+      "galeria": [
+        {
+          "src": "assets/brisa/exterior/terraza-atico.webp",
+          "miniatura": "assets/brisa/exterior/terraza-atico-960.webp",
+          "titulo": "Terraza del ático"
+        },
+        {
+          "src": "assets/brisa/interior/salon.webp",
+          "miniatura": "assets/brisa/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+          "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/brisa/interior/dormitorio.webp",
+          "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "AT6A",
+      "nombre": "Ático 6A",
+      "categoria": "atico",
+      "dormitorios": 2,
+      "banos": 2,
+      "m2Construidos": 82.29,
+      "m2Utiles": 59.56,
+      "plantas": [
+        {
+          "id": "P6",
+          "nombre": "Planta",
+          "plano": "assets/brisa/viviendas/6A-P6.webp"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/brisa/exterior/terraza-atico-960.webp",
+      "galeria": [
+        {
+          "src": "assets/brisa/exterior/terraza-atico.webp",
+          "miniatura": "assets/brisa/exterior/terraza-atico-960.webp",
+          "titulo": "Terraza del ático"
+        },
+        {
+          "src": "assets/brisa/interior/salon.webp",
+          "miniatura": "assets/brisa/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+          "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/brisa/interior/dormitorio.webp",
+          "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "AT6B",
+      "nombre": "Dúplex 6B",
+      "categoria": "duplex",
+      "dormitorios": 3,
+      "banos": 3,
+      "m2Construidos": 150.05,
+      "m2Utiles": 125.71,
+      "plantas": [
+        {
+          "id": "P6",
+          "nombre": "Planta 6ª",
+          "plano": "assets/brisa/viviendas/6B-P6.webp"
+        },
+        {
+          "id": "BC",
+          "nombre": "Bajocubierta",
+          "plano": "assets/brisa/viviendas/6B-BC.webp"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/brisa/exterior/fachada-jardin-960.webp",
+      "galeria": [
+        {
+          "src": "assets/brisa/exterior/terraza-atico.webp",
+          "miniatura": "assets/brisa/exterior/terraza-atico-960.webp",
+          "titulo": "Terraza del dúplex"
+        },
+        {
+          "src": "assets/brisa/exterior/fachada-jardin.webp",
+          "miniatura": "assets/brisa/exterior/fachada-jardin-960.webp",
+          "titulo": "Fachada al jardín"
+        },
+        {
+          "src": "assets/brisa/interior/salon.webp",
+          "miniatura": "assets/brisa/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco.webp",
+          "miniatura": "assets/brisa/renders/cocina-laminado-roble-lacado-blanco-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/brisa/interior/dormitorio.webp",
+          "miniatura": "assets/brisa/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/brisa/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/brisa/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    }
+  ],
+  "estancias": [
+    {
+      "id": "suelo",
+      "nombre": "Suelo",
+      "opciones": [
+        {
+          "id": "laminado-roble",
+          "nombre": "Laminado roble claro",
+          "detalle": "Laminado AC5 en lamas de 20 cm",
+          "muestra": "#d9c3a0",
+          "base": true,
+          "sobrecoste": {},
+          "textura": "assets/brisa/muestras/suelo-laminado-roble.webp"
+        },
+        {
+          "id": "tarima-roble",
+          "nombre": "Tarima de roble natural",
+          "detalle": "Madera maciza aceitada, espiga húngara",
+          "muestra": "#b98a5a",
+          "sobrecoste": {
+            "A": 4800,
+            "B": 4800,
+            "C": 4800,
+            "D": 4800,
+            "BA": 4800,
+            "AT5A": 3800,
+            "AT5B": 4800,
+            "AT6A": 4800,
+            "AT6B": 6600
+          },
+          "textura": "assets/brisa/muestras/suelo-tarima-roble.webp"
+        },
+        {
+          "id": "porcelanico-piedra",
+          "nombre": "Porcelánico efecto piedra",
+          "detalle": "Gran formato 120 × 120 cm, gris cálido",
+          "muestra": "#a9a49b",
+          "sobrecoste": {
+            "A": 3500,
+            "B": 3500,
+            "C": 3500,
+            "D": 3500,
+            "BA": 3500,
+            "AT5A": 2800,
+            "AT5B": 3500,
+            "AT6A": 3500,
+            "AT6B": 4800
+          },
+          "textura": "assets/spira/muestras/suelo-porcelanico-piedra.webp"
+        }
+      ]
+    },
+    {
+      "id": "cocina",
+      "nombre": "Cocina",
+      "opciones": [
+        {
+          "id": "lacado-blanco",
+          "nombre": "Lacado blanco mate",
+          "detalle": "Frentes lacados, encimera compacta blanca",
+          "muestra": "#eeece8",
+          "base": true,
+          "sobrecoste": {},
+          "textura": "assets/brisa/muestras/cocina-lacado-blanco.webp"
+        },
+        {
+          "id": "roble-cuarzo",
+          "nombre": "Roble y cuarzo",
+          "detalle": "Frentes chapa de roble, encimera de cuarzo",
+          "muestra": "#a77b4f",
+          "sobrecoste": {
+            "A": 3800,
+            "B": 3800,
+            "C": 3800,
+            "D": 3800,
+            "BA": 3800,
+            "AT5A": 3000,
+            "AT5B": 3800,
+            "AT6A": 3800,
+            "AT6B": 5100
+          },
+          "textura": "assets/spira/muestras/cocina-roble-cuarzo.webp"
+        },
+        {
+          "id": "grafito-porcelanico",
+          "nombre": "Grafito y porcelánico",
+          "detalle": "Frentes grafito, encimera porcelánica efecto mármol",
+          "muestra": "#3d3f42",
+          "sobrecoste": {
+            "A": 5300,
+            "B": 5300,
+            "C": 5300,
+            "D": 5300,
+            "BA": 5300,
+            "AT5A": 4200,
+            "AT5B": 5300,
+            "AT6A": 5300,
+            "AT6B": 7200
+          },
+          "textura": "assets/spira/muestras/cocina-grafito-porcelanico.webp"
+        }
+      ]
+    },
+    {
+      "id": "bano",
+      "nombre": "Baño",
+      "opciones": [
+        {
+          "id": "blanco-roble",
+          "nombre": "Blanco y roble",
+          "detalle": "Porcelánico blanco, mueble suspendido de roble",
+          "muestra": "#f2f1ee",
+          "base": true,
+          "sobrecoste": {},
+          "textura": "assets/spira/muestras/bano-blanco-roble.webp"
+        },
+        {
+          "id": "marmol",
+          "nombre": "Efecto mármol",
+          "detalle": "Porcelánico efecto mármol, grifería negra",
+          "muestra": "#d8d4cf",
+          "sobrecoste": {
+            "A": 1500,
+            "B": 1500,
+            "C": 1500,
+            "D": 1500,
+            "BA": 1500,
+            "AT5A": 1200,
+            "AT5B": 1500,
+            "AT6A": 1500,
+            "AT6B": 2000
+          },
+          "textura": "assets/spira/muestras/bano-marmol.webp"
+        },
+        {
+          "id": "microcemento",
+          "nombre": "Microcemento",
+          "detalle": "Microcemento gris en paredes y suelo",
+          "muestra": "#9a9792",
+          "sobrecoste": {
+            "A": 2000,
+            "B": 2000,
+            "C": 2000,
+            "D": 2000,
+            "BA": 2000,
+            "AT5A": 1600,
+            "AT5B": 2000,
+            "AT6A": 2000,
+            "AT6B": 2800
+          },
+          "textura": "assets/spira/muestras/bano-microcemento.webp"
+        }
+      ]
+    }
+  ],
+  "vistasRender": {
+    "estandar": [
+      {
+        "id": "salon-cocina",
+        "nombre": "Cocina",
+        "estancias": [
+          "suelo",
+          "cocina"
+        ],
+        "imagen": "assets/brisa/renders/cocina-{suelo}-{cocina}.webp"
+      },
+      {
+        "id": "bano",
+        "nombre": "Baño principal",
+        "estancias": [
+          "bano"
+        ],
+        "imagen": "assets/brisa/renders/banos/bano-{bano}.webp"
+      }
+    ]
+  },
+  "supuestos": [
+    "Nombre cambiado. Textos, imágenes, planos y superficies salen del dossier comercial real.",
+    "[S] Precios, estados, garajes y trasteros (precio y estado) inventados.",
+    "[S] Contornos clicables aproximados (trazados sobre una versión previa del proyecto); terrazas de áticos aproximadas."
+  ],
+  "portada": {
+    "src": "assets/brisa/exterior/fachada-principal.webp",
+    "titulo": "Edificio Brisa, en una esquina de Santander"
+  },
+  "imagenesIlustrativas": "Imágenes ilustrativas generadas para esta demostración. No corresponden a un proyecto real."
+}

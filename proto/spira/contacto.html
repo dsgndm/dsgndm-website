@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto · Spira</title>
+  <meta name="description" content="Pide una reunión y te enseñamos cómo quedaría tu promoción en Spira.">
+  <meta property="og:title" content="Contacto · Spira">
+  <meta property="og:description" content="Pide una reunión y te enseñamos cómo quedaría tu promoción en Spira.">
+  <meta property="og:image" content="assets/spira/capturas/v2/acabados.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/spira/logo/icono-naranja.svg">
+  <script src="src/tema.js"></script>
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/sistema.css">
+  <link rel="stylesheet" href="styles/premium.css">
+  <link rel="stylesheet" href="styles/inicio.css">
+  <link rel="stylesheet" href="styles/sin-sombras.css">
+  <link rel="stylesheet" href="styles/ritmo.css">
+  <link rel="stylesheet" href="styles/movil.css">
+  <script type="module" src="src/inicio.js"></script>
+</head>
+<body class="l">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="l-header" id="cabecera">
+    <div class="l-wrap l-header__in">
+      <a class="l-brand" href="./" aria-label="Spira, inicio"><img class="l-brand__logo" src="assets/spira/logo/spira-negro.svg" alt="Spira" width="273" height="97"><img class="l-brand__logo l-brand__logo--blanco" src="assets/spira/logo/spira-blanco.svg" alt="" width="273" height="97" aria-hidden="true"></a>
+      <nav class="l-nav" id="menu" aria-label="Principal">
+        <a href="promociones.html">Promociones</a>
+        <a href="para-compradores.html">Para compradores</a>
+        <a href="para-promotoras.html">Para promotoras</a>
+        <a href="servicio.html">Servicio y precio</a>
+      </nav>
+      <div class="l-header__end">
+        <a class="l-cta-btn" href="contacto.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span>Pedir reunión</span>
+        </a>
+        <button class="l-menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="l-page-hero l-page-hero--contact" aria-labelledby="titulo">
+      <div class="l-wrap l-split l-split--top">
+        <div class="l-split__text">
+          <p class="l-eyebrow" data-aparece>Contacto</p>
+          <h1 class="l-display l-display--m" id="titulo" data-aparece>Enséñanos tu próxima promoción</h1>
+          <p class="l-lead" data-aparece>Mándanos los planos y te enseñamos cómo quedaría en Spira, en una reunión de 30 minutos.</p>
+          <ul class="l-checks l-checks--light" role="list">
+            <li data-aparece>Sin compromiso</li>
+            <li data-aparece>En persona en Cantabria o por videollamada</li>
+            <li data-aparece>Con un acceso de demostración al área privada</li>
+          </ul>
+          <figure class="l-photo l-photo--contacto is-ready" data-aparece>
+            <img src="assets/spira/personas/comercial.webp" alt="Una comercial enseña la promoción a un cliente en una tablet." loading="lazy" width="2048" height="1536">
+            <figcaption class="l-photo__tag">Imagen ilustrativa</figcaption>
+          </figure>
+        </div>
+        <form class="l-form" id="form-contacto" novalidate data-aparece>
+          <div class="l-form__grid">
+            <label class="field"><span class="label">Nombre</span><input class="input" name="nombre" autocomplete="name" required></label>
+            <label class="field"><span class="label">Empresa</span><input class="input" name="empresa" autocomplete="organization" required></label>
+            <label class="field"><span class="label">Correo electrónico</span><input class="input" name="email" type="email" autocomplete="email" required></label>
+            <label class="field"><span class="label">Teléfono</span><input class="input" name="telefono" type="tel" autocomplete="tel"></label>
+            <label class="field"><span class="label">Eres</span>
+              <select class="input" name="perfil"><option>Promotora</option><option>Comercializadora o inmobiliaria</option><option>Estudio de arquitectura</option><option>Otro</option></select>
+            </label>
+            <label class="field"><span class="label">Viviendas de la promoción</span>
+              <select class="input" name="viviendas"><option value="">Sin decidir</option><option>Hasta 20</option><option>De 21 a 60</option><option>Más de 60</option></select>
+            </label>
+            <label class="field l-form__full"><span class="label">Promoción <span class="text-muted">(nombre o municipio)</span></span><input class="input" name="promocion"></label>
+            <label class="field l-form__full"><span class="label">Mensaje <span class="text-muted">(opcional)</span></span><textarea class="input" name="mensaje" rows="3"></textarea></label>
+          </div>
+          <input class="l-trap" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="checkbox"><input type="checkbox" name="consentimiento" required> <span>Acepto que Archviz·dm use estos datos solo para responder a esta solicitud.</span></label>
+          <p class="field-error" id="contacto-error" role="alert" hidden></p>
+          <button class="btn btn--primary btn--l btn--next btn--block" type="submit">Pedir una reunión</button>
+          <p class="l-form__note">Te respondemos en un día laborable.</p>
+          <div class="l-form__ok" id="contacto-ok" hidden tabindex="-1">
+            <span class="l-form__okmark" aria-hidden="true"></span>
+            <p class="l-form__oktitle">Recibido. Gracias.</p>
+            <p>Te escribimos en un día laborable para buscar fecha.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="l-footer">
+    <div class="l-wrap">
+      <div class="l-footer__grid">
+        <div class="l-footer__about">
+          <a class="l-brand l-brand--inverse" href="./" aria-label="Spira, inicio"><img class="l-brand__logo" src="assets/spira/logo/spira-archvizdm-blanco.svg" alt="Spira by archvizdm" width="273" height="97"></a>
+          <p>Configurador de viviendas para obra nueva. Un servicio de Archviz·dm, infografía y configuradores para promotoras.</p>
+        </div>
+        <nav aria-label="Spira">
+          <p class="l-footer__title">Spira</p>
+          <a href="para-compradores.html">Para compradores</a>
+          <a href="para-promotoras.html">Para promotoras</a>
+          <a href="servicio.html">Servicio y precio</a>
+          <a href="sobre.html">Sobre Spira</a>
+          <a href="contacto.html">Contacto</a>
+        </nav>
+        <nav aria-label="Ejemplos">
+          <p class="l-footer__title">Promociones</p>
+          <a href="promociones.html">Todas las promociones</a>
+          <a href="configurador.html?promotora=brezo">Brezo Promociones</a>
+          <a href="configurador.html?promotora=arenal">Arenal Residencial</a>
+        </nav>
+        <nav aria-label="Promotoras">
+          <p class="l-footer__title">Promotoras</p>
+          <a href="https://archvizdm.com" rel="noopener">archvizdm.com</a>
+        </nav>
+      </div>
+      <p class="l-footer__legal">Los ejemplos usan promociones y datos ficticios.</p>
+    </div>
+  </footer>
+</body>
+</html>

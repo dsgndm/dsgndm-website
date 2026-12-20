@@ -1,0 +1,8 @@
+{
+  "_nota": "Índice de promociones de la promotora. La web pública sin ?p= enseña este listado; el área privada lo usa para elegir qué promoción gestionar. Para añadir una, crear data/<id>/ y poner aquí su id.",
+  "promotora": "Brezo Promociones",
+  "promociones": [
+    "alba",
+    "brisa"
+  ]
+}

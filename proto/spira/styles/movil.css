@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Repaso de la versión móvil (Diego, 16/12). Última hoja en todas las páginas.
+   1. Lo que en escritorio va montado sobre una foto, en móvil va debajo: la foto se ve entera.
+   2. Botones uno al lado del otro, más compactos, en vez de saltar de línea.
+   3. Textos e imágenes a la medida de la pantalla.
+   ========================================================================== */
+@media (max-width: 760px) {
+  .solo-escritorio { display: none; }
+
+  /* 1. Textos sobre fotos → debajo de la foto */
+  .l-gallery figcaption, .l-mosaic figcaption, .gal-tipo__main figcaption {
+    position: static; display: block; padding: 8px 0 0; background: none; font-size: 13px;
+  }
+  .l-cfg__tag {
+    position: static; display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0 0; background: none; font-size: 13px;
+  }
+  .l-photo__tag, .l-render__tag, .media-tag, .render__tag {
+    position: static !important; display: inline-block; margin-top: 6px; padding: 0; background: none !important; color: #5A6580 !important; font-size: 12px;
+  }
+  .l-photo:not(.is-ready) .l-photo__tag { display: none; }
+  .l-compara__tag { padding: 4px 8px; font-size: 12px; left: 8px; bottom: 8px; }
+  .l-compara__tag--b { left: auto; right: 8px; }
+  .l-hx__card { position: static !important; width: auto !important; margin: 12px 0 0; box-shadow: none; padding: 14px 16px; animation: none !important; }
+  .l-photo-lead .l-lead-card { margin: 12px 0 0; box-shadow: none; }
+
+  /* Tarjetas de promoción: el precio ya no tapa la foto */
+  .l-promo__price { margin: 0 !important; align-self: stretch; padding: 10px 16px; font-size: 1.5rem; box-shadow: none; }
+  .l-promo__price small { font-size: 14px; margin-bottom: 2px; }
+  .l-promo__stock { font-size: 12px; padding: 4px 8px; }
+
+  /* 2. Botones en una fila */
+  .l-actions { display: flex; flex-wrap: nowrap; gap: 8px; }
+  .l-actions > * { flex: 1 1 0; min-width: 0; justify-content: center; padding-inline: 12px; font-size: 15px; white-space: nowrap; }
+  .l-actions svg, .l-actions .btn--next::after, .cta-band .row .btn--next::after { display: none; }
+  .l .l-actions > .btn { font-size: 15px; padding-inline: 10px; height: 52px; min-height: 52px; }
+  .cta-band .row { display: flex; flex-wrap: nowrap; gap: 8px; width: 100%; }
+  .cta-band .row > .btn { flex: 1 1 0; min-width: 0; padding-inline: 12px; font-size: 15px; white-space: nowrap; }
+  .btn--l { min-height: 52px; font-size: 16px; }
+
+  /* 3. Tamaños */
+  .l-title { font-size: clamp(1.75rem, 7.6vw, 2.25rem); }
+  .l-display, .l-hx h1 { font-size: clamp(2.1rem, 9.5vw, 2.75rem); }
+  .title-xl { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .title-l { font-size: clamp(1.6rem, 7vw, 2rem); }
+  .l-figures dd { font-size: clamp(2.5rem, 13vw, 3.5rem); }
+  .gal-tipo__thumbs, .gal-tipo ul { overflow-x: auto; }
+}
+@media (max-width: 380px) {
+  .l-actions > *, .cta-band .row > .btn { font-size: 14px; padding-inline: 10px; }
+}
+
+/* Reglas posteriores en inicio.css pisaban los apilados móviles */
+@media (max-width: 760px) {
+  .l-hero-split { grid-template-columns: 1fr; gap: var(--space-6, 24px); }
+  .l-hero-split__img { height: auto; aspect-ratio: 4 / 3; margin-right: 0; }
+  .l-filtros { grid-template-columns: 1fr !important; gap: var(--space-5, 20px); }
+  .l-filtros > * { grid-column: 1 / -1 !important; }
+  .l-filtro--promotora select { width: 100%; min-width: 0; }
+}
+@media (max-width: 760px) {
+  .ficha-spira > *, .ficha-spira .layout-split__main > * { min-width: 0; max-width: 100%; }
+  .ficha-donde .emp, .ficha-donde .emp__svg { width: 100%; }
+  .ficha-donde .emp__svg { min-width: 0; }
+}
+@media (max-width: 760px) {
+  /* En el render la etiqueta vive dentro de la escena: pastilla discreta abajo */
+  .render__stage .render__tag {
+    position: absolute !important; left: 8px; right: auto !important; bottom: 8px; top: auto; width: auto !important; margin: 0; padding: 3px 8px;
+    background: rgb(255 255 255 / .85) !important; color: #3A4259 !important; font-size: 11px; z-index: 2;
+  }
+  /* Opciones de acabado: precio bajo el nombre para dar ancho al texto */
+  .option { display: grid !important; grid-template-columns: 52px 1fr; column-gap: 14px; row-gap: 2px; align-items: start; padding: 12px !important; text-align: left; }
+  .option .option__swatch { grid-row: 1 / span 2; width: 52px; height: 52px; }
+  .option .option__text { min-width: 0; }
+  .option .option__price { grid-column: 2; justify-self: start; font-size: 15px; margin: 4px 0 0; }
+  .option__detail { font-size: 13px; }
+  /* Resumen de precio: etiqueta a la izquierda, cifra sin partir */
+  .price-summary { padding: var(--space-5, 20px) !important; }
+  .price-summary div { align-items: baseline; }
+  .price-summary dd { white-space: nowrap; text-align: right; margin: 0; }
+  .price-summary__total dd { font-size: 28px; }
+}
+@media (max-width: 760px) {
+  .l-aerea__card-top { flex-wrap: wrap; gap: 6px 10px; }
+  .l-aerea__card-top strong { white-space: nowrap; }
+}
+@media (max-width: 420px) {
+  .l-aerea__card { grid-template-columns: 1fr !important; }
+  .l-aerea__card img { width: 100%; height: 150px; object-fit: cover; }
+}
+
+/* ---------- Menú lateral (≤ 860 px): cabecera con logo y botón de menú; lo demás en el panel ---------- */
+@media (max-width: 860px) {
+  .l .l-header .l-nav, .l .l-header .l-icon-link, .l .l-header .l-cta-btn { display: none !important; }
+  .l .l-menu-btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; font: 500 15px/1 inherit; font-family: inherit; color: var(--l-ink, #11152A); }
+  .l .l-menu-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .l .l-header__in { display: flex !important; justify-content: space-between; }
+}
+.l-lateral { position: fixed; inset: 0; z-index: 1000; font-family: var(--font-sans, 'Outfit', sans-serif); }
+.l-lateral[hidden] { display: none; }
+.l-lateral__fondo { position: absolute; inset: 0; background: rgb(14 17 32 / .45); opacity: 0; transition: opacity .377s ease; }
+.l-lateral__panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 88vw); background: #fff;
+  display: flex; flex-direction: column; padding: 16px 24px 28px; overflow-y: auto;
+  transform: translateX(100%); transition: transform .377s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: -24px 0 48px -24px rgb(14 17 32 / .35);
+}
+.l-lateral.is-open .l-lateral__fondo { opacity: 1; }
+.l-lateral.is-open .l-lateral__panel { transform: none; }
+.l-lateral__top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+.l-lateral__logo img { display: block; height: 34px; width: auto; }
+.l-lateral__cerrar { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: #11152A; cursor: pointer; margin-right: -10px; }
+.l-lateral__cerrar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.l-lateral__nav { display: flex; flex-direction: column; margin-top: 32px; }
+.l-lateral__nav a { display: block; padding: 16px 0; font-size: 24px; font-weight: 500; letter-spacing: -.01em; color: #11152A; text-decoration: none; box-shadow: inset 0 -1px 0 #E6EAF2; }
+.l-lateral__nav a[aria-current="page"] { color: #FF4B1F; }
+.l-lateral__pie { margin-top: auto; padding-top: 40px; display: flex; flex-direction: column; gap: 12px; }
+.l-lateral__cta { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 20px; background: #FF4B1F; color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; }
+.l-lateral__acceso { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; color: #11152A; font-weight: 500; text-decoration: none; box-shadow: inset 0 0 0 1px rgb(17 21 42 / .22); }
+.l-lateral__acceso svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.l-lateral__nota { margin: 12px 0 0; font-size: 13px; color: #5A6580; }
+.l-lateral__nota a { color: inherit; }
+.l-lateral a:focus-visible, .l-lateral button:focus-visible { outline: 2px solid #11152A; outline-offset: 2px; }
+html.l-lateral-abierto, html.l-lateral-abierto body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .l-lateral__panel, .l-lateral__fondo { transition: none; } }
+
+/* Galería deslizante en móvil: la siguiente imagen asoma claramente para invitar a deslizar */
+@media (max-width: 760px) {
+  .l-showcase__track { gap: 12px; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .l-showcase__item { flex-basis: 72vw !important; }
+  .l-showcase__foot { flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 24px; }
+  .l-showcase__bar { width: 100%; max-width: none; flex: none; }
+  .l-showcase__media { aspect-ratio: 4 / 3; }
+  .l-showcase__cap { flex-direction: column; gap: 2px; padding-top: 10px; }
+  .l-showcase__cap strong { font-size: 17px; }
+  .l-showcase__cap span { font-size: 13px; }
+}
+/* Enlaces del pie dentro del menú lateral, más pequeños */
+.l-lateral__mas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-top: 32px; }
+.l-lateral__mas:empty { display: none; }
+.l-lateral__grupo p { margin: 0 0 8px; font-size: 13px; color: #5A6580; }
+.l-lateral__grupo a { display: block; padding: 7px 0; font-size: 16px; color: #11152A; text-decoration: none; }
+.l-lateral__pie { padding-top: 32px; }

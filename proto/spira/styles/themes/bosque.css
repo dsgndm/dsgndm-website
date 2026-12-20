@@ -1,0 +1,40 @@
+/*
+ * PROPUESTA de dirección visual para Spira (B · Bosque y lima). Solo cambia tokens: los componentes no se tocan.
+ * Se activa con ?tema=bosque (o el selector de la demo). Es una propuesta para que Diego la corrija:
+ * paleta, tipografía y tratamiento de imagen. El logo no forma parte de ella.
+ * Fuentes: Google Fonts (licencia SIL OFL), servidas desde /assets/fonts para no llamar a Google.
+ */
+@font-face { font-family: 'League Spartan'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../../assets/fonts/league-spartan-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Urbanist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../../assets/fonts/urbanist-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root[data-theme="bosque"] {
+  /* Cercana y con energía: tinta verde bosque (el norte, el jardín) y lima para los detalles de marca. */
+  --prim-neutral-0: #ffffff;
+  --prim-neutral-50: #f4f6f1;
+  --prim-neutral-100: #e9ede4;
+  --prim-neutral-200: #d8ded1;
+  --prim-neutral-400: #98a291;
+  --prim-neutral-600: #56604f;
+  --prim-neutral-800: #1d2e24;
+  --prim-neutral-900: #0e2a1f;
+  --prim-accent-500: #0e2a1f;
+  --prim-accent-600: #061a12;
+  --prim-accent-050: #eef9c9;
+  --prim-lime-400: #c8f03c;
+  --color-highlight: var(--prim-lime-400);
+  --color-highlight-text: var(--prim-neutral-900);
+  --color-selection: var(--prim-lime-400);
+  --prim-font-sans: "Urbanist", system-ui, sans-serif;
+  --prim-font-display: "League Spartan", "Urbanist", system-ui, sans-serif;
+  --weight-medium: 600;
+  --weight-bold: 700;
+  --weight-display: 700;
+  --tracking-tight: -0.04em;
+  --tracking-snug: -0.02em;
+  /* Imagen: esquinas suaves (13 px) y botones redondeados; fotos con aire. */
+  --radius-s: 5px;
+  --radius-m: 8px;
+  --radius-l: 13px;
+  --radius-button: 8px;
+  --radius-media: 13px;
+}

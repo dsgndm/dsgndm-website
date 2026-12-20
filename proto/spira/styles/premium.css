@@ -1,0 +1,497 @@
+/* =============================================================================================
+   Spira · capa premium (15/12). Revisión global de la UI: papel cálido de fondo, objetos en
+   blanco sin bordes, escala tipográfica editorial, panel como tarjeta que acompaña, pie marino
+   y plano de urbanización con acabado de presentación. Se carga después de sistema.css.
+   ============================================================================================= */
+
+:root {
+  --color-page: #F6F5F1;                 /* papel cálido: el fondo de toda la web */
+  --color-surface: #FFFFFF;              /* objetos sobre el papel: tarjetas, campos, opciones */
+  --color-surface-strong: #EEECE6;       /* encima / pulsado */
+  --color-bg-subtle: #FFFFFF;
+  --color-paper-deep: #EFEDE7;           /* papel dentro de una tarjeta blanca */
+  --shadow-object: 0 1px 1px rgb(20 20 18 / .03), 0 2px 6px -1px rgb(20 20 18 / .06);
+  --shadow-panel: 0 1px 2px rgb(20 20 18 / .04), 0 21px 55px -21px rgb(20 20 18 / .22);
+  --radius-l: 10px;
+  --radius-media: 10px;
+}
+
+/* ---------- Papel y objetos ---------- */
+html, body { background: var(--color-page); }
+.header { background: color-mix(in srgb, var(--color-page) 84%, transparent); }
+.progress { background: color-mix(in srgb, var(--color-page) 90%, transparent); }
+.subnav { background: color-mix(in srgb, var(--color-page) 92%, transparent); border-bottom: 0; }
+.option, .input, .filter-bar, .hint, .line-items li, .key-facts, .highlight, .amenity, .poi, .card, .empty { box-shadow: var(--shadow-object); }
+.input { box-shadow: var(--shadow-object), inset 0 0 0 1px var(--color-surface-strong); }
+.line-items li { background: var(--color-surface); }
+
+/* ---------- Escala tipográfica editorial (Outfit 500, tracking cerrado) ---------- */
+:root { --weight-display: 500; }
+.title-xl { font-size: clamp(2.75rem, 5.6vw, 5.5625rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+.title-l { font-size: clamp(1.875rem, 3.2vw, 2.75rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.06; }
+.title-m { font-size: clamp(1.3125rem, 1.8vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; }
+.title-s { font-weight: 600; letter-spacing: -0.005em; }
+.lead { font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.4; letter-spacing: -0.01em; }
+.price--l, .price-summary__total dd { font-weight: 500; letter-spacing: -0.04em; }
+.price-summary__total dd { font-size: clamp(2rem, 2.6vw, 2.5rem); }
+.section { padding-top: var(--space-9); gap: var(--space-7); }
+.section > .row > .title-l, .section > .title-l { max-width: 18ch; }
+
+/* ---------- Cabecera y pie ---------- */
+.header { height: 64px; }
+:root { --header-h: 64px; }
+.header__logo { border-radius: 8px; }
+.header__name { font-weight: 600; letter-spacing: -0.01em; font-size: var(--text-m); }
+.footer { background: var(--color-action); color: color-mix(in srgb, #fff 72%, transparent); padding: var(--space-8) var(--space-6); margin-top: var(--space-9); }
+.footer a, .footer__links a { color: color-mix(in srgb, #fff 80%, transparent); }
+.footer a:hover, .footer__links a:hover { color: #fff; }
+.footer__powered, .footer__powered strong { color: #fff; }
+.footer__note { color: color-mix(in srgb, #fff 72%, transparent); }
+
+/* ---------- Barra de pasos: más fina, numeración editorial ---------- */
+.progress { padding-block: var(--space-5) var(--space-4); }
+.progress__step > a, .progress__step > span:first-child { font-size: var(--text-s); letter-spacing: .005em; }
+.progress__bar { height: 3px; background: var(--color-surface-strong); }
+.progress__num { width: 24px; height: 24px; font-size: 12px; font-weight: 600; background: var(--color-surface); box-shadow: var(--shadow-object); }
+.progress__hint { margin-bottom: var(--space-7); }
+
+/* ---------- Cabecera del paso ---------- */
+.step-head { margin-bottom: var(--space-7); }
+.step-head .title-l { font-size: clamp(2.125rem, 3.6vw, 3.4375rem); }
+.step-head--compact .title-l { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.step-head__main { gap: var(--space-3); }
+
+/* ---------- Panel lateral: una tarjeta blanca que acompaña ---------- */
+.layout-split { gap: var(--space-7); }
+.layout-split__panel {
+  --color-surface: var(--color-page);
+  --color-surface-strong: var(--color-paper-deep);
+  padding: var(--space-7) var(--space-6) var(--space-6); gap: var(--space-6);
+  background: #fff; border-radius: var(--radius-l); box-shadow: var(--shadow-panel);
+}
+.layout-split__panel .option, .layout-split__panel .input, .layout-split__panel .hint { box-shadow: none; }
+.layout-split__panel .input { box-shadow: inset 0 0 0 1px var(--color-paper-deep); }
+.layout-split__panel .input:focus { box-shadow: var(--ring-selected), 0 0 0 4px var(--color-action-subtle); background: #fff; }
+.layout-split__panel .option[aria-checked="true"] { background: #fff; box-shadow: var(--ring-selected), var(--shadow-raised); }
+.layout-split__panel .price-summary { background: var(--color-page); box-shadow: none; }
+.layout-split__panel .hint { background: transparent; padding: 0; }
+.layout-split__panel .card--detail { box-shadow: none; background: transparent; }
+.layout-split__panel .card--detail .card__body { padding: 0; }
+.layout-split--full > .layout-split__panel { display: none; }
+@media (max-width: 960px) { .layout-split__panel { padding: var(--space-6) var(--space-5); } }
+
+/* ---------- Imagen: protagonista, esquinas suaves, sin marcos ---------- */
+.render__stage, .ficha-foto img, .confirm__media img, .gallery__btn, .card__media, .hero__visual, .feature-video, .plan__figure { border-radius: var(--radius-media); overflow: hidden; }
+.plan__figure { background: #fff; box-shadow: var(--shadow-object); border: 0; }
+.media-tag, .render__tag { background: color-mix(in srgb, var(--prim-neutral-900) 40%, transparent); font-weight: 500; }
+
+/* ---------- Plano de urbanización con acabado de presentación ---------- */
+.masterplan { background: #E7EADF; border-radius: var(--radius-media); }
+.masterplan-wrap { border-radius: var(--radius-media); box-shadow: var(--shadow-object); }
+.mp-ground { fill: #E7EADF; }
+.mp-green { fill: #D6DFCB; }
+.mp-street { fill: #F3F1EC; }
+.mp-street-label { fill: #8E8B82; font-family: var(--font-sans); font-size: 12px; letter-spacing: .24em; }
+.mp-lot__shape { fill: #fff; stroke: #E7EADF; stroke-width: 4; stroke-linejoin: round; filter: drop-shadow(0 1px 1.5px rgb(20 20 18 / .10)); transition: fill var(--duration-fast) var(--ease), stroke var(--duration-fast) var(--ease), stroke-width var(--duration-fast) var(--ease); }
+.mp-lot__house { fill: #D8D3C8; stroke: none; }
+.mp-lot__pool { fill: #A9D4E4; }
+.mp-lot__id { font-family: var(--font-sans); font-size: 18px; font-weight: 600; fill: var(--color-text); letter-spacing: -0.02em; }
+.mp-lot__state { font-family: var(--font-sans); font-size: 10px; font-weight: 600; letter-spacing: .14em; }
+.mp-lot--available .mp-lot__shape { fill: #fff; stroke: #E7EADF; }
+.mp-lot--reserved .mp-lot__shape { fill: url(#trama-reservada); stroke: #E7EADF; }
+.mp-hatch-bg { fill: #FBF3E3; }
+.mp-hatch { stroke: color-mix(in srgb, var(--color-status-reserved) 28%, transparent); stroke-width: 2.5; }
+.mp-lot--reserved .mp-lot__state { fill: var(--color-status-reserved); }
+.mp-lot--sold .mp-lot__shape, .mp-lot--blocked .mp-lot__shape { fill: #DEDBD3; stroke: #E7EADF; filter: none; }
+.mp-lot--sold .mp-lot__house, .mp-lot--blocked .mp-lot__house { fill: #CBC7BD; }
+.mp-lot--sold .mp-lot__id { fill: #8E8B82; }
+.mp-lot--sold .mp-lot__state { fill: #8E8B82; }
+.mp-lot:hover .mp-lot__shape, .mp-lot:focus-visible .mp-lot__shape, .mp-lot--selected .mp-lot__shape { stroke: var(--color-action); stroke-width: 4; }
+.mp-lot--available:hover .mp-lot__shape, .mp-lot--available.mp-lot--selected .mp-lot__shape { fill: #F2FDF7; }
+.legend__swatch { border: 0; border-radius: 3px; width: 18px; height: 18px; box-shadow: var(--shadow-object); }
+.legend__swatch--available { background: #fff; }
+.legend__swatch--reserved { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--color-status-reserved) 30%, #FBF3E3) 0 2px, #FBF3E3 2px 6px); }
+.legend__swatch--sold { background: #DEDBD3; }
+.legend { font-size: var(--text-s); color: var(--color-text); }
+
+/* ---------- Barra de filtros: una pieza blanca, ligera ---------- */
+.filter-bar { background: #fff; padding: var(--space-5) var(--space-6); }
+.filter-bar .input--s, .filter-bar select, .chips--s .chip input:not(:checked) + span { background-color: var(--color-page); box-shadow: none; }
+.segmented { background: var(--color-paper-deep); }
+
+/* ---------- Portada ---------- */
+.hero__content { padding: var(--space-8) var(--space-7) var(--space-7); box-shadow: var(--shadow-panel); }
+.hero__content .title-xl { margin-top: var(--space-3); }
+.key-facts { background: #fff; padding: var(--space-7) var(--space-6); }
+.key-facts dd { font-family: var(--font-display); font-size: var(--text-l); font-weight: 500; letter-spacing: -0.02em; }
+.highlight { background: #fff; }
+.highlight__time { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.03em; }
+.cta-band { border-radius: var(--radius-l); padding: var(--space-9) var(--space-8); }
+.cta-band .title-l { font-size: clamp(2rem, 3.6vw, 3.4375rem); }
+
+/* ---------- Listado ---------- */
+.table-wrap { background: #fff; border-radius: var(--radius-l); box-shadow: var(--shadow-object); }
+.table th, .table td { border-bottom: 1px solid var(--color-page); padding: var(--space-5) var(--space-6); }
+.table thead th { background: transparent; text-transform: uppercase; letter-spacing: .08em; font-size: var(--text-xxs); font-weight: 600; }
+.table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- Confirmación ---------- */
+.confirm__body { background: #fff; padding: var(--space-8) var(--space-7); border-radius: var(--radius-l); box-shadow: var(--shadow-panel); }
+.confirm__summary { background: var(--color-page) !important; box-shadow: none !important; }
+
+/* Panel más ancho y compacto para que el botón principal quepa en un portátil. */
+:root { --panel-w: 400px; }
+.layout-split--wide { grid-template-columns: minmax(0, 1fr) 440px; }
+.layout-split__panel { padding: var(--space-6); }
+.layout-split__panel > :empty { display: none; }
+#panel-estancia { gap: var(--space-5); }
+#panel-estancia .price-summary { padding: var(--space-5) var(--space-6); }
+#panel-estancia .price-summary__total { margin-top: var(--space-3); padding-top: var(--space-4); }
+@media (max-width: 1100px) { .layout-split--wide { grid-template-columns: minmax(0, 1fr) 380px; } }
+@media (max-width: 960px) { .layout-split--wide { grid-template-columns: 1fr; } }
+
+/* ---------- Criterios de Diego (15/12): nada de plantilla ----------
+   Sin versalitas ni mayúsculas en etiquetas y títulos, titulares que no se parten en
+   muchas líneas y más aire entre bloques. */
+.eyebrow, .step-head__kicker, .table thead th, .hero .eyebrow {
+  text-transform: none; letter-spacing: 0; font-size: var(--text-s); font-weight: var(--weight-medium); color: var(--color-text-muted);
+}
+.mp-street-label { text-transform: none; letter-spacing: .02em; font-size: 13px; }
+.mp-lot__state { text-transform: none; letter-spacing: 0; font-size: 11px; font-weight: 500; }
+.section > .row > .title-l, .section > .title-l { max-width: none; }
+.title-xl, .title-l, .title-m { text-wrap: balance; overflow-wrap: normal; hyphens: none; }
+.section { padding-top: clamp(5.5rem, 9vw, 9rem); gap: var(--space-7); }
+.section + .section { margin-top: 0; }
+.step-head { margin-bottom: var(--space-8); }
+.layout-split { gap: var(--space-8); }
+.layout-split__main { gap: var(--space-7); }
+.stacked { gap: var(--space-8); }
+.cta-band { margin-top: clamp(5.5rem, 9vw, 9rem); }
+.footer { margin-top: clamp(5.5rem, 9vw, 9rem); }
+@media (max-width: 960px) { .layout-split { gap: var(--space-7); } .step-head { margin-bottom: var(--space-7); } }
+
+/* ==========================================================================
+   Color fuerte y transiciones suaves (Diego 15/12, 13:04)
+   Azul intenso en bloques destacados; botones con relleno que sube despacio.
+   ========================================================================== */
+:root {
+  --prim-blue-600: #1434c4;
+  --prim-blue-500: #1a3fd6;            /* azul intenso: fondos de bloque, nunca texto pequeño */
+  --color-band: var(--prim-blue-500);
+  --color-band-text: #fff;
+  --color-band-muted: rgb(255 255 255 / .78);
+  --color-band-object: rgb(255 255 255 / .09);
+
+  /* Tiempos más largos y curvas sin golpe final. */
+  --duration-fast: 233ms;
+  --duration-base: 377ms;
+  --duration-slow: 610ms;
+  --duration-render: 610ms;
+  --ease: cubic-bezier(.25, .46, .45, .94);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-press: cubic-bezier(.33, 1, .68, 1);
+  --ease-spring: cubic-bezier(.34, 1.25, .64, 1);
+  --ease-fill: cubic-bezier(.65, 0, .35, 1);   /* relleno de botones: arranca y frena con calma */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --duration-render: 0ms; }
+}
+
+/* Botón principal: el menta sube desde abajo en lugar de cambiar de golpe. */
+.btn {
+  transition:
+    background-size 480ms var(--ease-fill), background-color var(--duration-base) var(--ease),
+    color var(--duration-base) var(--ease), box-shadow var(--duration-slow) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+.btn--primary {
+  background-color: var(--color-action);
+  background-image: linear-gradient(var(--color-action-hover-bg), var(--color-action-hover-bg));
+  background-repeat: no-repeat; background-position: 50% 100%; background-size: 100% 0%;
+}
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-action); background-size: 100% 100%;
+  background-image: linear-gradient(var(--color-action-hover-bg), var(--color-action-hover-bg));
+  background-repeat: no-repeat; background-position: 50% 100%;
+  color: var(--color-action-hover-text); transform: translateY(-2px);
+}
+.btn--primary:disabled { background-image: none; }
+.btn--secondary:hover:not(:disabled) { background-color: var(--color-highlight-subtle); transform: translateY(-1px); }
+.btn:active:not(:disabled) { transition-duration: 120ms; }
+.btn--next::after { transition: transform var(--duration-slow) var(--ease-out); }
+.card { transition: transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out); }
+
+/* Bloques en azul intenso: «Lo más destacado», la banda final y la entrada del listado. */
+#destacados { color: var(--color-band-text); padding-bottom: clamp(4rem, 7vw, 6rem); }
+#destacados::before { background: var(--color-band); }
+#destacados .title-l, #destacados .title-s, #destacados strong { color: var(--color-band-text); }
+#destacados .text-muted, #destacados .highlight__text, #destacados .amenity__detail { color: var(--color-band-muted); }
+#destacados .highlight, #destacados .amenity, #destacados .specs__item {
+  background: var(--color-band-object); box-shadow: none; color: var(--color-band-text);
+  transition: background-color var(--duration-base) var(--ease);
+}
+#destacados .highlight:hover { background: rgb(255 255 255 / .14); }
+#destacados .highlight__time { color: var(--color-band-text); }
+#destacados .highlight .icon, #destacados .amenity .icon { background: var(--color-highlight); color: var(--color-action); }
+
+.cta-band { background: var(--color-band); }
+.cta-band::after { display: none; }
+.cta-band .btn--primary { background-color: #fff; background-image: linear-gradient(var(--color-highlight), var(--color-highlight)); color: var(--color-action); }
+.cta-band .btn--primary:hover:not(:disabled) { background-color: #fff; background-image: linear-gradient(var(--color-highlight), var(--color-highlight)); background-repeat: no-repeat; background-position: 50% 100%; color: var(--color-action); }
+
+.listing__head {
+  position: relative; color: var(--color-band-text);
+  padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(5rem, 9vw, 8rem); margin-bottom: clamp(-5rem, -5vw, -3rem);
+}
+.listing__head { max-width: none; }
+.listing__head > * { max-width: 720px; }
+.listing__head::before { content: ""; position: absolute; inset: calc(-1 * var(--space-8)) calc(50% - 50vw) 0; background: var(--color-band); z-index: -1; }
+.listing__head .title-xl { color: var(--color-band-text); }
+.listing__head .eyebrow, .listing__head .text-muted { color: var(--color-band-muted); }
+.listing { position: relative; isolation: isolate; }
+.theme-switch--font { bottom: calc(var(--space-5) + 56px); }
+
+/* ==========================================================================
+   Paleta definitiva (Diego 15/12, 15:03), con los tonos de archvizdm.com.
+   Nivel promotora: gris frío de base, tinta en la acción, un solo naranja
+   eléctrico en detalles, estados suaves, esquinas de 6 px y elevaciones
+   suaves. Referencia: artifact «Paleta de Spira».
+   ========================================================================== */
+:root {
+  --ink: #11152A;
+  --ink-2: #3A4259;
+  --ink-hover: #2A3150;
+  --orange: #FF4B1F;
+
+  --color-page: #F1F3F7;
+  --color-surface: #FFFFFF;
+  --color-surface-strong: #E6EAF2;
+  --color-paper-deep: #E6EAF2;
+  --color-bg: #FFFFFF;
+  --color-bg-subtle: #FFFFFF;
+  --color-bg-muted: #E6EAF2;
+  --color-bg-hover: #EDF0F5;
+  --color-text: #11152A;
+  --color-text-muted: #5A6580;
+  --color-border: rgba(17, 21, 42, .10);
+  --color-border-strong: rgba(17, 21, 42, .28);
+  --color-surface-inverse: #11152A;
+
+  --color-action: #11152A;
+  --color-action-hover: #2A3150;
+  --color-action-text: #FFFFFF;
+  --color-action-subtle: #E6EAF2;
+  --color-action-hover-bg: #2A3150;
+  --color-action-hover-text: #FFFFFF;
+  --color-focus: #11152A;
+
+  --color-highlight: #FF4B1F;          /* el único naranja: ✓, paso actual, lo elegido */
+  --color-highlight-text: #FFFFFF;
+  --color-highlight-subtle: rgba(255, 75, 31, .08);
+
+  --color-band: #11152A;
+  --color-band-muted: rgb(255 255 255 / .75);
+  --color-band-object: rgb(255 255 255 / .07);
+
+  --color-status-available: #4DAF7C;
+  --color-status-reserved: #C9A24E;
+  --color-status-sold: #A3ABB8;
+  --color-map-green: #DCE5DF;
+  --color-map-water: #BFD9E6;
+
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 6px;
+  --radius-media: 6px;
+  --radius-button: 6px;
+
+  --e1: 0 1px 2px rgba(17, 21, 42, .06), 0 2px 6px -2px rgba(17, 21, 42, .10);
+  --e2: 0 2px 4px rgba(17, 21, 42, .06), 0 12px 24px -10px rgba(17, 21, 42, .28);
+  --shadow-object: var(--e1);
+  --shadow-card: var(--e1);
+  --shadow-raised: var(--e2);
+  --shadow-panel: 0 1px 2px rgba(17, 21, 42, .05), 0 21px 55px -21px rgba(17, 21, 42, .26);
+  --shadow-button: var(--e1);
+  --shadow-button-hover: var(--e2);
+  --ring-selected: inset 0 0 0 2px var(--ink);
+  --ring-focus: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
+}
+
+/* Botones por jerarquía: principal con relleno de tinta, secundario sin relleno, terciario enlace.
+   Hover suave: un punto más claro, sombra que crece, 1 px arriba y la flecha avanza. */
+.btn { transition: background-color .3s ease, color .3s ease, box-shadow .45s var(--ease-out), transform .45s var(--ease-out); }
+.btn--primary, .btn--primary:hover:not(:disabled) { background-image: none; }
+.btn--primary { background-color: var(--ink); color: #fff; font-weight: 600; box-shadow: var(--e1); }
+.btn--primary:hover:not(:disabled) { background-color: var(--ink-hover); color: #fff; box-shadow: var(--e2); transform: translateY(-1px); }
+.btn--secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn--secondary:hover:not(:disabled) { background-color: rgba(17, 21, 42, .05); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink), var(--e2); transform: translateY(-1px); }
+.btn--ghost:hover:not(:disabled) { background-color: rgba(17, 21, 42, .05); }
+.btn:active:not(:disabled) { transform: none; box-shadow: var(--e1); transition-duration: .1s; }
+.btn:focus-visible { box-shadow: var(--ring-focus); }
+.btn:disabled { background: var(--color-surface-strong); color: var(--color-text-muted); box-shadow: none; }
+.btn--next::after { transition: transform .45s var(--ease-out); }
+.btn--next:hover:not(:disabled)::after { transform: translateX(5px); }
+
+/* Sobre las bandas oscuras: principal blanco y secundario con contorno blanco. */
+.cta-band .btn--primary, .listing__head .btn--primary { background-color: #fff; color: var(--ink); }
+.cta-band .btn--primary:hover:not(:disabled) { background-color: #F1F3F7; color: var(--ink); }
+.cta-band .btn--secondary { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .85); }
+.cta-band .btn--secondary:hover:not(:disabled) { background-color: rgb(255 255 255 / .08); color: #fff; }
+.cta-band, .footer, #destacados { --ring-focus: 0 0 0 2px var(--ink), 0 0 0 4px #fff; }
+
+/* Enlaces: la línea de tinta se retira y entra una naranja. */
+.link, .link-btn, .save__btn {
+  color: var(--ink);
+  background-image: linear-gradient(var(--orange), var(--orange)), linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat; background-position: 0 100%, 100% 100%; background-size: 0 2px, 100% 1px;
+  padding-bottom: 3px; transition: background-size .6s var(--ease-out), color .3s ease;
+}
+.link:hover, .link-btn:hover, .save__btn:hover { color: var(--ink); background-size: 100% 2px, 0 1px; }
+.link--back { background-image: none; padding-bottom: 0; color: var(--color-text-muted); }
+.link--back:hover { color: var(--ink); }
+
+/* Estados: verde salvia, arena rayada y gris. */
+.step-head .status, .card .status { background: var(--status-bg); color: var(--status-tx); }
+.status--available { --status-c: #4DAF7C; --status-bg: #E6F3EC; --status-tx: #256B4A; }
+.status--reserved { --status-c: #E9C77E; --status-bg: #FAF0DC; --status-tx: #7A5418; }
+.status--sold, .status--blocked { --status-c: #A3ABB8; --status-bg: #ECEEF2; --status-tx: #3E4756; }
+.status--available .status__icon { background: #4DAF7C; box-shadow: 0 0 0 3px rgba(77, 175, 124, .18); }
+.status--reserved .status__icon { background: #E9C77E; border-color: #E9C77E; }
+.status--sold .status__icon, .status--blocked .status__icon { background: #A3ABB8; }
+.availability--available { background: #4DAF7C; }
+.availability--reserved { background: #E9C77E; }
+.availability--sold { background: #D6DAE1; }
+
+/* Plano: suelo gris de la base, parcelas libres como piezas blancas elevadas, vendidas planas,
+   lo elegido en naranja. */
+.mp-ground { fill: #E6EAF2; }
+.mp-green { fill: #DCE5DF; }
+.mp-street { fill: #F1F3F7; }
+.mp-street-label { fill: #5A6580; }
+.mp-lot__shape { stroke: #E6EAF2; stroke-width: 3; }
+.mp-lot--available .mp-lot__shape { fill: #fff; stroke: #E6EAF2; filter: drop-shadow(0 3px 4px rgba(17, 21, 42, .14)); }
+.mp-lot { transition: transform .45s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+.mp-lot--available:hover { transform: translateY(-2px); }
+.mp-lot--available:hover .mp-lot__shape { fill: #fff; filter: drop-shadow(0 8px 10px rgba(17, 21, 42, .22)); stroke: var(--ink); stroke-width: 3; }
+.mp-lot--selected .mp-lot__shape, .mp-lot--available.mp-lot--selected .mp-lot__shape { fill: #fff; stroke: var(--orange); stroke-width: 4; }
+.mp-lot__house { fill: #D5DAE3; }
+.mp-hatch-bg { fill: #FCF6E9; }
+.mp-hatch { stroke: #E9C77E; stroke-width: 1.6; }
+.mp-lot--reserved .mp-lot__shape { filter: none; }
+.mp-lot--reserved .mp-lot__state { fill: #7A5418; }
+.mp-lot--sold .mp-lot__shape, .mp-lot--blocked .mp-lot__shape { fill: #D6DAE1; filter: none; }
+.mp-lot--sold .mp-lot__house, .mp-lot--blocked .mp-lot__house { fill: #C3CAD6; }
+.mp-lot--sold .mp-lot__id, .mp-lot--sold .mp-lot__state { fill: #3E4756; }
+.legend__swatch--available { background: #fff; box-shadow: var(--e1); }
+.legend__swatch--reserved { background: repeating-linear-gradient(45deg, #E9C77E 0 1.5px, #FCF6E9 1.5px 6px); }
+.legend__swatch--sold { background: #D6DAE1; }
+
+/* Bloques oscuros en tinta (antes azul intenso), pie en el oscuro de archvizdm.com. */
+.footer { background: #0E1120; }
+#destacados .highlight .icon, #destacados .amenity .icon { background: var(--orange); color: #fff; }
+.cta-band { background: var(--ink); }
+
+/* Lo elegido: anillo de tinta y marca naranja; lo que se puede pulsar se eleva al pasar el ratón. */
+.option:hover:not([aria-checked="true"]) { background: var(--color-surface); box-shadow: var(--e2); transform: translateY(-1px); }
+.option { transition: background-color .3s ease, box-shadow .45s var(--ease-out), transform .45s var(--ease-out); }
+
+/* ---------- Vista aérea con un punto por vivienda (masterplan.aerea) ---------- */
+.masterplan-wrap--aerea { overflow: hidden; background: var(--ink, #11152A); }
+.aerea { position: relative; width: 100%; }
+.aerea > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.mp-pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; text-decoration: none; color: var(--ink, #11152A); z-index: 1; }
+.mp-pin__dot { width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 0 rgb(14 17 32 / .18), 0 8px 18px rgb(14 17 32 / .3); transition: transform .38s var(--ease-out), background .3s; }
+.mp-pin__dot::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #4DAF7C; }
+.mp-lot--reserved .mp-pin__dot::before { background: repeating-linear-gradient(135deg, #D9A94B 0 2px, #F6E7C6 2px 4px); }
+.mp-lot--sold .mp-pin__dot, .mp-lot--blocked .mp-pin__dot { background: rgb(255 255 255 / .72); }
+.mp-lot--sold .mp-pin__dot::before, .mp-lot--blocked .mp-pin__dot::before { background: #9AA2B1; }
+.mp-pin__id { position: absolute; left: 50%; bottom: calc(100% - 2px); transform: translate(-50%, 4px); padding: 2px 8px; background: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .25s, transform .3s var(--ease-out); box-shadow: 0 4px 12px rgb(14 17 32 / .2); border-radius: 4px; }
+.mp-pin:hover .mp-pin__id, .mp-pin:focus-visible .mp-pin__id, .mp-lot--selected .mp-pin__id { opacity: 1; transform: translate(-50%, 0); }
+.mp-pin:hover .mp-pin__dot, .mp-pin:focus-visible .mp-pin__dot, .mp-lot--selected .mp-pin__dot { transform: scale(1.18); }
+.mp-lot--selected .mp-pin__dot { background: var(--ink, #11152A); }
+.mp-pin.mp-lot--dim { opacity: .35; }
+.mp-pin:focus-visible { outline: none; }
+.mp-pin:focus-visible .mp-pin__dot { box-shadow: 0 0 0 3px var(--ink, #11152A), 0 0 0 5px #fff; }
+.legend__swatch { border-radius: 50%; }
+@media (max-width: 760px) {
+  .masterplan-wrap--aerea { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .masterplan-wrap--aerea .aerea { width: 190vw; }
+  .mp-pin__dot { width: 22px; height: 22px; } .mp-pin__dot::before { width: 9px; height: 9px; }
+}
+.legend__swatch--available { background: #4DAF7C !important; box-shadow: none !important; }
+.legend__swatch--reserved { background: repeating-linear-gradient(135deg, #D9A94B 0 2px, #F6E7C6 2px 4px) !important; box-shadow: none !important; }
+.legend__swatch--sold { background: #9AA2B1 !important; box-shadow: none !important; }
+
+/* ---------- Migas ---------- */
+.crumbs { margin: var(--space-4, 16px) 0 var(--space-3, 12px); font-size: 14px; color: var(--color-text-muted, #5A6580); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+.crumbs li { display: inline-flex; align-items: center; }
+.crumbs li + li::before { content: ""; width: 6px; height: 6px; margin: 0 12px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); opacity: .45; }
+.crumbs a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease-out), color .2s; }
+.crumbs a:hover { color: var(--color-text, #11152A); background-size: 100% 1px; }
+.crumbs [aria-current] { color: var(--color-text, #11152A); font-weight: 500; }
+@media (max-width: 640px) { .crumbs { font-size: 13px; } .crumbs li:not(:nth-last-child(-n+2)) { display: none; } .crumbs li:nth-last-child(2)::before { display: none; } }
+.step-head .link--back { display: none; }
+/* Misma cabecera de vivienda en ficha, acabados y solicitud; en los dos últimos, más contenida */
+.step-head--compact .specs dd { font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.step-head--compact .specs { margin-top: var(--space-3, 12px); }
+.option__swatch--img { background-size: cover; background-position: center; }
+
+/* ---------- Paso «Tipo de casa» (varios tipos en la promoción) ---------- */
+.tipos { list-style: none; margin: var(--space-6, 32px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6, 32px); }
+.tipo__link { display: flex; flex-direction: column; height: 100%; background: #fff; color: inherit; text-decoration: none; border-radius: var(--radius-m, 6px); overflow: hidden; box-shadow: var(--shadow-card); transition: box-shadow .45s var(--ease-out), transform .45s var(--ease-out); }
+.tipo__link:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+.tipo__link:focus-visible { outline: none; box-shadow: var(--ring-focus), var(--shadow-card-hover); }
+.tipo__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-surface); }
+.tipo__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
+.tipo__link:hover .tipo__media img { transform: scale(1.04); }
+.tipo__body { display: flex; flex-direction: column; gap: var(--space-4, 16px); padding: var(--space-6, 28px); flex: 1; }
+.tipo__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tipo__head h2 { margin: 0; }
+.tipo__stock { margin: 0; font-size: 15px; color: #256B4A; background: #E6F3EC; padding: 2px 12px; border-radius: 999px; }
+.tipo--agotado .tipo__stock { color: #3E4756; background: #ECEEF2; }
+.tipo__price { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+.tipo .specs { margin: 0; gap: var(--space-4, 16px) var(--space-6, 28px); }
+.tipo .specs dd { font-size: 1.25rem; }
+.tipo .btn { margin-top: auto; }
+.tipos-tabla { margin-top: clamp(4rem, 8vw, 6rem); }
+.tipos-tabla .table-wrap { background: #fff; border-radius: var(--radius-m, 6px); box-shadow: var(--shadow-card); }
+.tipos__todas { margin-top: var(--space-5, 20px); }
+/* Ficha: dónde está la casa dentro de la urbanización */
+.ficha-situacion { margin: 0 0 var(--space-7, 40px); }
+.ficha-situacion .masterplan-wrap { border-radius: var(--radius-media, 6px); }
+.ficha-situacion figcaption { margin-top: var(--space-3, 12px); color: var(--color-text-muted); font-size: 15px; }
+.ficha-tipo-t { margin-top: var(--space-2, 8px); }
+.tipo .specs { display: grid; grid-template-columns: 1fr 1fr; }
+.tipo .specs div + div { padding-left: 0; box-shadow: none; }
+.tipos-tabla { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 0; }
+/* Las casas de otros tipos quedan en gris: se ve la urbanización entera sin distraer */
+.mp-pin.mp-lot--dim .mp-pin__dot { background: rgb(255 255 255 / .6); box-shadow: none; }
+.mp-pin.mp-lot--dim .mp-pin__dot::before { background: #9AA2B1; }
+.mp-pin.mp-lot--dim { opacity: .55; }
+
+/* ---------- Marca de la promotora (color destacado parametrizable, src/marca.js) ---------- */
+.header--promo .header__brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.header__brand-link { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 600; }
+.header__logo--img { width: 36px; height: 36px; border-radius: 8px; display: block; flex: none; background: none; }
+.header__promo { color: var(--color-text-muted); text-decoration: none; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 14px; box-shadow: inset 1px 0 0 var(--color-border-strong); }
+.header__promo:hover { color: var(--color-text); }
+.header__web { white-space: nowrap; }
+@media (max-width: 600px) { .header__org { display: none; } .header__promo { padding-left: 10px; } }
+.progress__step.is-current .progress__num { background: var(--color-highlight); color: var(--color-highlight-text, #fff); }
+
+/* ---------- Varios bloques: plano del conjunto con portales (edificio.js portales) ---------- */
+.conjunto-portales { display: grid; gap: var(--space-6, 32px); }
+.masterplan-wrap--portales { background: #E3EADF; }
+.mp-portal { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; }
+.mp-portal__label { position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%); white-space: nowrap; background: #fff; color: var(--ink, #11152A); padding: 4px 10px; border-radius: 999px; font-size: 13px; box-shadow: 0 4px 12px rgb(14 17 32 / .16); transition: background .3s, color .3s; }
+.mp-portal__label strong { font-weight: 600; margin-right: 4px; }
+.mp-portal.mp-lot--selected .mp-portal__label { background: var(--ink, #11152A); color: #fff; }
+.mp-portal.mp-lot--sold .mp-portal__label { color: #3E4756; background: #ECEEF2; }
+.building__zona { font-weight: 600; font-size: 1.125rem; padding: 4px 0 8px; list-style: none; }
+@media (max-width: 760px) { .masterplan-wrap--portales .aerea { width: 100%; } .mp-portal__label { font-size: 11px; padding: 2px 7px; } }
+
+/* Galería: todas las piezas iguales (3:2) en una retícula regular de 3 columnas */
+#galeria .gallery { grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; gap: var(--space-5, 20px); }
+#galeria .gallery__item, #galeria .gallery__item--lead, #galeria .gallery__item:nth-child(4) { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 2; }
+@media (max-width: 760px) { #galeria .gallery { grid-template-columns: 1fr 1fr; gap: 10px; } }

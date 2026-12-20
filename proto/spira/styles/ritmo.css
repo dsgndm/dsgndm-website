@@ -1,0 +1,19 @@
+/* Ritmo vertical único de la web de Spira (Diego, 16/12: «repasa los espacios vacíos»).
+   Una sola escala de aire entre bloques, para escritorio y móvil. Va después de inicio.css. */
+.l {
+  --l-section: clamp(72px, 8vw, 136px);   /* entre secciones */
+  --l-band-pad: clamp(64px, 7vw, 120px);  /* dentro de bandas oscuras y cierres */
+}
+.l-section--tight { padding-top: clamp(48px, 5vw, 88px); }
+.l-section--first { padding-top: clamp(72px, 7vw, 120px); }
+.l-band, .l-cta { padding-block: var(--l-band-pad); }
+.l-cfg { padding-block: var(--l-band-pad); margin-top: var(--l-section); }
+.l-bleed { margin-top: var(--l-section); }
+.l-head { margin-bottom: clamp(32px, 4vw, 64px); }
+@media (max-width: 760px) {
+  .l { --l-section: 64px; --l-band-pad: 56px; }
+  .l-section--tight { padding-top: 40px; }
+  .l-hx { padding-block: 24px 0; }
+}
+/* Secciones con aire propio: pasan a la misma escala (antes sumaban relleno abajo + el de la siguiente) */
+.l-aerea { padding: var(--l-section) 0 0; }

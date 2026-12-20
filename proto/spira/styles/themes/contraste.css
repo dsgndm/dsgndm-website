@@ -1,0 +1,38 @@
+/*
+ * PROPUESTA de dirección visual para Spira (C · Negro y naranja). Solo cambia tokens: los componentes no se tocan.
+ * Se activa con ?tema=contraste (o el selector de la demo). Es una propuesta para que Diego la corrija:
+ * paleta, tipografía y tratamiento de imagen. El logo no forma parte de ella.
+ * Fuentes: Google Fonts (licencia SIL OFL), servidas desde /assets/fonts para no llamar a Google.
+ */
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../../assets/fonts/outfit-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root[data-theme="contraste"] {
+  /* Contundente y comercial: negro puro, blanco puro y un naranja vivo (no terracota) solo como señal. */
+  --prim-neutral-0: #ffffff;
+  --prim-neutral-50: #f6f6f6;
+  --prim-neutral-100: #ededed;
+  --prim-neutral-200: #dcdcdc;
+  --prim-neutral-400: #a0a0a0;
+  --prim-neutral-600: #606060;
+  --prim-neutral-800: #1c1c1c;
+  --prim-neutral-900: #000000;
+  --prim-accent-500: #ff5b14;   /* naranja vivo: la acción principal, con texto negro (contraste 7:1) */
+  --prim-accent-600: #e84a05;
+  --prim-accent-050: #fff0e8;
+  --color-action-text: var(--prim-neutral-900);
+  --color-focus: var(--prim-neutral-900);
+  --color-highlight: var(--prim-accent-500);
+  --color-highlight-text: var(--prim-neutral-900);
+  --prim-font-sans: "Outfit", system-ui, sans-serif;
+  --prim-font-display: "Outfit", system-ui, sans-serif;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-display: 700;
+  --tracking-tight: -0.035em;
+  /* Imagen: fotos con esquina media; botones en píldora como en apps de compra. */
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --radius-button: 999px;
+  --radius-media: 8px;
+}

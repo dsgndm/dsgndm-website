@@ -1,0 +1,589 @@
+{
+  "_nota": "Promoción ficticia de varios bloques (Arenal Residencial). Todo inventado [S]. Generada con scripts/generar-riaverde.py.",
+  "id": "riaverde",
+  "webSpira": true,
+  "nombre": "Ría Verde",
+  "tipo": "varios-bloques",
+  "lema": "Descubre hoy tu nueva casa",
+  "descripcion": "48 viviendas en tres bloques con jardín, piscina y zona infantil comunitarios, junto a la ría de Suances.",
+  "ubicacion": "Suances, Cantabria",
+  "entregaPrevista": "2028",
+  "promotora": "Arenal Residencial",
+  "promotoraId": "arenal",
+  "moneda": "EUR",
+  "notaPrecio": "Precios sin IVA. Información orientativa, sin valor contractual.",
+  "contacto": {
+    "telefono": "+34 942 000 111",
+    "email": "ventas@ejemplo.com",
+    "endpointSolicitud": null,
+    "plazoRespuesta": "Un comercial te llamará en 24–48 h laborables."
+  },
+  "fuentes": {
+    "viviendas": "viviendas.csv",
+    "plantas": "plantas.json",
+    "masterplan": "masterplan.json",
+    "refrescoDisponibilidadSeg": 60
+  },
+  "zonas": [
+    {
+      "id": "A1",
+      "nombre": "Bloque A · Portal 1",
+      "bloque": "A"
+    },
+    {
+      "id": "A2",
+      "nombre": "Bloque A · Portal 2",
+      "bloque": "A"
+    },
+    {
+      "id": "B1",
+      "nombre": "Bloque B · Portal 1",
+      "bloque": "B"
+    },
+    {
+      "id": "B2",
+      "nombre": "Bloque B · Portal 2",
+      "bloque": "B"
+    },
+    {
+      "id": "C1",
+      "nombre": "Bloque C · Portal 1",
+      "bloque": "C"
+    },
+    {
+      "id": "C2",
+      "nombre": "Bloque C · Portal 2",
+      "bloque": "C"
+    }
+  ],
+  "tipologias": [
+    {
+      "id": "BJA",
+      "nombre": "Bajo A con jardín",
+      "categoria": "bajo",
+      "dormitorios": 2,
+      "banos": 2,
+      "m2Construidos": 82,
+      "m2Utiles": 66,
+      "plantas": [
+        {
+          "id": "vivienda",
+          "nombre": "Planta",
+          "plano": "assets/riaverde/planos/v2/BJA.svg"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/riaverde/exterior/bajo-jardin-960.webp",
+      "galeria": [
+        {
+          "src": "assets/riaverde/exterior/bajo-jardin.webp",
+          "miniatura": "assets/riaverde/exterior/bajo-jardin-960.webp",
+          "titulo": "Bajo con jardín privado"
+        },
+        {
+          "src": "assets/riaverde/interior/salon.webp",
+          "miniatura": "assets/riaverde/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/riaverde/renders/cocina-roble-natural-arena-marmol.webp",
+          "miniatura": "assets/riaverde/renders/cocina-roble-natural-arena-marmol-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/riaverde/interior/dormitorio.webp",
+          "miniatura": "assets/riaverde/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/riaverde/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/riaverde/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "BJB",
+      "nombre": "Bajo B con jardín",
+      "categoria": "bajo",
+      "dormitorios": 3,
+      "banos": 2,
+      "m2Construidos": 104,
+      "m2Utiles": 84,
+      "plantas": [
+        {
+          "id": "vivienda",
+          "nombre": "Planta",
+          "plano": "assets/riaverde/planos/v2/BJB.svg"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/riaverde/exterior/bajo-jardin-960.webp",
+      "galeria": [
+        {
+          "src": "assets/riaverde/exterior/bajo-jardin.webp",
+          "miniatura": "assets/riaverde/exterior/bajo-jardin-960.webp",
+          "titulo": "Bajo con jardín privado"
+        },
+        {
+          "src": "assets/riaverde/interior/salon.webp",
+          "miniatura": "assets/riaverde/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/riaverde/renders/cocina-roble-natural-arena-marmol.webp",
+          "miniatura": "assets/riaverde/renders/cocina-roble-natural-arena-marmol-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/riaverde/interior/dormitorio.webp",
+          "miniatura": "assets/riaverde/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/riaverde/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/riaverde/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "PIA",
+      "nombre": "Piso A",
+      "categoria": "piso",
+      "dormitorios": 2,
+      "banos": 2,
+      "m2Construidos": 80,
+      "m2Utiles": 64,
+      "plantas": [
+        {
+          "id": "vivienda",
+          "nombre": "Planta",
+          "plano": "assets/riaverde/planos/v2/PIA.svg"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/riaverde/exterior/fachada-960.webp",
+      "galeria": [
+        {
+          "src": "assets/riaverde/exterior/fachada.webp",
+          "miniatura": "assets/riaverde/exterior/fachada-960.webp",
+          "titulo": "Fachada con balcones"
+        },
+        {
+          "src": "assets/riaverde/interior/salon.webp",
+          "miniatura": "assets/riaverde/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/riaverde/renders/cocina-roble-natural-arena-marmol.webp",
+          "miniatura": "assets/riaverde/renders/cocina-roble-natural-arena-marmol-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/riaverde/interior/dormitorio.webp",
+          "miniatura": "assets/riaverde/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/riaverde/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/riaverde/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "PIB",
+      "nombre": "Piso B",
+      "categoria": "piso",
+      "dormitorios": 3,
+      "banos": 2,
+      "m2Construidos": 102,
+      "m2Utiles": 82,
+      "plantas": [
+        {
+          "id": "vivienda",
+          "nombre": "Planta",
+          "plano": "assets/riaverde/planos/v2/PIB.svg"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/riaverde/exterior/fachada-960.webp",
+      "galeria": [
+        {
+          "src": "assets/riaverde/exterior/fachada.webp",
+          "miniatura": "assets/riaverde/exterior/fachada-960.webp",
+          "titulo": "Fachada con balcones"
+        },
+        {
+          "src": "assets/riaverde/interior/salon.webp",
+          "miniatura": "assets/riaverde/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/riaverde/renders/cocina-roble-natural-arena-marmol.webp",
+          "miniatura": "assets/riaverde/renders/cocina-roble-natural-arena-marmol-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/riaverde/interior/dormitorio.webp",
+          "miniatura": "assets/riaverde/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/riaverde/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/riaverde/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "ATA",
+      "nombre": "Ático A",
+      "categoria": "atico",
+      "dormitorios": 2,
+      "banos": 2,
+      "m2Construidos": 78,
+      "m2Utiles": 63,
+      "plantas": [
+        {
+          "id": "vivienda",
+          "nombre": "Planta",
+          "plano": "assets/riaverde/planos/v2/ATA.svg"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/riaverde/exterior/atico-terraza-960.webp",
+      "galeria": [
+        {
+          "src": "assets/riaverde/exterior/atico-terraza.webp",
+          "miniatura": "assets/riaverde/exterior/atico-terraza-960.webp",
+          "titulo": "Terraza del ático"
+        },
+        {
+          "src": "assets/riaverde/interior/salon.webp",
+          "miniatura": "assets/riaverde/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/riaverde/renders/cocina-roble-natural-arena-marmol.webp",
+          "miniatura": "assets/riaverde/renders/cocina-roble-natural-arena-marmol-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/riaverde/interior/dormitorio.webp",
+          "miniatura": "assets/riaverde/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/riaverde/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/riaverde/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    },
+    {
+      "id": "ATB",
+      "nombre": "Ático B",
+      "categoria": "atico",
+      "dormitorios": 3,
+      "banos": 2,
+      "m2Construidos": 96,
+      "m2Utiles": 78,
+      "plantas": [
+        {
+          "id": "vivienda",
+          "nombre": "Planta",
+          "plano": "assets/riaverde/planos/v2/ATB.svg"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/riaverde/exterior/atico-terraza-960.webp",
+      "galeria": [
+        {
+          "src": "assets/riaverde/exterior/atico-terraza.webp",
+          "miniatura": "assets/riaverde/exterior/atico-terraza-960.webp",
+          "titulo": "Terraza del ático"
+        },
+        {
+          "src": "assets/riaverde/interior/salon.webp",
+          "miniatura": "assets/riaverde/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/riaverde/renders/cocina-roble-natural-arena-marmol.webp",
+          "miniatura": "assets/riaverde/renders/cocina-roble-natural-arena-marmol-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/riaverde/interior/dormitorio.webp",
+          "miniatura": "assets/riaverde/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio"
+        },
+        {
+          "src": "assets/riaverde/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/riaverde/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño"
+        }
+      ]
+    }
+  ],
+  "estancias": [
+    {
+      "id": "suelo",
+      "nombre": "Suelo",
+      "opciones": [
+        {
+          "id": "roble-natural",
+          "nombre": "Tarima de roble natural",
+          "detalle": "Roble en lamas anchas, acabado aceitado mate",
+          "muestra": "#c9a882",
+          "base": true,
+          "sobrecoste": {},
+          "textura": "assets/spira/muestras/suelo-roble-natural.webp"
+        }
+      ]
+    },
+    {
+      "id": "cocina",
+      "nombre": "Cocina",
+      "opciones": [
+        {
+          "id": "arena-marmol",
+          "nombre": "Arena y mármol",
+          "detalle": "Frentes lacados arena, encimera y frente efecto mármol",
+          "muestra": "#b9b0a5",
+          "base": true,
+          "sobrecoste": {},
+          "textura": "assets/spira/muestras/cocina-arena-marmol.webp"
+        }
+      ]
+    },
+    {
+      "id": "bano",
+      "nombre": "Baño",
+      "opciones": [
+        {
+          "id": "blanco-roble",
+          "nombre": "Blanco y roble",
+          "detalle": "Porcelánico blanco, mueble suspendido de roble",
+          "muestra": "#f2f1ee",
+          "base": true,
+          "sobrecoste": {},
+          "textura": "assets/spira/muestras/bano-blanco-roble.webp"
+        }
+      ]
+    }
+  ],
+  "vistasRender": {
+    "estandar": [
+      {
+        "id": "salon-cocina",
+        "nombre": "Cocina",
+        "estancias": [
+          "suelo",
+          "cocina"
+        ],
+        "imagen": "assets/riaverde/renders/cocina-{suelo}-{cocina}.webp"
+      },
+      {
+        "id": "bano",
+        "nombre": "Baño principal",
+        "estancias": [
+          "bano"
+        ],
+        "imagen": "assets/riaverde/renders/banos/bano-{bano}.webp"
+      }
+    ]
+  },
+  "supuestos": [
+    "[S] Promotora, ubicación, superficies, precios y estados inventados.",
+    "[S] Planos y plano del conjunto esquemáticos; imágenes pendientes (prompts en project-files).",
+    "[S] Acabados: provisionalmente los renders de Alba hasta tener los de Ría Verde."
+  ],
+  "descripcionLarga": [
+    "Ría Verde son 48 viviendas en tres bloques de baja altura alrededor de un jardín comunitario, a un paseo de la playa de La Concha de Suances.",
+    "Cada bloque tiene dos portales. Hay bajos con jardín privado, pisos de 2 y 3 dormitorios con terraza y áticos con terrazas amplias hacia la ría."
+  ],
+  "datosClave": [
+    {
+      "etiqueta": "Viviendas",
+      "valor": "48"
+    },
+    {
+      "etiqueta": "Bloques",
+      "valor": "3 bloques, 6 portales"
+    },
+    {
+      "etiqueta": "Tipos",
+      "valor": "Bajos, pisos y áticos"
+    },
+    {
+      "etiqueta": "Dormitorios",
+      "valor": "2 y 3"
+    },
+    {
+      "etiqueta": "Calificación energética",
+      "valor": "A [S]"
+    },
+    {
+      "etiqueta": "Entrega prevista",
+      "valor": "2028"
+    }
+  ],
+  "equipamientos": [
+    {
+      "icono": "piscina",
+      "nombre": "Piscina comunitaria",
+      "detalle": "En el centro del jardín, entre los tres bloques"
+    },
+    {
+      "icono": "juegos",
+      "nombre": "Zona infantil",
+      "detalle": "Junto al bloque A, a la vista desde los portales"
+    },
+    {
+      "icono": "verde",
+      "nombre": "Jardín y huerto comunitarios",
+      "detalle": "3.200 m² de zonas verdes"
+    },
+    {
+      "icono": "parking",
+      "nombre": "Garaje y trastero",
+      "detalle": "Un sótano común a los tres bloques"
+    },
+    {
+      "icono": "playa",
+      "nombre": "Playa de La Concha",
+      "detalle": "A 10 minutos andando"
+    }
+  ],
+  "calidades": [
+    {
+      "titulo": "Estructura y cimentación",
+      "texto": "Cimentación y estructura de hormigón armado, con forjado sanitario ventilado en planta baja."
+    },
+    {
+      "titulo": "Fachada",
+      "texto": "Sistema de aislamiento térmico exterior (SATE) acabado en mortero blanco, con revestimiento de madera tecnológica en los porches."
+    },
+    {
+      "titulo": "Cubierta",
+      "texto": "Cubierta inclinada de teja cerámica plana sobre panel aislante."
+    },
+    {
+      "titulo": "Carpintería exterior",
+      "texto": "Aluminio con rotura de puente térmico, doble vidrio bajo emisivo y persianas motorizadas en dormitorios."
+    },
+    {
+      "titulo": "Interiores",
+      "texto": "Tabiquería de placa de yeso con aislamiento acústico. Suelos, cocina y baños según los acabados que elijas en el configurador."
+    },
+    {
+      "titulo": "Climatización y agua caliente",
+      "texto": "Aerotermia con suelo radiante y refrescante, y ventilación mecánica con recuperador de calor."
+    },
+    {
+      "titulo": "Exteriores",
+      "texto": "Parcela vallada con césped, riego automático, plaza de aparcamiento descubierta e iluminación exterior."
+    },
+    {
+      "titulo": "Chalet individual",
+      "texto": "Cuatro fachadas libres, porche cubierto y vaso de piscina en las parcelas que la incluyen.",
+      "tipologias": [
+        "AIS"
+      ]
+    },
+    {
+      "titulo": "Medianera",
+      "texto": "Muro medianero con doble hoja y aislamiento acústico reforzado entre viviendas.",
+      "tipologias": [
+        "PAR",
+        "ADO"
+      ]
+    }
+  ],
+  "coordenadas": {
+    "lat": 43.428,
+    "lon": -4.043
+  },
+  "portada": {
+    "src": "assets/riaverde/exterior/zona-comun.webp",
+    "titulo": "Jardín común con piscina entre los tres bloques"
+  },
+  "imagenesIlustrativas": "Imágenes ilustrativas generadas para esta demostración. No corresponden a un proyecto real.",
+  "galeria": [
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/exterior/zona-comun.webp",
+      "miniatura": "assets/riaverde/exterior/zona-comun-960.webp",
+      "titulo": "Jardín común con piscina"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/exterior/aerea.webp",
+      "miniatura": "assets/riaverde/exterior/aerea-960.webp",
+      "titulo": "Vista aérea del conjunto junto a la ría"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/exterior/fachada.webp",
+      "miniatura": "assets/riaverde/exterior/fachada-960.webp",
+      "titulo": "Fachada de un bloque"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/exterior/portal.webp",
+      "miniatura": "assets/riaverde/exterior/portal-960.webp",
+      "titulo": "Portal al atardecer"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/exterior/bajo-jardin.webp",
+      "miniatura": "assets/riaverde/exterior/bajo-jardin-960.webp",
+      "titulo": "Bajo con jardín privado"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/exterior/atico-terraza.webp",
+      "miniatura": "assets/riaverde/exterior/atico-terraza-960.webp",
+      "titulo": "Terraza de un ático sobre la ría"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/interior/salon.webp",
+      "miniatura": "assets/riaverde/interior/salon-960.webp",
+      "titulo": "Salón con terraza"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/renders/cocina-roble-natural-arena-marmol.webp",
+      "miniatura": "assets/riaverde/renders/cocina-roble-natural-arena-marmol-960.webp",
+      "titulo": "Cocina"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/interior/dormitorio.webp",
+      "miniatura": "assets/riaverde/interior/dormitorio-960.webp",
+      "titulo": "Dormitorio principal"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/renders/banos/bano-blanco-roble.webp",
+      "miniatura": "assets/riaverde/renders/banos/bano-blanco-roble-960.webp",
+      "titulo": "Baño"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/exterior/vista-playa.webp",
+      "miniatura": "assets/riaverde/exterior/vista-playa-960.webp",
+      "titulo": "Los bloques junto a la playa"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/riaverde/exterior/entorno-suances.webp",
+      "miniatura": "assets/riaverde/exterior/entorno-suances-960.webp",
+      "titulo": "Playa de Suances"
+    }
+  ]
+}

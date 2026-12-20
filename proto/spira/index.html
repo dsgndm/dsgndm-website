@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Los enlaces antiguos al configurador (/?p=alba, /#/implantacion) siguen funcionando.
+    if (/[?&]p=/.test(location.search) || location.hash.startsWith('#/')) location.replace('configurador.html' + location.search + location.hash);
+  </script>
+  <title>Spira · Configurador de viviendas para obra nueva</title>
+  <meta name="description" content="Spira se integra en la web de tu promoción: el comprador elige vivienda sobre el plano, cambia acabados con renders y ve precio y disponibilidad al día. Un servicio de Archviz·dm.">
+  <meta property="og:title" content="Spira · Configurador de viviendas para obra nueva">
+  <meta property="og:description" content="Spira se integra en la web de tu promoción: el comprador elige vivienda sobre el plano, cambia acabados con renders y ve precio y disponibilidad al día. Un servicio de Archviz·dm.">
+  <meta property="og:image" content="assets/spira/capturas/v2/acabados.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/spira/logo/icono-naranja.svg">
+  <script src="src/tema.js"></script>
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/sistema.css">
+  <link rel="stylesheet" href="styles/premium.css">
+  <link rel="stylesheet" href="styles/inicio.css">
+  <link rel="stylesheet" href="styles/sin-sombras.css">
+  <link rel="stylesheet" href="styles/ritmo.css">
+  <link rel="stylesheet" href="styles/movil.css">
+  <script type="module" src="src/inicio.js"></script>
+</head>
+<body class="l">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="l-header" id="cabecera">
+    <div class="l-wrap l-header__in">
+      <a class="l-brand" href="./" aria-label="Spira, inicio"><img class="l-brand__logo" src="assets/spira/logo/spira-negro.svg" alt="Spira" width="273" height="97"><img class="l-brand__logo l-brand__logo--blanco" src="assets/spira/logo/spira-blanco.svg" alt="" width="273" height="97" aria-hidden="true"></a>
+      <nav class="l-nav" id="menu" aria-label="Principal">
+        <a href="promociones.html">Promociones</a>
+        <a href="para-compradores.html">Para compradores</a>
+        <a href="para-promotoras.html">Para promotoras</a>
+        <a href="servicio.html">Servicio y precio</a>
+      </nav>
+      <div class="l-header__end">
+        <a class="l-cta-btn" href="contacto.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span>Pedir reunión</span>
+        </a>
+        <button class="l-menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="l-hx" aria-labelledby="hero-titulo" data-hx>
+      <div class="l-wrap l-hx__grid">
+        <div class="l-hx__text">
+          <p class="l-eyebrow l-hx__rise">Configurador de viviendas para obra nueva</p>
+          <h1 class="l-hx__title" id="hero-titulo"><span class="l-hx__line"><span>Tu web enseña la promoción.</span></span><span class="l-hx__line"><span>Spira la vende.</span></span></h1>
+          <p class="l-lead l-hx__rise">El comprador elige vivienda sobre el plano, cambia los acabados con renders y ve precio y disponibilidad al día. Tú recibes la solicitud con todo eso ya elegido.</p>
+          <div class="l-actions l-hx__rise">
+            <a class="btn btn--primary btn--l btn--next" href="contacto.html">Pedir una reunión</a>
+            <a class="btn btn--secondary btn--l" href="promociones.html">Ver promociones</a>
+          </div>
+        </div>
+        <div class="l-hx__visual">
+          <figure class="l-hx__photo">
+            <img src="assets/spira/personas/llaves-terraza.webp" alt="Una pareja enseña sonriente las llaves de su casa nueva en la terraza." width="1817" height="2272" fetchpriority="high">
+            <figcaption class="l-photo__tag">Imagen ilustrativa</figcaption>
+          </figure>
+          <div class="l-hx__card l-hx__card--estado" aria-hidden="true">
+            <p class="l-hx__k">Residencial Alba</p>
+            <p class="l-hx__big"><strong data-cifra="disponible">11</strong> de <span data-cifra="total">18</span> viviendas disponibles</p>
+            <span class="l-hx__meter"><i style="--v:.61"></i></span>
+          </div>
+          <div class="l-hx__card l-hx__card--lead" aria-hidden="true">
+            <p class="l-lead-card__top"><span class="l-dot"></span> Nueva solicitud <span class="l-lead-card__time">ahora</span></p>
+            <p class="l-hx__lt">Vivienda P-05 · Tarima de roble</p>
+            <p class="l-hx__total">594.800 €</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-section l-destacadas" aria-labelledby="dest-titulo">
+      <div class="l-wrap">
+        <header class="l-head l-head--row">
+          <h2 class="l-title" id="dest-titulo" data-aparece>Promociones en venta</h2>
+          <a class="link" href="promociones.html" data-aparece>Ver todas las promociones</a>
+        </header>
+        <ul class="l-promos l-promos--3" role="list" data-destacadas="3"></ul>
+      </div>
+    </section>
+
+    <section class="l-cfg" aria-labelledby="cfg-titulo" data-cfg>
+      <div class="l-wrap l-cfg__grid">
+        <div class="l-cfg__panel">
+          <p class="l-eyebrow l-eyebrow--inverse" data-aparece>Así elige el comprador</p>
+          <h2 class="l-title" id="cfg-titulo" data-aparece>Cambia el suelo y la cocina. Cambia la casa.</h2>
+          <p class="l-cfg__intro" data-aparece>Pruébalo: cada combinación es una infografía de la misma cocina, con los materiales reales de la memoria de calidades.</p>
+          <fieldset class="l-cfg__group" data-aparece>
+            <legend>Suelo</legend>
+            <ul role="list">
+              <li><button type="button" class="l-cfg__opt is-active" data-grupo="suelo" data-id="roble-natural" data-extra="0" aria-pressed="true"><img src="assets/spira/muestras/suelo-roble-natural.webp" alt="" width="240" height="240" loading="lazy"><span class="l-cfg__name">Tarima de roble natural</span></button></li>
+              <li><button type="button" class="l-cfg__opt" data-grupo="suelo" data-id="roble-espiga" data-extra="9800" aria-pressed="false"><img src="assets/spira/muestras/suelo-roble-espiga.webp" alt="" width="240" height="240" loading="lazy"><span class="l-cfg__name">Roble en espiga</span></button></li>
+              <li><button type="button" class="l-cfg__opt" data-grupo="suelo" data-id="porcelanico-piedra" data-extra="7200" aria-pressed="false"><img src="assets/spira/muestras/suelo-porcelanico-piedra.webp" alt="" width="240" height="240" loading="lazy"><span class="l-cfg__name">Porcelánico efecto piedra</span></button></li>
+            </ul>
+          </fieldset>
+          <fieldset class="l-cfg__group" data-aparece>
+            <legend>Cocina</legend>
+            <ul role="list">
+              <li><button type="button" class="l-cfg__opt is-active" data-grupo="cocina" data-id="arena-marmol" data-extra="0" aria-pressed="true"><img src="assets/spira/muestras/cocina-arena-marmol.webp" alt="" width="240" height="240" loading="lazy"><span class="l-cfg__name">Arena y mármol</span></button></li>
+              <li><button type="button" class="l-cfg__opt" data-grupo="cocina" data-id="roble-cuarzo" data-extra="6500" aria-pressed="false"><img src="assets/spira/muestras/cocina-roble-cuarzo.webp" alt="" width="240" height="240" loading="lazy"><span class="l-cfg__name">Roble y cuarzo blanco</span></button></li>
+              <li><button type="button" class="l-cfg__opt" data-grupo="cocina" data-id="grafito-porcelanico" data-extra="8900" aria-pressed="false"><img src="assets/spira/muestras/cocina-grafito-porcelanico.webp" alt="" width="240" height="240" loading="lazy"><span class="l-cfg__name">Grafito y piedra gris</span></button></li>
+            </ul>
+          </fieldset>
+        </div>
+        <figure class="l-cfg__render" data-aparece>
+          <img src="assets/spira/cocina/cocina-roble-natural-arena-marmol-1200.webp" srcset="assets/spira/cocina/cocina-roble-natural-arena-marmol-1200.webp 1200w, assets/spira/cocina/cocina-roble-natural-arena-marmol-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width="2400" height="1600" loading="lazy" data-combo="roble-natural|arena-marmol" class="is-active">
+          <img src="assets/spira/cocina/cocina-roble-natural-roble-cuarzo-1200.webp" srcset="assets/spira/cocina/cocina-roble-natural-roble-cuarzo-1200.webp 1200w, assets/spira/cocina/cocina-roble-natural-roble-cuarzo-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width="2400" height="1600" loading="lazy" data-combo="roble-natural|roble-cuarzo">
+          <img src="assets/spira/cocina/cocina-roble-natural-grafito-porcelanico-1200.webp" srcset="assets/spira/cocina/cocina-roble-natural-grafito-porcelanico-1200.webp 1200w, assets/spira/cocina/cocina-roble-natural-grafito-porcelanico-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width="2400" height="1600" loading="lazy" data-combo="roble-natural|grafito-porcelanico">
+          <img src="assets/spira/cocina/cocina-roble-espiga-arena-marmol-1200.webp" srcset="assets/spira/cocina/cocina-roble-espiga-arena-marmol-1200.webp 1200w, assets/spira/cocina/cocina-roble-espiga-arena-marmol-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width="2400" height="1600" loading="lazy" data-combo="roble-espiga|arena-marmol">
+          <img src="assets/spira/cocina/cocina-roble-espiga-roble-cuarzo-1200.webp" srcset="assets/spira/cocina/cocina-roble-espiga-roble-cuarzo-1200.webp 1200w, assets/spira/cocina/cocina-roble-espiga-roble-cuarzo-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width="2400" height="1600" loading="lazy" data-combo="roble-espiga|roble-cuarzo">
+          <img src="assets/spira/cocina/cocina-roble-espiga-grafito-porcelanico-1200.webp" srcset="assets/spira/cocina/cocina-roble-espiga-grafito-porcelanico-1200.webp 1200w, assets/spira/cocina/cocina-roble-espiga-grafito-porcelanico-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width="2400" height="1600" loading="lazy" data-combo="roble-espiga|grafito-porcelanico">
+          <img src="assets/spira/cocina/cocina-porcelanico-piedra-arena-marmol-1200.webp" srcset="assets/spira/cocina/cocina-porcelanico-piedra-arena-marmol-1200.webp 1200w, assets/spira/cocina/cocina-porcelanico-piedra-arena-marmol-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width="2400" height="1600" loading="lazy" data-combo="porcelanico-piedra|arena-marmol">
+          <img src="assets/spira/cocina/cocina-porcelanico-piedra-roble-cuarzo-1200.webp" srcset="assets/spira/cocina/cocina-porcelanico-piedra-roble-cuarzo-1200.webp 1200w, assets/spira/cocina/cocina-porcelanico-piedra-roble-cuarzo-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width="2400" height="1600" loading="lazy" data-combo="porcelanico-piedra|roble-cuarzo">
+          <img src="assets/spira/cocina/cocina-porcelanico-piedra-grafito-porcelanico-1200.webp" srcset="assets/spira/cocina/cocina-porcelanico-piedra-grafito-porcelanico-1200.webp 1200w, assets/spira/cocina/cocina-porcelanico-piedra-grafito-porcelanico-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 62vw" alt="" width="2400" height="1600" loading="lazy" data-combo="porcelanico-piedra|grafito-porcelanico">
+          <figcaption class="l-cfg__tag"><span>Infografía de Archviz·dm</span><span data-cfg-combo>Tarima de roble natural · Arena y mármol</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="l-section" aria-labelledby="dif-titulo">
+      <div class="l-wrap">
+        <header class="l-head">
+          <h2 class="l-title" id="dif-titulo" data-aparece>Tu web cuenta. Spira deja elegir.</h2>
+          <p class="l-head__text" data-aparece>Lo mismo que ya enseñas, pero para que el comprador decida.</p>
+        </header>
+        <div class="l-vs">
+          <div class="l-vs__col l-vs__col--antes" data-aparece>
+            <p class="l-vs__label">La web de una promoción, hoy</p>
+            <ul role="list"><li><svg class="l-vs__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><div><strong>Fotos y un PDF de planos</strong><span>Cuesta saber dónde está cada casa.</span></div></li><li><svg class="l-vs__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><div><strong>Disponibilidad de hace semanas</strong><span>Se actualiza cuando alguien se acuerda.</span></div></li><li><svg class="l-vs__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><div><strong>Precio a consultar</strong><span>El comprador se va sin saber si puede.</span></div></li><li><svg class="l-vs__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><div><strong>«Quiero información»</strong><span>Un nombre y un teléfono, nada más.</span></div></li></ul>
+          </div>
+          <div class="l-vs__col l-vs__col--spira" data-aparece>
+            <p class="l-vs__label">Con Spira</p>
+            <ul role="list"><li><svg class="l-vs__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>El plano de la promoción, casa a casa</strong><span>Cada vivienda se elige pulsando sobre ella.</span></div></li><li><svg class="l-vs__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Libre, reservada o vendida, al día</strong><span>Lo cambia tu equipo y se ve al momento.</span></div></li><li><svg class="l-vs__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Precio de cada vivienda y de cada mejora</strong><span>El total cambia con cada acabado.</span></div></li><li><svg class="l-vs__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><div><strong>Una solicitud que ya lo dice todo</strong><span>Vivienda, acabados, garaje y precio total.</span></div></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="l-aerea" id="plano" aria-labelledby="plano-titulo">
+      <div class="l-wrap l-aerea__head">
+        <div>
+          <p class="l-eyebrow" data-aparece>Pruébalo aquí</p>
+          <h2 class="l-title" id="plano-titulo" data-aparece>Toda la promoción, casa a casa</h2>
+          <p class="l-body" data-aparece>Así ve el comprador Residencial Alba. Cada punto es una vivienda con su estado y su precio de hoy.</p>
+        </div>
+        <dl class="l-figures l-aerea__figures" data-aparece>
+          <div><dt>viviendas</dt><dd data-cifra="total">18</dd></div>
+          <div><dt>disponibles hoy</dt><dd data-cifra="disponible">11</dd></div>
+        </dl>
+      </div>
+      <div class="l-wrap">
+        <div class="l-aerea__frame l-bleed-both" data-aparece>
+          <div class="l-aerea__scroller">
+            <div class="l-aerea__stage" data-aerea="alba">
+              <img src="assets/alba/exterior/aerea.webp" alt="Vista aérea de Residencial Alba con sus 18 viviendas, la piscina comunitaria y la pista de pádel." width="2400" height="1350" loading="lazy">
+              <div class="l-aerea__pins"></div>
+            </div>
+          </div>
+          <div class="l-aerea__card" aria-live="polite"></div>
+          <ul class="l-legend l-aerea__legend" role="list">
+            <li><i class="is-disponible"></i>Disponible</li>
+            <li><i class="is-reservada"></i>Reservada</li>
+            <li><i class="is-vendida"></i>Vendida</li>
+          </ul>
+        </div>
+        <div class="l-aerea__pie">
+          <span>Residencial Alba · Imagen ilustrativa</span>
+          <a class="link" href="configurador.html?p=alba#/">Ver Residencial Alba</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-section" id="archviz" aria-labelledby="arch-titulo">
+      <div class="l-wrap l-golden">
+        <div class="l-golden__text">
+          <p class="l-eyebrow" data-aparece>Las imágenes</p>
+          <h2 class="l-title" id="arch-titulo" data-aparece>Infografía de verdad, no fotos de catálogo</h2>
+          <p class="l-body" data-aparece>Cada acabado que elige el comprador es un render del mismo modelo 3D de tu promoción. Lo hace Archviz·dm, el estudio de infografía para promotoras de obra nueva que monta Spira. Estas son infografías de promociones reales.</p>
+          <p data-aparece><a class="link" href="https://archvizdm.com/proyectos.html" rel="noopener">Ver más proyectos en archvizdm.com</a></p>
+        </div>
+        <div class="l-gallery l-golden__media l-bleed-right" data-aparece>
+          <figure class="l-gallery__a"><img src="assets/archvizdm/penaherbosa-27-interior-1200.webp" srcset="assets/archvizdm/penaherbosa-27-interior-1200.webp 1200w, assets/archvizdm/penaherbosa-27-interior-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 40vw" alt="Infografía interior de salón comedor de Peñaherbosa 27." loading="lazy" width="2400" height="1350"><figcaption><a href="https://archvizdm.com/proyectos/penaherbosa-27.html" rel="noopener">Peñaherbosa 27 · Interior</a></figcaption></figure>
+          <figure class="l-gallery__b"><img src="assets/archvizdm/acacio-exterior-1200.webp" srcset="assets/archvizdm/acacio-exterior-1200.webp 1200w, assets/archvizdm/acacio-exterior-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 40vw" alt="Infografía exterior de una vivienda con piscina del proyecto Acacio." loading="lazy" width="2400" height="1350"><figcaption><a href="https://archvizdm.com/proyectos/acacio.html" rel="noopener">Acacio · Exterior</a></figcaption></figure>
+          <figure class="l-gallery__c"><img src="assets/archvizdm/infantes-15-salon-1200.webp" srcset="assets/archvizdm/infantes-15-salon-1200.webp 1200w, assets/archvizdm/infantes-15-salon-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 40vw" alt="Infografía interior de salón de Infantes 15." loading="lazy" width="2400" height="1350"><figcaption><a href="https://archvizdm.com/proyectos/infantes-15.html" rel="noopener">Infantes 15 · Interior</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-section l-showcase" aria-labelledby="sc-titulo" data-showcase>
+      <div class="l-wrap l-head l-head--row">
+        <div>
+          <p class="l-eyebrow" data-aparece>Proyectos de Archviz·dm</p>
+          <h2 class="l-title" id="sc-titulo" data-aparece>Imágenes que venden antes de la obra</h2>
+        </div>
+        <div class="l-showcase__nav">
+          <button class="l-showcase__btn" type="button" data-dir="-1" aria-label="Proyecto anterior"></button>
+          <button class="l-showcase__btn l-showcase__btn--next" type="button" data-dir="1" aria-label="Proyecto siguiente"></button>
+        </div>
+      </div>
+      <ul class="l-showcase__track" role="list" tabindex="0" aria-label="Infografías de proyectos de Archviz·dm">
+          <li class="l-showcase__item">
+            <a href="https://archvizdm.com/proyectos/quinta-atlantica.html" rel="noopener" draggable="false">
+              <span class="l-showcase__media"><img src="assets/archvizdm/quinta-atlantica-piscina-1200.webp" srcset="assets/archvizdm/quinta-atlantica-piscina-1200.webp 1200w, assets/archvizdm/quinta-atlantica-piscina-2400.webp 2400w" sizes="(max-width: 720px) 86vw, 68vw" alt="Infografía de la piscina de Quinta Atlántica con vistas al mar." loading="lazy" width="2400" height="1350" draggable="false"></span>
+              <span class="l-showcase__cap"><strong>Quinta Atlántica</strong><span>Piscina y zonas comunes</span></span>
+            </a>
+          </li>
+          <li class="l-showcase__item">
+            <a href="https://archvizdm.com/proyectos/perez-galdos.html" rel="noopener" draggable="false">
+              <span class="l-showcase__media"><img src="assets/archvizdm/perez-galdos-interior-1200.webp" srcset="assets/archvizdm/perez-galdos-interior-1200.webp 1200w, assets/archvizdm/perez-galdos-interior-2400.webp 2400w" sizes="(max-width: 720px) 86vw, 68vw" alt="Infografía del portal del Residencial Pérez Galdós." loading="lazy" width="2400" height="1350" draggable="false"></span>
+              <span class="l-showcase__cap"><strong>Residencial Pérez Galdós</strong><span>Portal</span></span>
+            </a>
+          </li>
+          <li class="l-showcase__item">
+            <a href="https://archvizdm.com/proyectos/la-gerra.html" rel="noopener" draggable="false">
+              <span class="l-showcase__media"><img src="assets/archvizdm/la-gerra-exterior-1200.webp" srcset="assets/archvizdm/la-gerra-exterior-1200.webp 1200w, assets/archvizdm/la-gerra-exterior-2400.webp 2400w" sizes="(max-width: 720px) 86vw, 68vw" alt="Infografía exterior del edificio La Gerra." loading="lazy" width="2400" height="1350" draggable="false"></span>
+              <span class="l-showcase__cap"><strong>La Gerra</strong><span>Edificio de viviendas</span></span>
+            </a>
+          </li>
+          <li class="l-showcase__item">
+            <a href="https://archvizdm.com/proyectos/acacio.html" rel="noopener" draggable="false">
+              <span class="l-showcase__media"><img src="assets/archvizdm/acacio-terraza-1200.webp" srcset="assets/archvizdm/acacio-terraza-1200.webp 1200w, assets/archvizdm/acacio-terraza-2400.webp 2400w" sizes="(max-width: 720px) 86vw, 68vw" alt="Infografía de la terraza de una vivienda de Acacio con vistas al mar." loading="lazy" width="2400" height="1350" draggable="false"></span>
+              <span class="l-showcase__cap"><strong>Acacio</strong><span>Terraza</span></span>
+            </a>
+          </li>
+          <li class="l-showcase__item">
+            <a href="https://archvizdm.com/proyectos/novalinas.html" rel="noopener" draggable="false">
+              <span class="l-showcase__media"><img src="assets/archvizdm/novalinas-exterior-1200.webp" srcset="assets/archvizdm/novalinas-exterior-1200.webp 1200w, assets/archvizdm/novalinas-exterior-2400.webp 2400w" sizes="(max-width: 720px) 86vw, 68vw" alt="Infografía exterior de la urbanización Novalinas." loading="lazy" width="2400" height="1350" draggable="false"></span>
+              <span class="l-showcase__cap"><strong>Novalinas</strong><span>Urbanización</span></span>
+            </a>
+          </li>
+          <li class="l-showcase__item">
+            <a href="https://archvizdm.com/proyectos/perez-galdos.html" rel="noopener" draggable="false">
+              <span class="l-showcase__media"><img src="assets/archvizdm/perez-galdos-dormitorio-1200.webp" srcset="assets/archvizdm/perez-galdos-dormitorio-1200.webp 1200w, assets/archvizdm/perez-galdos-dormitorio-2400.webp 2400w" sizes="(max-width: 720px) 86vw, 68vw" alt="Infografía de un dormitorio del Residencial Pérez Galdós." loading="lazy" width="2400" height="1350" draggable="false"></span>
+              <span class="l-showcase__cap"><strong>Residencial Pérez Galdós</strong><span>Dormitorio principal</span></span>
+            </a>
+          </li>
+          <li class="l-showcase__item">
+            <a href="https://archvizdm.com/proyectos/villas-de-quintana.html" rel="noopener" draggable="false">
+              <span class="l-showcase__media"><img src="assets/archvizdm/villas-de-quintana-aerea-1200.webp" srcset="assets/archvizdm/villas-de-quintana-aerea-1200.webp 1200w, assets/archvizdm/villas-de-quintana-aerea-2400.webp 2400w" sizes="(max-width: 720px) 86vw, 68vw" alt="Infografía aérea de Villas de Quintana." loading="lazy" width="2400" height="1350" draggable="false"></span>
+              <span class="l-showcase__cap"><strong>Villas de Quintana</strong><span>Vista aérea</span></span>
+            </a>
+          </li>
+          <li class="l-showcase__item">
+            <a href="https://archvizdm.com/proyectos/infantes-15.html" rel="noopener" draggable="false">
+              <span class="l-showcase__media"><img src="assets/archvizdm/infantes-15-exterior-1200.webp" srcset="assets/archvizdm/infantes-15-exterior-1200.webp 1200w, assets/archvizdm/infantes-15-exterior-2400.webp 2400w" sizes="(max-width: 720px) 86vw, 68vw" alt="Infografía exterior de la vivienda de Infantes 15." loading="lazy" width="2400" height="1350" draggable="false"></span>
+              <span class="l-showcase__cap"><strong>Infantes 15</strong><span>Vivienda unifamiliar</span></span>
+            </a>
+          </li>
+      </ul>
+      <div class="l-wrap l-showcase__foot">
+        <span class="l-showcase__bar" aria-hidden="true"><i></i></span>
+        <a class="link" href="https://archvizdm.com/proyectos.html" rel="noopener">Ver todos los proyectos en archvizdm.com</a>
+      </div>
+    </section>
+
+    <section class="l-section" aria-labelledby="prom-titulo">
+      <div class="l-wrap">
+        <header class="l-head">
+          <p class="l-eyebrow" data-aparece>Lo que gana la promotora</p>
+          <h2 class="l-title" id="prom-titulo" data-aparece>Vende la casa antes de construirla</h2>
+        </header>
+      </div>
+      <div class="l-wrap l-golden l-golden--rev">
+        <div class="l-photo-lead l-bleed-left">
+          <figure class="l-photo l-photo--tall" data-foto data-aparece>
+            <img src="assets/spira/personas/oficina-ventas-2.webp" alt="Una pareja elige su vivienda en una tablet en la oficina de ventas, junto a la maqueta." loading="lazy">
+            <span class="l-photo__slot" aria-hidden="true">Foto pendiente: pareja eligiendo vivienda en una tablet</span>
+            <figcaption class="l-photo__tag">Imagen ilustrativa</figcaption>
+          </figure>
+          <aside class="l-lead-card" aria-label="Ejemplo de solicitud recibida" data-aparece>
+            <p class="l-lead-card__top"><span class="l-dot" aria-hidden="true"></span> Nueva solicitud <span class="l-lead-card__time">hace 2 min</span></p>
+            <p class="l-lead-card__title">Vivienda P-05, Residencial Alba</p>
+            <dl class="l-lead-card__list">
+              <div><dt>Tipo</dt><dd>Chalet individual, 4 dormitorios</dd></div>
+              <div><dt>Suelo</dt><dd>Tarima de roble natural</dd></div>
+              <div><dt>Total</dt><dd class="l-lead-card__total">594.800 €</dd></div>
+            </dl>
+          </aside>
+        </div>
+        <ol class="l-gains" role="list">
+          <li data-aparece>
+            <h3>Solicitudes cualificadas</h3>
+            <p>Cada solicitud llega con la vivienda, los acabados y el precio que ha visto el comprador. Tu comercial llama sabiendo de qué hablar.</p>
+          </li>
+          <li data-aparece>
+            <h3>Disponibilidad al día</h3>
+            <p>Marcas una vivienda como reservada, publicas, y la web lo enseña en ese momento.</p>
+          </li>
+          <li data-aparece>
+            <h3>Dentro de tu web</h3>
+            <p>Con tu marca y tus colores, en tu dominio. Spira solo aparece en el pie.</p>
+          </li>
+          <li data-aparece>
+            <h3>También en la oficina de ventas</h3>
+            <p>En una tablet, para enseñar la promoción con el comprador delante.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <figure class="l-bleed l-bleed--short" data-aparece>
+      <div class="l-bleed__img"><img src="assets/spira/personas/piscina-villa.webp" alt="Una pareja descansa junto a la piscina de una villa frente al mar." loading="lazy" width="2400" height="1029" data-parallax></div>
+      <figcaption class="l-wrap l-caption"><span>Descubre hoy tu nueva casa</span><span>Imagen ilustrativa</span></figcaption>
+    </figure>
+
+    <!-- Conoce Spira: capturas reales de la herramienta (npm run capturas) -->
+    <section class="l-section" aria-labelledby="rutas-titulo">
+      <div class="l-wrap">
+        <header class="l-head">
+          <p class="l-eyebrow" data-aparece>Conoce Spira</p>
+          <h2 class="l-title" id="rutas-titulo" data-aparece>Empieza por donde quieras</h2>
+        </header>
+        <ul class="l-routes l-routes--golden" role="list">
+          <li data-aparece>
+            <a class="l-route" href="promociones.html">
+              <span class="l-route__media"><img src="assets/spira/capturas/v2/listado.webp" alt="" loading="lazy" width="1280" height="800"></span>
+              <span class="l-route__name">Promociones</span>
+              <span class="l-route__text">Todas las promociones en venta, con precio y viviendas libres.</span>
+            </a>
+          </li>
+          <li data-aparece>
+            <a class="l-route" href="para-promotoras.html">
+              <span class="l-route__media"><img src="assets/spira/capturas/v2/panel.webp" alt="" loading="lazy" width="1280" height="800"></span>
+              <span class="l-route__name">Para promotoras</span>
+              <span class="l-route__text">Lo que ve el comprador y lo que gestiona tu equipo.</span>
+            </a>
+          </li>
+          <li data-aparece>
+            <a class="l-route" href="servicio.html">
+              <span class="l-route__media"><img src="assets/spira/capturas/v2/plano.webp" alt="" loading="lazy" width="1280" height="800"></span>
+              <span class="l-route__name">Servicio y precio</span>
+              <span class="l-route__text">Qué incluye, cómo se monta y cómo se paga.</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="l-cta" aria-labelledby="cta-titulo">
+      <div class="l-wrap l-cta__in">
+        <div>
+          <h2 class="l-title" id="cta-titulo" data-aparece>Enséñanos tu próxima promoción</h2>
+          <p class="l-body" data-aparece>Mándanos los planos y te enseñamos cómo quedaría en Spira, en una reunión de 30 minutos.</p>
+        </div>
+        <div class="l-actions" data-aparece>
+          <a class="btn btn--primary btn--l btn--next" href="contacto.html">Pedir una reunión</a>
+          <a class="btn btn--secondary btn--l" href="promociones.html">Ver promociones</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="l-footer">
+    <div class="l-wrap">
+      <div class="l-footer__grid">
+        <div class="l-footer__about">
+          <a class="l-brand l-brand--inverse" href="./" aria-label="Spira, inicio"><img class="l-brand__logo" src="assets/spira/logo/spira-archvizdm-blanco.svg" alt="Spira by archvizdm" width="273" height="97"></a>
+          <p>Configurador de viviendas para obra nueva. Un servicio de Archviz·dm, infografía y configuradores para promotoras.</p>
+        </div>
+        <nav aria-label="Spira">
+          <p class="l-footer__title">Spira</p>
+          <a href="para-compradores.html">Para compradores</a>
+          <a href="para-promotoras.html">Para promotoras</a>
+          <a href="servicio.html">Servicio y precio</a>
+          <a href="sobre.html">Sobre Spira</a>
+          <a href="contacto.html">Contacto</a>
+        </nav>
+        <nav aria-label="Ejemplos">
+          <p class="l-footer__title">Promociones</p>
+          <a href="promociones.html">Todas las promociones</a>
+          <a href="configurador.html?promotora=brezo">Brezo Promociones</a>
+          <a href="configurador.html?promotora=arenal">Arenal Residencial</a>
+        </nav>
+        <nav aria-label="Promotoras">
+          <p class="l-footer__title">Promotoras</p>
+          <a href="https://archvizdm.com" rel="noopener">archvizdm.com</a>
+        </nav>
+      </div>
+      <p class="l-footer__legal">Los ejemplos usan promociones y datos ficticios.</p>
+    </div>
+  </footer>
+</body>
+</html>

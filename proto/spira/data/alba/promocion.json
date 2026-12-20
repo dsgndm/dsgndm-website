@@ -1,0 +1,556 @@
+{
+  "_nota": "Promoción ficticia de ejemplo. Los campos con [S] en 'supuestos' son inventados y se sustituyen al tener una promoción real.",
+  "id": "alba",
+  "nombre": "Residencial Alba",
+  "tipo": "chalets",
+  "lema": "Descubre hoy tu nueva casa",
+  "descripcion": "18 viviendas unifamiliares con parcela propia: chalets individuales, pareados y adosados, a cinco minutos de la playa.",
+  "ubicacion": "Liencres, Cantabria",
+  "entregaPrevista": "2028",
+  "promotora": "Brezo Promociones",
+  "promotoraId": "brezo",
+  "webSpira": true,
+  "moneda": "EUR",
+  "notaPrecio": "Precios sin IVA. Información orientativa, sin valor contractual.",
+  "contacto": {
+    "telefono": "+34 942 000 000",
+    "email": "ventas@ejemplo.com",
+    "endpointSolicitud": null,
+    "plazoRespuesta": "Un comercial te llamará en 24–48 h laborables."
+  },
+  "fuentes": {
+    "viviendas": "viviendas.csv",
+    "masterplan": "masterplan.json",
+    "refrescoDisponibilidadSeg": 60,
+    "entorno": "entorno.json"
+  },
+  "zonas": [
+    {
+      "id": "F1",
+      "nombre": "Fase 1"
+    },
+    {
+      "id": "F2",
+      "nombre": "Fase 2"
+    }
+  ],
+  "tipologias": [
+    {
+      "id": "AIS",
+      "nombre": "Chalet individual",
+      "categoria": "aislado",
+      "dormitorios": 4,
+      "banos": 3,
+      "m2Construidos": 190,
+      "m2Utiles": 158,
+      "plantas": [
+        {
+          "id": "baja",
+          "nombre": "Planta baja",
+          "plano": "assets/alba/planos/v2/AIS-baja.svg"
+        },
+        {
+          "id": "primera",
+          "nombre": "Planta primera",
+          "plano": "assets/alba/planos/v2/AIS-primera.svg"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/alba/exterior/aislado-lateral-960.webp",
+      "galeria": [
+        {
+          "src": "assets/alba/exterior/aislado.webp",
+          "miniatura": "assets/alba/exterior/aislado-960.webp",
+          "titulo": "Chalet individual con piscina"
+        },
+        {
+          "src": "assets/alba/exterior/aislado-lateral.webp",
+          "miniatura": "assets/alba/exterior/aislado-lateral-960.webp",
+          "titulo": "Porche y jardín"
+        },
+        {
+          "src": "assets/alba/interior/salon.webp",
+          "miniatura": "assets/alba/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/alba/renders/cocina-roble-natural-arena-marmol.webp",
+          "miniatura": "assets/alba/renders/cocina-roble-natural-arena-marmol-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/alba/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/alba/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño principal"
+        },
+        {
+          "src": "assets/alba/interior/dormitorio.webp",
+          "miniatura": "assets/alba/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio principal"
+        }
+      ]
+    },
+    {
+      "id": "PAR",
+      "nombre": "Pareado",
+      "categoria": "pareado",
+      "dormitorios": 4,
+      "banos": 3,
+      "m2Construidos": 165,
+      "m2Utiles": 137,
+      "plantas": [
+        {
+          "id": "baja",
+          "nombre": "Planta baja",
+          "plano": "assets/alba/planos/v2/PAR-baja.svg"
+        },
+        {
+          "id": "primera",
+          "nombre": "Planta primera",
+          "plano": "assets/alba/planos/v2/PAR-primera.svg"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/alba/exterior/pareados-960.webp",
+      "galeria": [
+        {
+          "src": "assets/alba/exterior/pareados.webp",
+          "miniatura": "assets/alba/exterior/pareados-960.webp",
+          "titulo": "Pareados"
+        },
+        {
+          "src": "assets/alba/exterior/jardin.webp",
+          "miniatura": "assets/alba/exterior/jardin-960.webp",
+          "titulo": "Jardín privado"
+        },
+        {
+          "src": "assets/alba/interior/salon.webp",
+          "miniatura": "assets/alba/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/alba/renders/cocina-roble-natural-arena-marmol.webp",
+          "miniatura": "assets/alba/renders/cocina-roble-natural-arena-marmol-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/alba/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/alba/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño principal"
+        },
+        {
+          "src": "assets/alba/interior/dormitorio.webp",
+          "miniatura": "assets/alba/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio principal"
+        }
+      ]
+    },
+    {
+      "id": "ADO",
+      "nombre": "Adosado",
+      "categoria": "adosado",
+      "dormitorios": 3,
+      "banos": 2,
+      "m2Construidos": 140,
+      "m2Utiles": 116,
+      "plantas": [
+        {
+          "id": "baja",
+          "nombre": "Planta baja",
+          "plano": "assets/alba/planos/v2/ADO-baja.svg"
+        },
+        {
+          "id": "primera",
+          "nombre": "Planta primera",
+          "plano": "assets/alba/planos/v2/ADO-primera.svg"
+        }
+      ],
+      "vistas": "estandar",
+      "imagen": "assets/alba/exterior/adosados-960.webp",
+      "galeria": [
+        {
+          "src": "assets/alba/exterior/adosados.webp",
+          "miniatura": "assets/alba/exterior/adosados-960.webp",
+          "titulo": "Adosados"
+        },
+        {
+          "src": "assets/alba/exterior/zona-comun.webp",
+          "miniatura": "assets/alba/exterior/zona-comun-960.webp",
+          "titulo": "Zona común"
+        },
+        {
+          "src": "assets/alba/interior/salon.webp",
+          "miniatura": "assets/alba/interior/salon-960.webp",
+          "titulo": "Salón"
+        },
+        {
+          "src": "assets/alba/renders/cocina-roble-natural-arena-marmol.webp",
+          "miniatura": "assets/alba/renders/cocina-roble-natural-arena-marmol-960.webp",
+          "titulo": "Cocina"
+        },
+        {
+          "src": "assets/alba/renders/banos/bano-blanco-roble.webp",
+          "miniatura": "assets/alba/renders/banos/bano-blanco-roble-960.webp",
+          "titulo": "Baño principal"
+        },
+        {
+          "src": "assets/alba/interior/dormitorio.webp",
+          "miniatura": "assets/alba/interior/dormitorio-960.webp",
+          "titulo": "Dormitorio principal"
+        }
+      ]
+    }
+  ],
+  "estancias": [
+    {
+      "id": "suelo",
+      "nombre": "Suelo",
+      "opciones": [
+        {
+          "id": "roble-natural",
+          "nombre": "Tarima de roble natural",
+          "detalle": "Roble en lamas anchas, acabado aceitado mate",
+          "muestra": "#c9a882",
+          "base": true,
+          "sobrecoste": {},
+          "textura": "assets/spira/muestras/suelo-roble-natural.webp"
+        },
+        {
+          "id": "roble-espiga",
+          "nombre": "Roble en espiga",
+          "detalle": "Roble macizo en espiga, acabado aceitado",
+          "muestra": "#b98a5a",
+          "sobrecoste": {
+            "AIS": 9800,
+            "PAR": 8400,
+            "ADO": 6900
+          },
+          "textura": "assets/spira/muestras/suelo-roble-espiga.webp"
+        },
+        {
+          "id": "porcelanico-piedra",
+          "nombre": "Porcelánico efecto piedra",
+          "detalle": "Gran formato 120 × 120 cm, efecto piedra caliza",
+          "muestra": "#c9c1b4",
+          "sobrecoste": {
+            "AIS": 7200,
+            "PAR": 6100,
+            "ADO": 5000
+          },
+          "textura": "assets/spira/muestras/suelo-porcelanico-piedra.webp"
+        }
+      ]
+    },
+    {
+      "id": "cocina",
+      "nombre": "Cocina",
+      "opciones": [
+        {
+          "id": "arena-marmol",
+          "nombre": "Arena y mármol",
+          "detalle": "Frentes lacados arena, encimera y frente efecto mármol",
+          "muestra": "#b9b0a5",
+          "base": true,
+          "sobrecoste": {},
+          "textura": "assets/spira/muestras/cocina-arena-marmol.webp"
+        },
+        {
+          "id": "roble-cuarzo",
+          "nombre": "Roble y cuarzo blanco",
+          "detalle": "Frentes chapa de roble, encimera y frente de cuarzo blanco",
+          "muestra": "#a77b4f",
+          "sobrecoste": {
+            "AIS": 6500,
+            "PAR": 6500,
+            "ADO": 5400
+          },
+          "textura": "assets/spira/muestras/cocina-roble-cuarzo.webp"
+        },
+        {
+          "id": "grafito-porcelanico",
+          "nombre": "Grafito y piedra gris",
+          "detalle": "Frentes grafito mate, encimera y frente porcelánico gris",
+          "muestra": "#3d3f42",
+          "sobrecoste": {
+            "AIS": 8900,
+            "PAR": 8900,
+            "ADO": 7600
+          },
+          "textura": "assets/spira/muestras/cocina-grafito-porcelanico.webp"
+        }
+      ]
+    },
+    {
+      "id": "bano",
+      "nombre": "Baño",
+      "opciones": [
+        {
+          "id": "blanco-roble",
+          "nombre": "Blanco y roble",
+          "detalle": "Porcelánico blanco, mueble suspendido de roble",
+          "muestra": "#f2f1ee",
+          "base": true,
+          "sobrecoste": {},
+          "textura": "assets/spira/muestras/bano-blanco-roble.webp"
+        },
+        {
+          "id": "marmol",
+          "nombre": "Efecto mármol",
+          "detalle": "Porcelánico efecto mármol, grifería negra",
+          "muestra": "#d8d4cf",
+          "sobrecoste": {
+            "AIS": 3200,
+            "PAR": 3200,
+            "ADO": 2100
+          },
+          "textura": "assets/spira/muestras/bano-marmol.webp"
+        },
+        {
+          "id": "microcemento",
+          "nombre": "Microcemento",
+          "detalle": "Microcemento gris en paredes y suelo",
+          "muestra": "#9a9792",
+          "sobrecoste": {
+            "AIS": 4100,
+            "PAR": 4100,
+            "ADO": 2900
+          },
+          "textura": "assets/spira/muestras/bano-microcemento.webp"
+        }
+      ]
+    }
+  ],
+  "vistasRender": {
+    "estandar": [
+      {
+        "id": "salon-cocina",
+        "nombre": "Cocina",
+        "estancias": [
+          "suelo",
+          "cocina"
+        ],
+        "imagen": "assets/alba/renders/cocina-{suelo}-{cocina}.webp"
+      },
+      {
+        "id": "bano",
+        "nombre": "Baño principal",
+        "estancias": [
+          "bano"
+        ],
+        "imagen": "assets/alba/renders/banos/bano-{bano}.webp"
+      }
+    ]
+  },
+  "supuestos": [
+    "[S] Ubicación, fecha de entrega, promotora y contacto inventados.",
+    "[S] Superficies, precios y sobrecostes de acabados inventados (IVA no incluido).",
+    "[S] Planos esquemáticos. Fotos exteriores generadas con IA y renders interiores de una escena 3D de ejemplo: imágenes ilustrativas, no un proyecto real.",
+    "[S] Reparto en fases: Fase 1 P-01 a P-10, Fase 2 P-11 a P-18.",
+    "[S] Descripción, galería y equipamientos inventados.",
+    "[S] Ubicación exacta en Liencres elegida al azar (coordenadas); el entorno sale de OpenStreetMap.",
+    "[S] Memoria de calidades inventada."
+  ],
+  "descripcionLarga": [
+    "Residencial Alba son 18 viviendas unifamiliares en una urbanización cerrada de Liencres, entre las Dunas de Liencres y Santander. Cada casa tiene parcela propia y jardín, y los chalets individuales suman piscina privada.",
+    "Las viviendas se construyen con estructura de hormigón, fachada ventilada y aerotermia, y aspiran a la calificación energética A. Todas tienen dos plantas, garaje en parcela y orientación pensada para el jardín."
+  ],
+  "datosClave": [
+    {
+      "etiqueta": "Viviendas",
+      "valor": "18"
+    },
+    {
+      "etiqueta": "Tipologías",
+      "valor": "Chalets individuales, pareados y adosados"
+    },
+    {
+      "etiqueta": "Parcelas",
+      "valor": "165 a 688 m²"
+    },
+    {
+      "etiqueta": "Dormitorios",
+      "valor": "3 y 4"
+    },
+    {
+      "etiqueta": "Calificación energética",
+      "valor": "A (prevista)"
+    },
+    {
+      "etiqueta": "Entrega prevista",
+      "valor": "2028"
+    }
+  ],
+  "galeria": [
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/exterior/aerea.webp",
+      "miniatura": "assets/alba/exterior/aerea-960.webp",
+      "titulo": "Vista aérea de la urbanización"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/exterior/aislado.webp",
+      "miniatura": "assets/alba/exterior/aislado-960.webp",
+      "titulo": "Chalet individual con piscina"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/exterior/aislado-lateral.webp",
+      "miniatura": "assets/alba/exterior/aislado-lateral-960.webp",
+      "titulo": "Chalet individual con porche y jardín"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/exterior/jardin.webp",
+      "miniatura": "assets/alba/exterior/jardin-960.webp",
+      "titulo": "Porche y piscina al atardecer"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/interior/salon.webp",
+      "miniatura": "assets/alba/interior/salon-960.webp",
+      "titulo": "Salón abierto al jardín"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/renders/cocina-roble-natural-arena-marmol.webp",
+      "miniatura": "assets/alba/renders/cocina-roble-natural-arena-marmol-960.webp",
+      "titulo": "Cocina"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/exterior/zona-comun.webp",
+      "miniatura": "assets/alba/exterior/zona-comun-960.webp",
+      "titulo": "Piscina comunitaria y pádel"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/exterior/pareados.webp",
+      "miniatura": "assets/alba/exterior/pareados-960.webp",
+      "titulo": "Pareados"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/exterior/adosados.webp",
+      "miniatura": "assets/alba/exterior/adosados-960.webp",
+      "titulo": "Adosados"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/interior/dormitorio.webp",
+      "miniatura": "assets/alba/interior/dormitorio-960.webp",
+      "titulo": "Dormitorio principal"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/renders/banos/bano-marmol.webp",
+      "miniatura": "assets/alba/renders/banos/bano-marmol-960.webp",
+      "titulo": "Baño principal"
+    },
+    {
+      "tipo": "imagen",
+      "src": "assets/alba/exterior/entorno-playa.webp",
+      "miniatura": "assets/alba/exterior/entorno-playa-960.webp",
+      "titulo": "La playa, a cinco minutos"
+    }
+  ],
+  "equipamientos": [
+    {
+      "icono": "verde",
+      "nombre": "Urbanización cerrada",
+      "detalle": "Acceso con control y 2.400 m² de zonas verdes"
+    },
+    {
+      "icono": "piscina",
+      "nombre": "Piscina comunitaria",
+      "detalle": "Para pareados y adosados; los chalets individuales tienen piscina privada"
+    },
+    {
+      "icono": "padel",
+      "nombre": "Pista de pádel",
+      "detalle": "Cristal panorámico e iluminación"
+    },
+    {
+      "icono": "juegos",
+      "nombre": "Área de juegos infantiles",
+      "detalle": "Suelo de caucho, junto a la zona verde"
+    },
+    {
+      "icono": "parking",
+      "nombre": "Aparcamiento de visitas",
+      "detalle": "12 plazas en la entrada"
+    },
+    {
+      "icono": "bici",
+      "nombre": "Aparcabicis y punto de recarga",
+      "detalle": "Preinstalación de recarga en cada garaje"
+    }
+  ],
+  "folleto": {
+    "src": "assets/alba/docs/folleto-residencial-alba.pdf",
+    "titulo": "Folleto de Residencial Alba",
+    "formato": "PDF",
+    "peso": "marcador de posición [S]"
+  },
+  "coordenadas": {
+    "lat": 43.452,
+    "lon": -3.933
+  },
+  "mapa": {
+    "estilo": "https://tiles.openfreemap.org/styles/positron",
+    "zoom": 12
+  },
+  "entorno": {
+    "nota": "Tiempos calculados por rutas desde la promoción (OSRM). Datos © colaboradores de OpenStreetMap."
+  },
+  "calidades": [
+    {
+      "titulo": "Estructura y cimentación",
+      "texto": "Cimentación y estructura de hormigón armado, con forjado sanitario ventilado en planta baja."
+    },
+    {
+      "titulo": "Fachada",
+      "texto": "Sistema de aislamiento térmico exterior (SATE) acabado en mortero blanco, con revestimiento de madera tecnológica en los porches."
+    },
+    {
+      "titulo": "Cubierta",
+      "texto": "Cubierta inclinada de teja cerámica plana sobre panel aislante."
+    },
+    {
+      "titulo": "Carpintería exterior",
+      "texto": "Aluminio con rotura de puente térmico, doble vidrio bajo emisivo y persianas motorizadas en dormitorios."
+    },
+    {
+      "titulo": "Interiores",
+      "texto": "Tabiquería de placa de yeso con aislamiento acústico. Suelos, cocina y baños según los acabados que elijas en el configurador."
+    },
+    {
+      "titulo": "Climatización y agua caliente",
+      "texto": "Aerotermia con suelo radiante y refrescante, y ventilación mecánica con recuperador de calor."
+    },
+    {
+      "titulo": "Exteriores",
+      "texto": "Parcela vallada con césped, riego automático, plaza de aparcamiento descubierta e iluminación exterior."
+    },
+    {
+      "titulo": "Chalet individual",
+      "texto": "Cuatro fachadas libres, porche cubierto y vaso de piscina en las parcelas que la incluyen.",
+      "tipologias": [
+        "AIS"
+      ]
+    },
+    {
+      "titulo": "Medianera",
+      "texto": "Muro medianero con doble hoja y aislamiento acústico reforzado entre viviendas.",
+      "tipologias": [
+        "PAR",
+        "ADO"
+      ]
+    }
+  ],
+  "imagenesIlustrativas": "Imágenes ilustrativas generadas para esta demostración. No corresponden a un proyecto real.",
+  "portada": {
+    "src": "assets/alba/exterior/aislado.webp",
+    "titulo": "Chalet individual con piscina en Residencial Alba"
+  }
+}

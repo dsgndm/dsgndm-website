@@ -1,0 +1,189 @@
+/* =============================================================================================
+   Spira · sistema de interacción y acabado (15/12)
+   Un único lenguaje para botones, controles elegibles, campos y movimiento. Se carga el último:
+   manda sobre las reglas sueltas anteriores. Paleta: neutros cálidos, marino en la acción,
+   menta solo en marcas y en el hover del botón principal (con texto marino).
+   ============================================================================================= */
+
+/* ---------- Tipografía con más oficio ---------- */
+body { font-feature-settings: "kern", "liga", "ss01"; }
+.title-xl, .title-l { letter-spacing: -0.035em; }
+.title-m { letter-spacing: -0.02em; }
+.price, .price-summary dd, .option__price, .mobile-bar__price strong { font-variant-numeric: tabular-nums lining-nums; }
+.price--l, .price-summary__total dd { font-weight: var(--weight-bold); letter-spacing: -0.03em; }
+.eyebrow { text-transform: uppercase; letter-spacing: var(--tracking-caps); font-size: var(--text-xxs); font-weight: var(--weight-medium); }
+
+/* ---------- Botones: una familia, cuatro jerarquías ---------- */
+.btn {
+  position: relative; isolation: isolate;
+  min-height: var(--control-h); padding: 0 var(--space-6); gap: var(--space-4);
+  border: 0; border-radius: var(--radius-button);
+  font-size: var(--text-s); font-weight: var(--weight-medium); letter-spacing: .005em;
+  transition:
+    background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-press);
+}
+.btn--s { min-height: var(--control-h-s); padding: 0 var(--space-5); font-size: var(--text-s); }
+.btn--l { min-height: 56px; padding: var(--space-4) var(--space-7); font-size: var(--text-m); }
+.btn:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(.975); transition-duration: 60ms; }
+
+/* 1 · Principal: marino con brillo interior; encima, menta con texto marino y se eleva. */
+.btn--primary { background: var(--color-action); color: var(--color-action-text); box-shadow: var(--shadow-button); }
+.btn--primary:hover:not(:disabled) { background: var(--color-action-hover-bg); color: var(--color-action-hover-text); box-shadow: var(--shadow-button-hover); transform: translateY(-1px); }
+.btn--primary:focus-visible { box-shadow: var(--shadow-button), var(--ring-focus); }
+
+/* 2 · Secundario: marino suave. Encima, menta suave. */
+.btn--secondary { background: var(--color-action-subtle); color: var(--color-action); box-shadow: none; }
+.btn--secondary:hover:not(:disabled) { background: var(--color-highlight-subtle); color: var(--color-action); }
+
+/* 3 · Terciario (ghost): solo texto marino; encima, superficie. */
+.btn--ghost { background: transparent; color: var(--color-action); }
+.btn--ghost:hover:not(:disabled) { background: var(--color-surface); }
+
+/* Desactivado: sin transparencias que parezcan un error de carga. */
+.btn:disabled { opacity: 1; background: var(--color-surface-strong); color: var(--color-text-muted); box-shadow: none; cursor: not-allowed; }
+
+/* Botones que avanzan en el recorrido: flecha que empuja hacia delante al pasar el ratón. */
+.btn--next::after {
+  content: ""; flex: none; width: 18px; height: 18px; margin-right: -4px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.btn--next:hover:not(:disabled)::after { transform: translateX(4px); }
+
+/* Enviando: punto que respira en lugar de un texto que salta. */
+.btn[aria-busy="true"] { color: transparent !important; pointer-events: none; }
+.btn[aria-busy="true"]::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--color-action-text); border-right-color: transparent; animation: girar .7s linear infinite;
+}
+@keyframes girar { to { transform: rotate(1turn); } }
+
+/* Enlaces: marino, sin subrayado; encima, una línea que crece desde la izquierda. */
+.link, .link-btn, .save__btn { position: relative; color: var(--color-action); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size var(--duration-base) var(--ease-out), color var(--duration-fast) var(--ease); }
+.link:hover, .link-btn:hover, .save__btn:hover { background-size: 100% 1px; color: var(--color-action); }
+.link--back, .header__actions .link:not(.btn), .footer__links a { background-image: none; }
+.link--back { display: inline-flex; align-items: center; gap: var(--space-3); transition: color var(--duration-fast) var(--ease), gap var(--duration-base) var(--ease-out); }
+.link--back:hover { gap: var(--space-4); }
+
+/* ---------- Controles elegibles: mismo lenguaje en opciones, fichas, pestañas y estancias ---------- */
+.option, .chip span, .wizard__item > button, .wizard__item > span {
+  transition: background-color var(--duration-fast) var(--ease), box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-press), color var(--duration-fast) var(--ease);
+}
+.option { background: var(--color-surface); box-shadow: none; border: 0; }
+.option:hover { background: var(--color-surface-strong); }
+.option:active { transform: scale(.985); transition-duration: 60ms; }
+.option[aria-checked="true"] { background: var(--color-bg); box-shadow: var(--ring-selected), var(--shadow-raised); }
+.option:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+.option[aria-checked="true"]:focus-visible { box-shadow: var(--ring-selected), var(--ring-focus); }
+.option__swatch { border-radius: var(--radius-m); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08), inset 0 -10px 18px -12px rgb(0 0 0 / .25); border: 0; transition: transform var(--duration-base) var(--ease-spring); }
+.option:hover .option__swatch { transform: scale(1.04); }
+.option__swatch::before, .option__swatch::after { transition: opacity var(--duration-fast) var(--ease), transform var(--duration-base) var(--ease-spring); }
+.option__price { font-weight: var(--weight-medium); }
+
+.chip span { background: var(--color-surface); color: var(--color-text); }
+.chip:hover input:not(:checked) + span { background: var(--color-surface-strong); }
+.chip input:checked + span { background: var(--color-action); color: var(--color-action-text); box-shadow: var(--shadow-button); }
+.chip input:focus-visible + span { outline: none; box-shadow: var(--ring-focus); }
+.chips--s .chip input:not(:checked) + span { background: var(--color-bg); }
+
+.wizard__item.is-current > span { box-shadow: var(--ring-selected), var(--shadow-raised); background: var(--color-bg); }
+.wizard__item > button:hover { background: var(--color-surface-strong); }
+.wizard__num { transition: background-color var(--duration-base) var(--ease), transform var(--duration-base) var(--ease-spring); }
+.wizard__item.is-done .wizard__num { animation: encajar var(--duration-slow) var(--ease-spring) both; }
+@keyframes encajar { from { transform: scale(.6); } to { transform: none; } }
+
+/* Pestañas segmentadas con indicador que se desliza (src/motion.js coloca .segmented__thumb). */
+.segmented { position: relative; isolation: isolate; background: var(--color-surface-strong); padding: 4px; border-radius: var(--radius-l); }
+.segmented__item { position: relative; z-index: 1; min-height: 36px; padding: 0 var(--space-6); font-weight: var(--weight-medium); color: var(--color-text-muted); border-radius: var(--radius-m); transition: color var(--duration-base) var(--ease); }
+.segmented__item[aria-selected="true"] { color: var(--color-text); background: transparent; box-shadow: none; }
+.segmented:not(.has-thumb) .segmented__item[aria-selected="true"] { background: var(--color-bg); box-shadow: var(--shadow-raised); }
+.segmented__item:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+.segmented__thumb { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; border-radius: var(--radius-m); background: var(--color-bg); box-shadow: var(--shadow-raised); transition: transform var(--duration-slow) var(--ease-out), width var(--duration-slow) var(--ease-out); pointer-events: none; }
+
+/* ---------- Campos y casillas ---------- */
+.input { border: 0; background-color: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-surface-strong); transition: background-color var(--duration-fast) var(--ease), box-shadow var(--duration-base) var(--ease-out); }
+.input:hover:not(:disabled):not([readonly]) { background-color: var(--color-surface-strong); }
+.input:focus { background-color: var(--color-bg); box-shadow: var(--ring-selected), 0 0 0 4px var(--color-action-subtle); }
+.form--checked .input:invalid { box-shadow: inset 0 0 0 2px var(--color-status-error); background-color: var(--color-bg); }
+.field .label { color: var(--color-text); font-weight: var(--weight-medium); }
+
+.checkbox input, .filter--check input {
+  appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center;
+  width: 22px; height: 22px; margin: 0; border-radius: var(--radius-s);
+  background: var(--color-bg); box-shadow: inset 0 0 0 2px var(--color-border-strong); cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
+}
+.checkbox input::after, .filter--check input::after {
+  content: ""; width: 12px; height: 12px; background: var(--color-action-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: scale(0); transition: transform var(--duration-base) var(--ease-spring);
+}
+.checkbox input:hover, .filter--check input:hover { box-shadow: inset 0 0 0 2px var(--color-text-muted); }
+.checkbox input:checked, .filter--check input:checked { background: var(--color-action); box-shadow: none; }
+.checkbox input:checked::after, .filter--check input:checked::after { transform: scale(1); }
+.checkbox input:focus-visible, .filter--check input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-action), var(--ring-focus); }
+.form--checked .checkbox input:invalid { box-shadow: inset 0 0 0 2px var(--color-status-error); }
+.checkbox { align-items: center; gap: var(--space-5); }
+.checkbox span { line-height: var(--leading-snug); }
+
+/* ---------- Superficies: el precio es la pieza más valiosa del panel ---------- */
+.price-summary { background: var(--color-bg); box-shadow: 0 0 0 1px var(--color-surface-strong), var(--shadow-card); border-radius: var(--radius-l); padding: var(--space-6); }
+.price-summary__total { margin-top: var(--space-4); padding-top: var(--space-5); box-shadow: inset 0 1px 0 var(--color-surface-strong); }
+.price-summary__total dt { font-size: var(--text-m); }
+.price-summary__total dd { color: var(--color-action); }
+.price-summary dd.is-changing { animation: cifra var(--duration-slow) var(--ease-out); }
+@keyframes cifra { 0% { color: var(--color-action); } 30% { color: var(--color-status-success); } 100% { color: var(--color-action); } }
+
+.card { transition: transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out); }
+.card:hover { transform: translateY(var(--motion-lift)); box-shadow: var(--shadow-card-hover); }
+.card__media img, .gallery__media, .ficha-foto img, .confirm__media img { transition: transform 1.2s var(--ease-out); }
+.card:hover .card__media img, .gallery__btn:hover .gallery__media { transform: scale(1.04); }
+
+/* Imágenes: fundido al cargar, sin saltos bruscos. */
+img[loading="lazy"] { animation: aparecer-img var(--duration-slow) var(--ease) both; }
+@keyframes aparecer-img { from { opacity: 0; } }
+
+/* Barra de progreso: el tramo actual respira muy suave para decir «estás aquí». */
+.progress__step.is-current .progress__num { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-highlight) 60%, transparent); animation: latido 2.4s var(--ease) infinite; }
+@keyframes latido { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-highlight) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+.progress__step > a { border-radius: var(--radius-s); transition: color var(--duration-fast) var(--ease); }
+.progress__step.is-done .progress__num { transition: transform var(--duration-base) var(--ease-spring); }
+.progress__step > a:hover .progress__num { transform: scale(1.12); }
+
+/* Cabecera: botón Contactar de la misma familia. */
+.header .btn--secondary { min-height: 40px; }
+
+/* Barra fija móvil: botón principal completo con flecha. */
+.mobile-bar { backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px); background: color-mix(in srgb, var(--color-bg) 94%, transparent) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .progress__step.is-current .progress__num, .wizard__item.is-done .wizard__num, img[loading="lazy"], .price-summary dd.is-changing { animation: none; }
+  .btn--next:hover::after { transform: none; }
+}
+.link--back { color: var(--color-text-muted); }
+.link--back:hover { color: var(--color-text); }
+
+/* Ficha precio sin filas previas: sin separador vacío. */
+.price-summary > .price-summary__total:first-child { margin-top: 0; padding-top: 0; box-shadow: none; }
+
+/* Cabecera de la ficha: cifras clave grandes, como en una ficha de venta impresa. */
+.step-head__kicker { order: -1; margin: 0; text-transform: uppercase; letter-spacing: var(--tracking-caps); font-size: var(--text-xxs); font-weight: var(--weight-medium); }
+.step-head__main .link--back { order: -2; }
+.specs { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-7); margin: var(--space-4) 0 0; }
+.specs div { display: flex; flex-direction: column-reverse; gap: 0; }
+.specs dd { margin: 0; font-family: var(--font-display); font-size: var(--text-l); font-weight: var(--weight-bold); letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.specs dt { font-size: var(--text-s); color: var(--color-text-muted); }
+.specs div + div { padding-left: var(--space-7); box-shadow: inset 1px 0 0 var(--color-surface-strong); }
+@media (max-width: 600px) { .specs { gap: var(--space-5); } .specs div + div { padding-left: 0; box-shadow: none; } .specs div { min-width: 40%; } }
+
+/* Estado como pastilla tintada: se lee de un vistazo. */
+.step-head .status, .card .status { padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--status-c, var(--color-text-muted)) 11%, var(--color-bg)); color: color-mix(in srgb, var(--status-c, var(--color-text)) 80%, var(--color-text)); }
+.status--available { --status-c: var(--color-status-available); }
+.status--reserved { --status-c: var(--color-status-reserved); }
+.status--sold, .status--blocked { --status-c: var(--color-status-sold); }
+.step-head { align-items: flex-end; }

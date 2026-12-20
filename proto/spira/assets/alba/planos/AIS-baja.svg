@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" font-family="system-ui, sans-serif">
+<rect x="40" y="40" width="560" height="400" fill="#fff" stroke="#1a1a1a" stroke-width="8"/>
+<rect x="40" y="40" width="200" height="100.0" fill="#f1f1ee" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="140.0" y="86.0" text-anchor="middle" font-size="15" fill="#1a1a1a">Porche</text>
+<text x="140.0" y="105.0" text-anchor="middle" font-size="12" fill="#6b6b6b">12,5 m²</text>
+<rect x="240" y="40" width="120" height="100.0" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+<text x="300.0" y="86.0" text-anchor="middle" font-size="15" fill="#1a1a1a">Vestíbulo</text>
+<text x="300.0" y="105.0" text-anchor="middle" font-size="12" fill="#6b6b6b">7,5 m²</text>
+<rect x="360" y="40" width="80" height="100.0" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+<text x="400.0" y="86.0" text-anchor="middle" font-size="12" fill="#1a1a1a">Escalera</text>
+<text x="400.0" y="105.0" text-anchor="middle" font-size="12" fill="#6b6b6b">5 m²</text>
+<rect x="440" y="40" width="72.0" height="100.0" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+<text x="476.0" y="86.0" text-anchor="middle" font-size="12" fill="#1a1a1a">Aseo</text>
+<text x="476.0" y="105.0" text-anchor="middle" font-size="12" fill="#6b6b6b">4,5 m²</text>
+<rect x="512.0" y="40" width="88.0" height="100.0" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+<text x="556.0" y="86.0" text-anchor="middle" font-size="12" fill="#1a1a1a">Despensa</text>
+<text x="556.0" y="105.0" text-anchor="middle" font-size="12" fill="#6b6b6b">5,5 m²</text>
+<rect x="40" y="140.0" width="320" height="300.0" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+<text x="200.0" y="286.0" text-anchor="middle" font-size="15" fill="#1a1a1a">Salón-comedor</text>
+<text x="200.0" y="305.0" text-anchor="middle" font-size="12" fill="#6b6b6b">60 m²</text>
+<rect x="360" y="140.0" width="240" height="160" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+<text x="480.0" y="216.0" text-anchor="middle" font-size="15" fill="#1a1a1a">Cocina</text>
+<text x="480.0" y="235.0" text-anchor="middle" font-size="12" fill="#6b6b6b">24 m²</text>
+<rect x="360" y="300.0" width="144.0" height="140.0" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+<text x="432.0" y="366.0" text-anchor="middle" font-size="15" fill="#1a1a1a">Dormitorio 4</text>
+<text x="432.0" y="385.0" text-anchor="middle" font-size="12" fill="#6b6b6b">12,6 m²</text>
+<rect x="504.0" y="300.0" width="96.0" height="140.0" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+<text x="552.0" y="366.0" text-anchor="middle" font-size="12" fill="#1a1a1a">Baño 3</text>
+<text x="552.0" y="385.0" text-anchor="middle" font-size="12" fill="#6b6b6b">8,4 m²</text>
+<text x="40" y="484" font-size="14" fill="#6b6b6b">Chalet individual · planta baja · esquema provisional [S]</text>
+<g transform="translate(570,464)"><path d="M0 -16 L7 6 L0 2 L-7 6 Z" fill="#1a1a1a"/><text y="22" text-anchor="middle" font-size="12">N</text></g>
+</svg>
