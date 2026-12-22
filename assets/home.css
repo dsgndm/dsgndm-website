@@ -661,7 +661,7 @@ html[lang="es"] .qb-t em::after{content:"Claridad"}
 .hb .fig-size{background:#fff;color:#1E33FF}
 .hb .fig-marq{border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.1)}
 .hb .hero-sel{border-color:#fff}.hb .hero-sel i{border-color:#fff}.hb .hero-sel-label{background:#fff;color:#1E33FF}
-.hb-swap{font-size:clamp(30px,3.6vw,56px);margin:0 0 18px;text-align:left}
+.hb-swap{font-size:clamp(28px,2.9vw,46px);line-height:1.1;margin:0 0 18px;text-align:left}
 .hb .btn{background:#fff;color:#1E33FF}.hb .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 .hb .stats{color:#fff;border-color:rgba(255,255,255,.25)}.hb .stat,.hb .stat span,.hb .stat b{color:#fff;border-color:rgba(255,255,255,.25)}
 /* the Figma canvas melts into the blue: no box, no solid surfaces */
