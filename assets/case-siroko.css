@@ -21,7 +21,7 @@
 .sk-hero .lede{margin:clamp(18px,2vw,28px) 0 0;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.55;color:var(--muted);max-width:46ch}
 .sk-hero .hv{border-radius:clamp(18px,2vw,30px);overflow:hidden;background:#000}
 .sk-hero .hv img{width:100%;height:auto;display:block}
-.sk-meta{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:clamp(18px,3vw,64px);margin:clamp(28px,3vw,48px) 0 0}
+.sk-meta{display:grid;grid-template-columns:repeat(5,minmax(0,auto));justify-content:start;gap:clamp(18px,3vw,64px);margin:clamp(28px,3vw,48px) 0 0}
 .sk-meta dt{font-size:13px;color:var(--muted)}
 .sk-meta dd{margin:6px 0 0;font-size:14.5px;color:var(--ink)}
 @media (max-width:900px){.sk-hero{padding-top:96px}.sk-hero .row{grid-template-columns:1fr}.sk-meta{grid-template-columns:1fr 1fr}}
